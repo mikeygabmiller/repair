@@ -103,6 +103,13 @@ caster are measure-only.
 | Wrenches for tie rod jam nut / inner tie rod flats / rear cam bolts | Adjusting | Sizes **not verified** (FSM or test-fit). Owner has **no wrenches** yet: Tekton 14 pc 6–19 mm via the friend (~$43, Tekton table below) or Pittsburgh | Tekton / ICON | Get sizes before buying; confirm the set reaches the jam nut size |
 | Crowfoot wrench in the jam nut size | Torquing the tie rod jam nut: a socket can't slide over the rod (general practice) | Not priced | — | Fit it at 90° to the torque adapter so the reading needs no correction (general practice, UNVERIFIED). Quinn adapter 58706 only reads from 25 ft-lb: check the FSM jam nut spec is above that |
 
+**Amazon list (owner asked 2026-11-29; listings searched that day, prices only where shown):**
+Klein 935DAG angle gauge, from $31.32 ([Amazon](https://www.amazon.com/Klein-Tools-935DAG-Electronic-Measures/dp/B07ZWW3BW5)) ·
+#18 braided nylon mason line 500 ft, CMI 1-pack ([Amazon](https://us.amazon.com/Mason-Braided-Nylon-Green-1-pack/dp/B01EVRB3O4)), price not shown ·
+12 in stainless ruler with 1 mm marks, Electronix Express ([Amazon](https://www.amazon.com/Stainless-Steel-Inches-Electronix-Express/dp/B0B6JM4HW7)), price not shown ·
+metric 3/8 in crowfoot set: Tekton WCF94201 8–19 mm ([Amazon](https://www.amazon.com/TEKTON-Crowfoot-Wrench-12-Piece-WCF94201/dp/B0CKTN2272)) or GearWrench 81909 10–19 mm ([Amazon](https://www.amazon.com/GEARWRENCH-81909-Metric-Crowfoot-Wrench/dp/B000NI93V6)), prices not shown.
+Wrenches and crowfoots: confirm the jam nut size first (could be over 19 mm, unverified); the Tekton friend may beat Amazon on both.
+
 ## Stage 4: bigger jobs only if DIY is chosen
 Ball joint press, hub bearing press, valve adjustment tools, coolant pressure tester: **rent
 or borrow**, or let a shop do it. The October axle job showed these jobs can strand the only
