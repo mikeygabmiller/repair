@@ -196,6 +196,18 @@ What that means in practice:
   **except** a seized rear cam bolt or a stripped tie rod thread. Do the first one on a
   day off.
 
+## Videos (COMMUNITY, found 2026-11-29 from search listings, not watched by Claude)
+Watch for the method only. Specs come from `specs.md`, never from a video (other cars use
+other numbers).
+- String setup, front and rear toe: [DIY String Alignment at HOME](https://www.youtube.com/watch?v=cLU4TA3KxGg) ·
+  [How to String Align your car for Toe](https://www.youtube.com/watch?v=lxj9ZWjPZRA) ·
+  [Measuring Toe at Home with Strings](https://www.youtube.com/watch?v=hGco7v9mS3Y) (Corolla) ·
+  [The Most Accurate DIY 4W Alignment](https://www.youtube.com/watch?v=2RGJfrwlrGw)
+- Off-center steering wheel (step 19): [Fix Your Off-Center Steering Wheel At Home](https://www.youtube.com/watch?v=z3pFtEhi9mQ)
+- This generation's rear toe (steps 22–25): [2006 Honda Accord rear alignment DIY](https://www.youtube.com/watch?v=aFnb568gt9k)
+- Camber with a digital angle gauge (steps 26–28): [Set camber with an AccuMASTER angle gauge](https://www.youtube.com/watch?v=g0c1CQj5wBg) ·
+  [How to Measure Camber at home](https://www.youtube.com/watch?v=kT1eK55ZhJo)
+
 ## Still needed from the FSM (Chilton Library, free with a library card)
 - Toe, camber, caster **tolerances**.
 - Whether toe is total or per wheel, and at what diameter.
