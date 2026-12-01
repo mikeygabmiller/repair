@@ -124,9 +124,12 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   unused green one matches #10 Front Camera Input on the Eonon diagram. Read the label first.
   **Install result (owner, 2026-11-25; odometer not given yet):** sub wired to REAR L +/−. With
   the new RCA in the Eonon's **green** plug and REAR IN ON: no bass. With REAR IN OFF (rears
-  copy the front RCA): **sub plays**. So amp, speaker wire and sub are good, and the green plug
-  is not a working sub output (fits the diagram: #10 camera input). Next: read the white plug's
-  label and try it, and look for a Subwoofer setting in the Eonon. Fallback that works now:
+  copy the front RCA): **sub plays**. So amp, speaker wire and sub are good.
+  **Correction (owner, 2026-12-01):** the green plug's label reads **Sub Out** (VERIFIED: label
+  on the lead, owner read). So the right plug was used; the earlier "green = #10 camera input"
+  guess from the diagram colors was wrong. No bass with REAR IN ON therefore points to the Eonon
+  not sending a sub signal (a Subwoofer on/off or level setting, UNVERIFIED whether it exists),
+  or the RCA in REAR IN **R** instead of **L**. Fallback that works now:
   REAR IN OFF, rear LO pass ~80 Hz. Loose strands seen on the REAR L − wire; re-strip and twist tight (no solder, rule 2026-11-26).
   **Symptom (owner, 2026-11-26; odometer not given):** now and then, mostly over bumps, the
   fronts (maybe all speakers) cut out for a few seconds while the sub keeps playing. Sub
