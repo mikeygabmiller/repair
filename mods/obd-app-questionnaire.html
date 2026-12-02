@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dash App Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Barlow+Semi+Condensed:wght@500;700&family=Orbitron:wght@500;700&family=Chakra+Petch:wght@500;700&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday garage project; IDEA a build sheet you fill in at the shop counter
+   PICTURE a live phone-shaped dash preview that becomes "your combo" as you answer
+   COLOUR white/near-black ground, signal red accent; dash previews carry their own palettes
+   TYPE Figtree for the page, gauge fonts in the previews
+   LAYOUT sticky progress bar; title + live combo; numbered sections stacked; answers box last */
+:root{color-scheme:light dark;--bg:#fff;--ink:#111418;--mute:#5b626b;--line:#dfe2e6;--panel:#f4f5f7;--acc:#e6261f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--ink:#eceef1;--mute:#9aa3ad;--line:#2a3038;--panel:#161b22}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.track{flex:1;height:8px;background:var(--panel);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+.bar span{font-size:14px;color:var(--mute);white-space:nowrap}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0 0 4px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 18px}
+section{border-top:1px solid var(--line)}
+.secsub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.q{margin:0 0 26px}
+.q>p{margin:0 0 8px;font-weight:600;font-size:17px}
+.q>small{display:block;color:var(--mute);margin:-4px 0 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;text-align:left}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.phone{background:#1b1d20;border-radius:26px;padding:12px;box-shadow:inset 0 0 0 2px #2c2f34;max-width:640px}
+.phone.tall{max-width:300px}
+.phone svg{display:block;width:100%;height:auto;border-radius:12px}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:10px;border:2px solid transparent}
+.card.sel{border-color:var(--acc)}
+.card svg{display:block;width:100%;height:auto;border-radius:8px}
+.card b{display:block;margin:8px 2px 2px}
+.card .d{color:var(--mute);font-size:14px;line-height:1.35;margin:0 2px 8px}
+.card .chips{gap:6px}
+.card .chip{padding:7px 12px;min-height:40px;font-size:14px}
+.pick{cursor:pointer;width:100%;font:inherit;color:inherit;text-align:left}
+.fontdemo{background:#0b0b0c;color:#f4f4f4;border-radius:8px;padding:14px 12px;font-size:40px;line-height:1;white-space:nowrap;overflow:hidden}
+.fontdemo small{font-size:16px;color:#e5222b;margin-left:6px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px}
+.row b{display:block;font-weight:600}
+.row small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.row .chips{flex-wrap:nowrap;gap:4px}
+.row .chip{padding:6px 10px;min-height:38px;font-size:13px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.row .chips{flex-wrap:wrap}}
+textarea{width:100%;min-height:110px;font:15px/1.5 Figtree,system-ui,sans-serif;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+#out{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:260px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.note{background:var(--panel);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;font-size:14px;color:var(--mute);margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><div class="track"><div class="fill" id="fill"></div></div><span id="prog">0 answered</span></div></div>
+
+<div class="band"><div class="wrap">
+  <h1>Dash App Questionnaire</h1>
+  <p class="lede">Answer as much or as little as you want, and skip anything you don't care about. The phone screen below turns into <b>your combo</b> as you answer (layout, colors, font, gauges). At the end, copy your answers and paste them in the chat. Your answers are saved on this device while you go.</p>
+  <div class="phone" id="comboWrap"><div id="combo"></div></div>
+  <div class="cap" id="comboCap">Sample data, not your car.</div>
+</div></div>
+
+<div id="sections"></div>
+
+<section class="band"><div class="wrap">
+  <h2>Done: your answers</h2>
+  <p class="secsub">Copy this and paste it into the chat. If copy is blocked, use Download, or long-press the box and select all.</p>
+  <textarea id="out" readonly aria-label="Your answers"></textarea>
+  <div class="btns"><button class="btn" id="copy" type="button">Copy my answers</button><button class="btn ghost" id="dl" type="button">Download .txt</button><button class="btn ghost" id="reset" type="button">Start over</button><span id="msg" aria-live="polite"></span></div>
+</div></section>
+
+<script>
+{
+/* ---------- gauge data and sample engine ---------- */
+const G=[
+ {id:'rpm',name:'RPM',u:'rpm',min:0,max:8000,dec:0,n:'Engine speed.'},
+ {id:'spd',name:'Speed',u:'mph',min:0,max:120,dec:0,n:'From the car (OBD).'},
+ {id:'ect',name:'Coolant temp',short:'Coolant',u:'°F',min:100,max:260,dec:0,n:'Overheating early warning.'},
+ {id:'v',name:'Battery voltage',short:'Volts',u:'V',min:10,max:16,dec:1,n:'Read by the adapter. Good for your drain/charging issues.'},
+ {id:'iat',name:'Intake air temp',short:'Intake air',u:'°F',min:0,max:150,dec:0,n:'Air going into the engine.'},
+ {id:'load',name:'Engine load',short:'Load',u:'%',min:0,max:100,dec:0,n:'How hard the engine is working.'},
+ {id:'tps',name:'Throttle position',short:'Throttle',u:'%',min:0,max:100,dec:0,n:'How far the gas pedal/throttle is open.'},
+ {id:'stft',name:'Short-term fuel trim',short:'ST trim',u:'%',min:-25,max:25,dec:1,n:'Diagnostic: spots vacuum leaks and fuel problems.'},
+ {id:'ltft',name:'Long-term fuel trim',short:'LT trim',u:'%',min:-25,max:25,dec:1,n:'Diagnostic: the long-run version.'},
+ {id:'adv',name:'Ignition timing',short:'Timing',u:'°',min:-10,max:50,dec:0,n:'Spark timing advance.'},
+ {id:'map',name:'Intake pressure (MAP)',short:'MAP',u:'kPa',min:0,max:110,dec:0,n:'Vacuum/boost-style reading.'},
+ {id:'o2',name:'O2 sensor voltage',short:'O2',u:'V',min:0,max:1,dec:2,n:'Diagnostic: should switch up and down.'},
+ {id:'mpg',name:'Estimated MPG',short:'MPG',u:'mpg',min:0,max:60,dec:1,n:'Calculated, not exact. Accuracy to be tested.'},
+ {id:'fuel',name:'Fuel level',short:'Fuel',u:'%',min:0,max:100,dec:0,n:'Your car may not send this. We will test.'},
+ {id:'gps',name:'GPS speed',short:'GPS mph',u:'mph',min:0,max:120,dec:0,n:'From the phone. Checks speedometer accuracy.'},
+ {id:'g',name:'G-force',short:'G',u:'g',min:0,max:1,dec:2,n:'From the phone\'s motion sensor.'}];
+const NONGAUGE=[
+ {id:'clock',name:'Clock'},{id:'trip',name:'Trip timer and distance'},{id:'avg',name:'Average speed this trip'},{id:'max',name:'Highest RPM/speed this drive'},{id:'codes',name:'Check-engine code count'}];
+let t=0;
+const sim=()=>{const cyc=(t%14)/14,up=cyc<.7?cyc/.7:1-(cyc-.7)/.3,gear=Math.floor(up*3.2),rpm=800+((up*3.2-gear)*3600+gear*400)*(up>.02?1:0)+Math.sin(t*7)*25,spd=up*68+Math.sin(t*.3)*2;
+ return{rpm,spd,ect:194+3*Math.sin(t*.09),v:14.1+.15*Math.sin(t*.7),iat:70+5*Math.sin(t*.05),load:18+up*55+Math.sin(t*3)*4,tps:Math.max(0,up*60+Math.sin(t*2)*6),stft:2.3*Math.sin(t*1.7),ltft:3.1,adv:12+up*20,map:32+up*55,o2:.45+.4*Math.sin(t*4.3),mpg:Math.max(4,40-up*25+Math.sin(t)*3),fuel:62,gps:spd*1.02,g:Math.abs(.25*Math.sin(t*.8))}};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const frac=(g,d)=>clamp((d[g.id]-g.min)/(g.max-g.min),0,1);
+const fmt=(g,d)=>d[g.id].toFixed(g.dec);
+const lab=g=>g.short||g.name;
+
+/* ---------- looks ---------- */
+const THEMES=[
+ {id:'red',name:'Red line',bg:'#0b0b0c',ink:'#f4f4f4',dim:'#34363b',acc:'#e5222b',hot:'#ffd400'},
+ {id:'amber',name:'Amber night',bg:'#0d0a05',ink:'#ffb347',dim:'#3e2d12',acc:'#ffcc33',hot:'#ff4b2b'},
+ {id:'ice',name:'Ice blue',bg:'#050b12',ink:'#e8f4ff',dim:'#17324a',acc:'#33b6ff',hot:'#ff4b5c'},
+ {id:'day',name:'Daylight (sun-readable)',bg:'#000',ink:'#fff',dim:'#3a3a3a',acc:'#ffe600',hot:'#ff2d2d'},
+ {id:'green',name:'Green glow',bg:'#020a04',ink:'#9dffb2',dim:'#123a1c',acc:'#39ff6a',hot:'#ffcf3a'},
+ {id:'purple',name:'Night purple',bg:'#09060f',ink:'#efe7ff',dim:'#2d2142',acc:'#a970ff',hot:'#ff4b8b'},
+ {id:'white',name:'White face',bg:'#f2f2ef',ink:'#111',dim:'#cfcfc9',acc:'#d0141b',hot:'#ff8a00'}];
+const FONTS=[
+ {id:'barlow',name:'Clean condensed',css:"'Barlow Semi Condensed',sans-serif"},
+ {id:'orbitron',name:'Sci-fi',css:"Orbitron,sans-serif"},
+ {id:'chakra',name:'Tech',css:"'Chakra Petch',sans-serif"},
+ {id:'rajdhani',name:'Sporty',css:"Rajdhani,sans-serif"},
+ {id:'mono',name:'Digital',css:"'Share Tech Mono',monospace"},
+ {id:'system',name:'Phone default',css:"system-ui,sans-serif"}];
+const CONCEPTS=[
+ {id:'round',name:'Modern dials',d:'Clean arcs, number in the middle.'},
+ {id:'sport',name:'Sport cluster',d:'Big sweeping tach across the top, speed in the middle.'},
+ {id:'grid',name:'Numbers grid',d:'Big digits in tiles. Fastest to read.'},
+ {id:'bars',name:'Race bars',d:'Bar graphs with a shift-light strip.'},
+ {id:'analog',name:'Classic needles',d:'Tick marks and needles, old-school.'},
+ {id:'focus',name:'Focus',d:'One huge reading, the rest small below.'},
+ {id:'retro',name:'Retro LCD',d:'80s digital dash, green-gray LCD look.'},
+ {id:'minimal',name:'Minimal list',d:'Just labels and huge numbers. No decoration.'}];
+
+/* ---------- drawing ---------- */
+let FF=FONTS[0].css;
+const P=(cx,cy,r,a)=>(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);
+const arc=(cx,cy,r,a0,a1)=>`M${P(cx,cy,r,a0)} A${r.toFixed(1)} ${r.toFixed(1)} 0 ${a1-a0>Math.PI?1:0} 1 ${P(cx,cy,r,Math.max(a0+.001,a1))}`;
+const A0=Math.PI*.75,SW=Math.PI*1.5;
+const T=(x,y,s,fill,txt,anch='middle',w=700)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${Math.max(6,s).toFixed(1)}" fill="${fill}" font-family="${FF.replace(/"/g,"'")}" font-weight="${w}" text-anchor="${anch}">${txt}</text>`;
+const cells=(n,W,H,top=0)=>{const tall=H>W;let cols=n<=3?n:n===4?2:3;if(tall)cols=n<=3?1:2;const rows=Math.ceil(n/cols),cw=W/cols,ch=(H-top)/rows;return Array.from({length:n},(_,i)=>({x:(i%cols)*cw,y:top+Math.floor(i/cols)*ch,w:cw,h:ch}))};
+const R={
+ round(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),r=Math.min(c.w,c.h*1.02)/2-10,cx=c.x+c.w/2,cy=c.y+c.h/2+r*.08;
+  return`<path d="${arc(cx,cy,r,A0,A0+SW)}" stroke="${th.dim}" stroke-width="${(r*.13).toFixed(1)}" fill="none" stroke-linecap="round"/><path d="${arc(cx,cy,r,A0,A0+SW*f)}" stroke="${f>.92?th.hot:th.acc}" stroke-width="${(r*.13).toFixed(1)}" fill="none" stroke-linecap="round"/>`+T(cx,cy+r*.12,r*.48,th.ink,fmt(g,d))+T(cx,cy+r*.42,r*.18,th.ink,g.u,'middle',500)+T(cx,cy+r*.84,r*.2,th.acc,lab(g))}).join('')},
+ grid(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),p=6,x=c.x+p,y=c.y+p,w=c.w-2*p,h=c.h-2*p,s=Math.min(h*.42,w*.28);
+  return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${th.dim}" stroke-width="2"/>`+T(x+10,y+h*.2+4,Math.min(h*.15,18),th.acc,lab(g),'start',600)+T(x+10,y+h*.72,s,th.ink,fmt(g,d),'start')+T(x+w-10,y+h*.72,Math.min(h*.13,15),th.ink,g.u,'end',500)+`<rect x="${x+10}" y="${y+h-12}" width="${w-20}" height="4" fill="${th.dim}"/><rect x="${x+10}" y="${y+h-12}" width="${((w-20)*f).toFixed(1)}" height="4" fill="${f>.92?th.hot:th.acc}"/>`}).join('')},
+ bars(W,H,th,gs,d){const rf=clamp((d.rpm-0)/8000,0,1),n=10,lit=Math.round(rf*n*1.15);let o='';const sp=Math.min(W/12,34);for(let i=0;i<n;i++){const c=i<6?'#2bd94f':i<8?th.acc:'#ff2d2d';o+=`<circle cx="${(W/2+(i-4.5)*sp).toFixed(1)}" cy="24" r="${Math.min(sp*.36,12).toFixed(1)}" fill="${i<lit?c:th.dim}"/>`}
+  const top=50,rh=(H-top-8)/gs.length,lw=W*.27,vw=Math.min(100,W*.24);return o+gs.map((g,i)=>{const f=frac(g,d),y=top+i*rh,bh=Math.max(6,rh*.42),fs=Math.min(rh*.42,24);
+  return T(10,y+rh*.62,Math.min(fs*.8,W*.045),th.acc,lab(g),'start',600)+`<rect x="${lw}" y="${(y+(rh-bh)/2).toFixed(1)}" width="${(W-lw-vw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${th.dim}"/><rect x="${lw}" y="${(y+(rh-bh)/2).toFixed(1)}" width="${((W-lw-vw)*f).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${f>.92?th.hot:th.acc}"/>`+T(W-10,y+rh*.66,fs,th.ink,fmt(g,d),'end')}).join('')},
+ analog(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),r=Math.min(c.w,c.h*1.08)/2-8,cx=c.x+c.w/2,cy=c.y+c.h/2+r*.08;let o=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${th.dim}" stroke-width="2"/>`;
+  for(let k=0;k<=20;k++){const an=A0+SW*k/20,big=k%4===0;o+=`<path d="M${P(cx,cy,r*.93,an)} L${P(cx,cy,r*(big?.78:.86),an)}" stroke="${th.ink}" stroke-width="${big?2.2:1}"/>`}
+  const an=A0+SW*f;return o+`<path d="M${P(cx,cy,r*.2,an+Math.PI)} L${P(cx,cy,r*.88,an)}" stroke="${f>.92?th.hot:th.acc}" stroke-width="${Math.max(2,r*.045).toFixed(1)}" stroke-linecap="round"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r*.09).toFixed(1)}" fill="${th.ink}"/>`+T(cx,cy+r*.5,r*.2,th.ink,fmt(g,d))+T(cx,cy+r*.72,r*.14,th.acc,lab(g),'middle',600)}).join('')},
+ focus(W,H,th,gs,d){const g=gs[0],f=frac(g,d),r=Math.min(H*.3,W*.36),cx=W/2,cy=H*.4;let o=`<path d="${arc(cx,cy,r,A0,A0+SW)}" stroke="${th.dim}" stroke-width="${(r*.1).toFixed(1)}" fill="none" stroke-linecap="round"/><path d="${arc(cx,cy,r,A0,A0+SW*f)}" stroke="${f>.92?th.hot:th.acc}" stroke-width="${(r*.1).toFixed(1)}" fill="none" stroke-linecap="round"/>`+T(cx,cy+r*.22,r*.6,th.ink,fmt(g,d))+T(cx,cy+r*.55,r*.17,th.acc,lab(g)+' · '+g.u,'middle',600);
+  const rest=gs.slice(1);if(!rest.length)return o;const sh=H*.22,y=H-sh,cw=W/rest.length;o+=`<line x1="10" y1="${y.toFixed(1)}" x2="${W-10}" y2="${y.toFixed(1)}" stroke="${th.dim}" stroke-width="2"/>`;
+  return o+rest.map((g2,i)=>T(cw*i+cw/2,y+sh*.5,Math.min(sh*.42,cw*.26),th.ink,fmt(g2,d))+T(cw*i+cw/2,y+sh*.85,Math.min(sh*.2,cw*.12,14),th.acc,lab(g2),'middle',600)).join('')},
+ sport(W,H,th,gs,d){const main=gs.find(g=>g.id==='rpm')||gs[0],rest=gs.filter(g=>g!==main),f=frac(main,d),cx=W/2,r=Math.min(W*.4,H*.62),cy=H*.12+r;let o='';
+  const segs=36;for(let k=0;k<segs;k++){const a=Math.PI+Math.PI*(k+.15)/segs,b=Math.PI+Math.PI*(k+.85)/segs,on=k/segs<f;o+=`<path d="${arc(cx,cy,r,a,b)}" stroke="${on?(k/segs>.85?th.hot:th.acc):th.dim}" stroke-width="${(r*.12).toFixed(1)}" fill="none"/>`}
+  const sp=gs.find(g=>g.id==='spd');o+=T(cx,cy-r*.28,r*.42,th.ink,sp&&sp!==main?fmt(sp,d):fmt(main,d))+T(cx,cy-r*.08,r*.12,th.acc,sp&&sp!==main?'mph':lab(main),'middle',600)+T(cx,cy-r*.75,r*.11,th.ink,main===sp?'':Math.round(d[main.id])+' '+main.u,'middle',500);
+  const side=rest.filter(g=>g!==sp).slice(0,4);return o+side.map((g,i)=>{const left=i%2===0,x=left?14:W-14,y=H*.25+Math.floor(i/2)*H*.3;return T(x,y,Math.min(H*.12,W*.06),th.ink,fmt(g,d),left?'start':'end')+T(x,y+H*.08,Math.min(H*.06,W*.03),th.acc,lab(g),left?'start':'end',600)}).join('')},
+ retro(W,H,th0,gs,d){const th={bg:'#a7b58f',ink:'#1d2416',dim:'#93a07c',acc:'#1d2416',hot:'#6b1010'};const sv=FF;FF="'Share Tech Mono',monospace";
+  const o=`<rect width="${W}" height="${H}" fill="${th.bg}"/>`+cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),x=c.x+8,y=c.y+8,w=c.w-16,h=c.h-16,s=Math.min(h*.45,w*.27),segs=12;let b='';for(let k=0;k<segs;k++)b+=`<rect x="${(x+k*w/segs).toFixed(1)}" y="${(y+h-10).toFixed(1)}" width="${(w/segs-2).toFixed(1)}" height="7" fill="${k/segs<f?th.ink:th.dim}"/>`;
+  return T(x,y+h*.2,Math.min(h*.15,16),th.ink,lab(g).toUpperCase(),'start',500)+T(x+w,y+h*.68,s,th.ink,fmt(g,d),'end',500)+b}).join('');FF=sv;return o},
+ minimal(W,H,th,gs,d){const rh=H/gs.length;return gs.map((g,i)=>{const y=i*rh,s=Math.min(rh*.62,W*.14);return(i?`<line x1="12" y1="${y.toFixed(1)}" x2="${W-12}" y2="${y.toFixed(1)}" stroke="${th.dim}"/>`:'')+T(14,y+rh*.62,Math.min(rh*.26,W*.05),th.acc,lab(g),'start',600)+T(W-14,y+rh*.72,s,th.ink,fmt(g,d)+`<tspan font-size="${(s*.35).toFixed(1)}" font-weight="500"> ${g.u}</tspan>`,'end')}).join('')}};
+
+/* ---------- questions ---------- */
+const yn=['Yes','No','Not sure'];
+const SECTIONS=[
+ {t:'1. How you\'ll use it',s:'So the app fits how you actually drive.',q:[
+  {id:'orient',type:'radio',q:'How will the phone sit?',o:['Sideways (landscape)','Upright (portrait)','Not sure yet']},
+  {id:'mount',type:'radio',q:'Where do you think it will mount?',o:['Air vent','Cup holder','Left of the steering wheel','Near the Eonon screen','Not sure']},
+  {id:'when',type:'radio',q:'When will you look at it most?',o:['Every drive, always on','Now and then while driving','Mostly when something feels wrong','Mostly for fun / spirited drives']},
+  {id:'light',type:'radio',q:'When do you drive most?',o:['Daytime','Night','Both about the same']},
+  {id:'glance',type:'radio',q:'Which matters more?',o:['Easy to read at a glance','Lots of info on one screen','Looks cool first']},
+  {id:'busy',type:'radio',q:'How busy can the screen be?',o:['2–3 readings max','4 readings','5–6 readings','As many as fit']}]},
+ {t:'2. Design concepts',s:'Rate every concept. They all run on sample data and use your gauges, colors and font from the sections below.',q:[
+  {id:'concepts',type:'concepts',q:'Rate each concept'},
+  {id:'fav',type:'radio',q:'Favorite concept (this drives "your combo" at the top)',o:CONCEPTS.map(c=>c.name)},
+  {id:'mix',type:'yn',q:'Want to switch between 2–3 layouts with a swipe?',o:yn},
+  {id:'anim',type:'radio',q:'How should gauges move?',o:['Smooth and animated','Snappy, no animation','Don\'t care']}]},
+ {t:'3. Colors',s:'Tap one. Daylight is the easiest to read in sun.',q:[
+  {id:'theme',type:'themes',q:'Main color theme'},
+  {id:'auto',type:'yn',q:'Switch to a darker night theme automatically after sunset?',o:yn},
+  {id:'match',type:'radio',q:'Match it to your car\'s interior lighting?',o:['Yes, match the dash (green/amber)','Match the Eonon screen','No, I want it to stand out','Not sure']}]},
+ {t:'4. Font for the numbers',s:'Tap one. Every preview on this page switches to it.',q:[{id:'font',type:'fonts',q:'Number font'}]},
+ {t:'5. Gauges',s:'Mark each one. "Must" ones go on the main screen first (preview shows up to 6).',q:[
+  {id:'gauges',type:'triage',q:'What to show',items:G.map(g=>({id:g.id,name:g.name,n:g.n}))},
+  {id:'extrasInfo',type:'triage',q:'Other info on screen',items:NONGAUGE.map(x=>({id:x.id,name:x.name,n:''}))},
+  {id:'units',type:'radio',q:'Units',o:['mph · °F','km/h · °C']}]},
+ {t:'6. Pages',s:'The app can have more than one screen. Swipe or tap to switch.',q:[
+  {id:'pages',type:'multi',q:'Which pages do you want? (pick any)',o:['Drive (main gauges)','Diagnostics (trouble codes)','Car health check (battery, trims, temps)','Trip (time, distance, averages)','Performance (0–60, g-force, peaks)','Maintenance (oil change countdown)']},
+  {id:'start',type:'radio',q:'Which page opens first?',o:['Drive','Car health check','Whatever I used last']}]},
+ {t:'7. Warnings',s:'Limits get set from verified numbers for your car, never guessed.',q:[
+  {id:'alerts',type:'multi',q:'Warn me about:',o:['Coolant running hot','Low battery voltage','Charging too high','Check-engine light came on','Fuel trims way off (possible leak)','Hard acceleration / overrev']},
+  {id:'how',type:'multi',q:'How should it warn you?',o:['Gauge turns red','Whole screen flashes','Beep','Voice ("coolant hot")','Pop-up message']},
+  {id:'quiet',type:'yn',q:'Should warnings stay quiet at night (visual only)?',o:yn}]},
+ {t:'8. Diagnostics',s:'Engine computer only. Airbag (SRS) and ABS are a separate question we test with the Vgate.',q:[
+  {id:'read',type:'yn',q:'Read check-engine codes in the app?',o:yn},
+  {id:'clear',type:'yn',q:'Clear codes in the app (with an "are you sure" step)?',o:yn},
+  {id:'explain',type:'yn',q:'Show a plain-English meaning next to each code?',o:yn},
+  {id:'freeze',type:'yn',q:'Show "freeze frame" (what the engine was doing when the code set)?',o:yn},
+  {id:'ready',type:'yn',q:'Show readiness monitors (helps when selling the car)?',o:yn},
+  {id:'log',type:'yn',q:'Save codes with date and mileage so you can paste them to me?',o:yn}]},
+ {t:'9. Recording drives',s:'Saved on the phone only.',q:[
+  {id:'rec',type:'radio',q:'Record data while driving?',o:['Always, automatically','Only when I tap Record','Never']},
+  {id:'export',type:'yn',q:'Export a recording as a file you can send me to check (e.g. fuel trims)?',o:yn},
+  {id:'graphs',type:'yn',q:'Show graphs of a drive afterward?',o:yn}]},
+ {t:'10. Behavior',s:'How the app acts on its own.',q:[
+  {id:'auto',type:'yn',q:'Connect to the adapter automatically when it opens?',o:yn},
+  {id:'awake',type:'yn',q:'Keep the screen on the whole drive?',o:yn},
+  {id:'intro',type:'radio',q:'Startup animation?',o:['Needle sweep / gauge test','Logo or name splash','Straight to gauges']},
+  {id:'name',type:'text',q:'Want a name or text on the startup screen? (optional)'},
+  {id:'lock',type:'yn',q:'Lock editing while the car is moving (change layout only when stopped)?',o:yn},
+  {id:'tap',type:'multi',q:'Tapping a gauge should:',o:['Show max/min this drive','Make it big (fullscreen)','Swap it for another gauge','Nothing']}]},
+ {t:'11. Fun stuff',s:'Use performance features only on a closed road.',q:[
+  {id:'fun',type:'multi',q:'Any of these?',o:['0–60 timer','Shift light','Peak RPM/speed records','G-force dot (cornering/braking)','Speedometer accuracy check (GPS vs car)','None']}]},
+ {t:'12. Anything else',s:'',q:[
+  {id:'love',type:'text',q:'Any dash, game, car or app look you love? Describe it.'},
+  {id:'other',type:'text',q:'Anything else you want it to do?'}]}];
+
+/* ---------- state ---------- */
+let A={};try{A=JSON.parse(localStorage.getItem('dashq')||'{}')||{}}catch(e){A={}}
+const save=()=>{try{localStorage.setItem('dashq',JSON.stringify(A))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const allQ=SECTIONS.flatMap(s=>s.q);
+const cur=()=>{const th=THEMES.find(x=>x.id===A.theme)||THEMES[0];const fo=FONTS.find(x=>x.id===A.font)||FONTS[0];const favName=A.fav;const fav=(CONCEPTS.find(c=>c.name===favName)||CONCEPTS[0]).id;
+ const tr=A.gauges||{};let ids=G.filter(g=>tr[g.id]==='Must').map(g=>g.id);if(ids.length<6)ids=ids.concat(G.filter(g=>tr[g.id]==='Nice').map(g=>g.id));['rpm','spd','ect','v'].forEach(id=>{if(ids.length<4&&!ids.includes(id)&&tr[id]!=='Skip')ids.push(id)});if(!ids.length)ids=['rpm'];ids=ids.slice(0,6);
+ const tall=A.orient==='Upright (portrait)';return{th,fo,fav,gs:ids.map(id=>G.find(g=>g.id===id)),W:tall?300:600,H:tall?540:280,tall}};
+const svg=(style,th,c,d)=>{FF=c.fo.css;const body=R[style](c.W,c.H,th,c.gs,d);return`<svg viewBox="0 0 ${c.W} ${c.H}" role="img" aria-label="${style} preview"><rect width="${c.W}" height="${c.H}" fill="${th.bg}"/>${body}</svg>`};
+
+/* ---------- render questions ---------- */
+const chips=(qid,opts,sel,multi,sub='')=>`<div class="chips">${opts.map(o=>{const on=multi?(sel||[]).includes(o):sel===o;return`<button class="chip" type="button" aria-pressed="${on}" data-q="${qid}" data-v="${esc(o)}"${sub?` data-k="${sub}"`:''}${multi?' data-m="1"':''}>${esc(o)}</button>`}).join('')}</div>`;
+const qHTML=q=>{let h=`<div class="q"><p>${esc(q.q)}</p>`;
+ if(q.type==='radio'||q.type==='yn')h+=chips(q.id,q.o,A[q.id]);
+ else if(q.type==='multi')h+=chips(q.id,q.o,A[q.id],true);
+ else if(q.type==='text')h+=`<textarea id="t-${q.id}" data-t="${q.id}">${esc(A[q.id]||'')}</textarea>`;
+ else if(q.type==='triage')h+=`<div class="rows">${q.items.map(it=>`<div class="row"><div><b>${esc(it.name)}</b>${it.n?`<small>${esc(it.n)}</small>`:''}</div>${chips(q.id,['Must','Nice','Skip'],(A[q.id]||{})[it.id],false,it.id)}</div>`).join('')}</div>`;
+ else if(q.type==='concepts')h+=`<div class="cards">${CONCEPTS.map(c=>`<div class="card" data-card="${c.id}"><div class="pv" data-pv="${c.id}"></div><b>${c.name}</b><div class="d">${c.d}</div>${chips('concepts',['Love','OK','Nope'],(A.concepts||{})[c.id],false,c.id)}</div>`).join('')}</div>`;
+ else if(q.type==='themes')h+=`<div class="cards">${THEMES.map(th=>`<button class="card pick" type="button" data-q="theme" data-v="${th.id}"><div class="pv" data-th="${th.id}"></div><b>${th.name}</b></button>`).join('')}</div>`;
+ else if(q.type==='fonts')h+=`<div class="cards">${FONTS.map(f=>`<button class="card pick" type="button" data-q="font" data-v="${f.id}"><div class="fontdemo" style="font-family:${f.css.replace(/"/g,"'")}">2450<small>rpm</small> 194°</div><b>${f.name}</b></button>`).join('')}</div>`;
+ return h+'</div>'};
+$('sections').innerHTML=SECTIONS.map(s=>`<section class="band"><div class="wrap"><h2>${esc(s.t)}</h2>${s.s?`<p class="secsub">${esc(s.s)}</p>`:''}${s.t.startsWith('8')?'<p class="note">The app reads engine codes only. Never clear an airbag (SRS) code yourself; that stays a shop job.</p>':''}${s.q.map(qHTML).join('')}</div></section>`).join('');
+
+/* ---------- summary ---------- */
+const answered=q=>{const v=A[q.id];if(v==null||v==='')return false;if(Array.isArray(v))return v.length>0;if(typeof v==='object')return Object.keys(v).length>0;return true};
+const summary=()=>{const L=['MY DASH APP ANSWERS',''];SECTIONS.forEach(s=>{L.push('== '+s.t+' ==');s.q.forEach(q=>{const v=A[q.id];let txt='(skipped)';
+ if(answered(q)){if(q.type==='triage'){const by={Must:[],Nice:[],Skip:[]};q.items.forEach(it=>{const x=v[it.id];if(x)by[x].push(it.name)});txt=['Must: '+(by.Must.join(', ')||'-'),'Nice: '+(by.Nice.join(', ')||'-'),'Skip: '+(by.Skip.join(', ')||'-')].join('\n   ')}
+ else if(q.type==='concepts'){const by={Love:[],OK:[],Nope:[]};CONCEPTS.forEach(c=>{const x=v[c.id];if(x)by[x].push(c.name)});txt=['Love: '+(by.Love.join(', ')||'-'),'OK: '+(by.OK.join(', ')||'-'),'Nope: '+(by.Nope.join(', ')||'-')].join('\n   ')}
+ else if(q.type==='themes')txt=(THEMES.find(x=>x.id===v)||{}).name;else if(q.type==='fonts')txt=(FONTS.find(x=>x.id===v)||{}).name;
+ else if(Array.isArray(v))txt=v.join(', ');else txt=String(v)}
+ L.push('- '+q.q+'\n   '+txt)});L.push('')});return L.join('\n')};
+
+/* ---------- sync ---------- */
+const sync=()=>{document.querySelectorAll('[data-q]').forEach(b=>{const q=b.dataset.q,v=b.dataset.v,k=b.dataset.k;let on;
+  if(q==='theme'||q==='font'){on=A[q]===v;b.classList.toggle('sel',on);return}
+  if(k)on=(A[q]||{})[k]===v;else if(b.dataset.m)on=(A[q]||[]).includes(v);else on=A[q]===v;b.setAttribute('aria-pressed',on)});
+ if(!A.theme)document.querySelector('[data-q=theme][data-v=red]').classList.add('sel');if(!A.font)document.querySelector('[data-q=font][data-v=barlow]').classList.add('sel');
+ const n=allQ.filter(answered).length;$('fill').style.width=(100*n/allQ.length)+'%';$('prog').textContent=n+' of '+allQ.length+' answered';
+ const c=cur();$('comboWrap').classList.toggle('tall',c.tall);$('comboCap').textContent='Your combo: '+CONCEPTS.find(x=>x.id===c.fav).name+' · '+c.th.name+' · '+c.fo.name+' font · '+c.gs.map(lab).join(', ')+'. Sample data, not your car.';
+ document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=svg(c.fav,THEMES.find(x=>x.id===el.dataset.th),c,sim()));
+ $('out').value=summary();save();frame()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q,v=b.dataset.v,k=b.dataset.k;
+ if(k){A[q]=A[q]||{};if(A[q][k]===v)delete A[q][k];else A[q][k]=v}
+ else if(b.dataset.m){let arr=A[q]||[];arr=arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);if(v==='None'||v==='Nothing')arr=arr.includes(v)?[v]:[];else arr=arr.filter(x=>x!=='None'&&x!=='Nothing');A[q]=arr}
+ else A[q]=A[q]===v&&q!=='theme'&&q!=='font'?undefined:v;
+ sync()});
+document.addEventListener('input',e=>{const id=e.target.dataset.t;if(!id)return;A[id]=e.target.value;const n=allQ.filter(answered).length;$('fill').style.width=(100*n/allQ.length)+'%';$('prog').textContent=n+' of '+allQ.length+' answered';$('out').value=summary();save()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('msg').textContent='Copied. Paste it in the chat.'}catch(err){$('out').focus();$('out').select();$('msg').textContent='Copy blocked: the box is selected, long-press and choose Copy, or use Download.'}});
+$('dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary()],{type:'text/plain'}));a.download='dash-app-answers.txt';document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Downloaded dash-app-answers.txt'}catch(err){$('msg').textContent='Download blocked here. Use Copy instead.'}});
+$('reset').addEventListener('click',()=>{if($('reset').dataset.sure){A={};save();location.reload()}else{$('reset').dataset.sure='1';$('reset').textContent='Tap again to erase all answers'}});
+
+/* ---------- animation ---------- */
+function frame(){const c=cur(),d=sim();$('combo').innerHTML=svg(c.fav,c.th,c,d);document.querySelectorAll('[data-pv]').forEach(el=>el.innerHTML=svg(el.dataset.pv,c.th,c,d))}
+const slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+sync();
+const tick=setInterval(()=>{t+=slow?1:.15;frame()},slow?1000:160);
+}
+</script>
+</body>
+</html>
