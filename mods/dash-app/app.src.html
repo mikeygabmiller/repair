@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>Accord Dash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Orbitron:wght@500;700&family=Exo+2:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--ink:#f1f2f4;--mute:#8d939c;--line:#23262c;--panel:#14161a;--acc:#5be39a;--warn:#ffb547;--bad:#ff4d5e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+#drive{position:fixed;inset:0;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fab{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(20,22,26,.55);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+#menuBtn{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+#dots{position:absolute;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+#dots i.on{background:#fff}
+#big{position:absolute;inset:0;z-index:4;background:rgba(6,7,9,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+#big b{font:200 min(42vw,46vh)/1 'Exo 2',sans-serif;letter-spacing:-.02em}
+#big span{font:300 18px 'Exo 2';color:var(--mute);letter-spacing:.1em}
+#big small{margin-top:14px;color:var(--mute);font-size:13px}
+#toast{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;background:rgba(20,22,26,.9);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+#toast.on{opacity:1}
+#splash{position:fixed;inset:0;z-index:20;background:#060708;display:grid;place-items:center;transition:opacity .6s}
+#splash div{font:200 clamp(34px,9vw,72px) 'Exo 2',sans-serif;letter-spacing:.35em;text-shadow:0 0 28px rgba(91,227,154,.55)}
+#splash p{font:300 14px 'Exo 2';color:var(--mute);letter-spacing:.3em;text-align:center;margin:10px 0 0}
+#sheet{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);display:flex}
+#sheet nav{background:var(--panel);width:min(300px,80vw);height:100%;padding:max(16px,env(safe-area-inset-top)) 12px 16px max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;overflow:auto}
+#sheet nav h3{font:700 14px Orbitron;letter-spacing:.2em;color:var(--mute);margin:6px 10px 12px}
+#sheet nav button{text-align:left;background:none;border:0;border-radius:12px;padding:13px 14px;font-size:17px;cursor:pointer}
+#sheet nav button:hover,#sheet nav button.on{background:#1d2026}
+#sheet nav .src{margin-top:auto;font-size:13px;color:var(--mute);padding:10px 14px}
+.page{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+.page header{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.page h2{font:700 clamp(20px,3.4vw,26px) Orbitron,sans-serif;letter-spacing:.06em;margin:0}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:20px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card h4{margin:0 0 4px;font:600 13px Figtree;color:var(--mute);letter-spacing:.04em}
+.val{font:300 34px/1.1 'Exo 2',sans-serif}
+.val small{font-size:15px;color:var(--mute);margin-left:4px}
+.card p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.4}
+.btn{background:var(--acc);color:#04140b;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.list{display:grid;gap:8px;margin-top:12px}
+.dtc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dtc b{font:700 18px Orbitron;color:var(--warn)}
+.dtc span{font-size:15px}
+.dtc small{grid-column:2;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin:10px 0}
+.warnbox{border-left:4px solid var(--warn);background:#1a1610;padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label.f input,label.f select{font:16px Figtree;color:var(--ink);background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.tog{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.mon div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.ok{color:var(--acc)}.inc{color:var(--warn)}.na{color:var(--mute)}
+#graph{width:100%;height:220px;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#ring{width:170px;height:170px;flex:none}
+textarea{width:100%;min-height:120px;font:13px/1.45 ui-monospace,Menlo,monospace;background:#0f1114;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="splash"><div><div>ACCORD</div><p>DASH · v1</p></div></div>
+
+<div id="drive">
+  <canvas id="cv"></canvas>
+  <button class="fab" id="menuBtn" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div id="dots"></div>
+  <div id="big" hidden><b id="bigV">--</b><span id="bigL"></span><small>Tap for next · swipe down to close</small></div>
+  <div id="toast"></div>
+</div>
+
+<div id="sheet" hidden><nav>
+  <h3>ACCORD DASH</h3>
+  <button type="button" data-go="drive">Drive</button>
+  <button type="button" data-go="health">Car health</button>
+  <button type="button" data-go="codes">Diagnostics</button>
+  <button type="button" data-go="trip">Drive log &amp; 0–60</button>
+  <button type="button" data-go="service">Maintenance</button>
+  <button type="button" data-go="settings">Settings &amp; connect</button>
+  <div class="src" id="srcLine"></div>
+</nav><div style="flex:1" id="sheetClose"></div></div>
+
+<section class="page" id="p-health" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>CAR HEALTH</h2></header>
+  <div class="grid" id="healthGrid"></div>
+  <p class="note">Values only: the app doesn't judge them against limits it hasn't been given. Warning limits come from Settings, filled from verified numbers for this car.</p>
+</section>
+
+<section class="page" id="p-codes" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>DIAGNOSTICS</h2></header>
+  <div class="warnbox">Engine computer only. Airbag (SRS) and ABS codes are not read here. Never clear an SRS code yourself.</div>
+  <div class="row"><button class="btn" id="bRead" type="button">Read codes</button><button class="btn ghost" id="bFreeze" type="button">Freeze frame</button><button class="btn ghost" id="bReady" type="button">Readiness</button><button class="btn ghost" id="bClear" type="button">Clear codes…</button></div>
+  <div id="clearBox" hidden class="warnbox">Clearing turns off the check-engine light and <b>resets all readiness monitors</b> (they need days of driving to come back, and a buyer or inspection may check them). It does not fix anything. Save the codes first.<div class="row"><button class="btn bad" id="bClearYes" type="button">Yes, clear engine codes</button><button class="btn ghost" id="bClearNo" type="button">Cancel</button></div></div>
+  <div id="codeOut" class="list"></div>
+  <div id="freezeOut"></div>
+  <div id="readyOut"></div>
+  <h2 style="margin:26px 0 8px;font-size:18px">Saved codes</h2>
+  <p class="note">Every read is saved with date and odometer. Copy and paste it to Claude.</p>
+  <textarea id="codeLog" readonly></textarea>
+  <div class="row"><button class="btn ghost" id="bCopyLog" type="button">Copy for Claude</button></div>
+</section>
+
+<section class="page" id="p-trip" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>DRIVE LOG</h2></header>
+  <div class="grid" id="tripGrid"></div>
+  <h2 style="margin:22px 0 8px;font-size:18px">Graph</h2>
+  <div class="row"><select id="gSel" style="font:16px Figtree;background:#0f1114;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px"></select></div>
+  <canvas id="graph"></canvas>
+  <div class="row"><button class="btn" id="bCsv" type="button">Export drive (CSV)</button><button class="btn ghost" id="bNewDrive" type="button">Start new log</button></div>
+  <h2 style="margin:22px 0 8px;font-size:18px">0–60 timer</h2>
+  <div class="card"><div class="val" id="zt">--<small>s</small></div><p id="zs">Stop the car to arm it. Only on a closed road.</p></div>
+</section>
+
+<section class="page" id="p-service" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>MAINTENANCE</h2></header>
+  <div class="row" style="align-items:center;gap:20px"><canvas id="ring"></canvas><div><div class="val" id="oilLeft">--</div><p class="note" id="oilSub"></p></div></div>
+  <div class="grid">
+    <label class="f">Odometer now (mi)<input id="odoNow" inputmode="numeric"></label>
+    <label class="f">Last oil change at (mi)<input id="odoOil" inputmode="numeric"></label>
+    <label class="f">Oil interval (mi)<input id="oilInt" inputmode="numeric"></label>
+  </div>
+  <div class="row"><button class="btn" id="bSaveSvc" type="button">Save</button><button class="btn ghost" id="bOilDone" type="button">Oil changed today</button></div>
+  <p class="note">Defaults from the repo: last change 137,572 mi (ledger.csv, 2026-08), interval 5,000 mi (owner's manual p.203, severe schedule). The car doesn't report its odometer, so the app adds miles it sees you drive to your last entry. Update it now and then.</p>
+</section>
+
+<section class="page" id="p-settings" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>SETTINGS</h2></header>
+  <div class="card"><h4>DATA SOURCE</h4><div class="row"><button class="btn" id="bConnect" type="button">Connect to OBD adapter</button><button class="btn ghost" id="bDemo" type="button">Use demo data</button></div><p id="connState">Demo mode.</p></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h4>SCREEN</h4><label class="tog"><input type="checkbox" id="sAwake"> Keep screen on</label><div class="row"><button class="btn ghost" id="bFull" type="button">Fullscreen</button></div></div>
+    <div class="card"><h4>VOICE</h4><label class="tog"><input type="checkbox" id="sVoice"> Voice warnings</label><div class="row"><button class="btn ghost" id="bSay" type="button">Test voice</button></div></div>
+    <div class="card"><h4>MPG ESTIMATE</h4><label class="f">Calibration factor<input id="sMpgCal" inputmode="decimal"></label><p>Fix it after a few fill-ups: real MPG ÷ app MPG. Starts at 1.0.</p></div>
+  </div>
+  <h2 style="margin:22px 0 6px;font-size:18px">Warning limits</h2>
+  <div class="warnbox">Blank = that warning is off. Fill these only from a verified source (owner's manual or specs.md). Ask Claude to look them up; don't guess. The check-engine warning needs no number and is always on.</div>
+  <div class="grid">
+    <label class="f">Coolant hot above (°F)<input id="lEct" inputmode="decimal"></label>
+    <label class="f">Battery low below (V, engine running)<input id="lVlo" inputmode="decimal"></label>
+    <label class="f">Charging high above (V)<input id="lVhi" inputmode="decimal"></label>
+    <label class="f">Fuel trim way off beyond ± (%)<input id="lTrim" inputmode="decimal"></label>
+    <label class="f">Overrev above (rpm)<input id="lRpm" inputmode="decimal"></label>
+  </div>
+  <div class="row"><button class="btn" id="bSaveLim" type="button">Save limits</button></div>
+  <p class="note">Install: in Chrome's ⋮ menu, choose "Add to Home screen". v1 · <span id="ver"></span></p>
+</section>
+
+<script>
+{
+/* ===== shared state ===== */
+const $=id=>document.getElementById(id);
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const LS={get(k,d){try{const v=localStorage.getItem('ad_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ad_'+k,JSON.stringify(v))}catch(e){}}};
+let S=Object.assign({layout:0,awake:true,voice:true,mpgCal:1,lim:{},odoNow:null,odoOil:137572,oilInt:5000,milesSince:0},LS.get('S',{}));
+const saveS=()=>LS.set('S',S);
+const D={spd:0,rpm:0,tps:0,ect:0,v:0,mpg:0,cel:0,mil:false,lat:0,lon:0,iat:0,load:0,stft:0,ltft:0,adv:0,map:0,maf:null,fuel:null};
+let hist=[],lastH=0,trip={dist:0,start:Date.now(),mpgSum:0,mpgN:0},source='demo';
+const toast=(m,ms=2500)=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),ms)};
+$('ver').textContent='build '+document.lastModified;
+
+/* ===== demo data ===== */
+const demo=t=>{const cyc=(t%16)/16,up=cyc<.65?cyc/.65:1-(cyc-.65)/.35,gear=Math.floor(up*3.3);
+ D.rpm=800+((up*3.3-gear)*3800+gear*350)*(up>.02?1:0)+Math.sin(t*9)*30;D.spd=up*72+Math.sin(t*.4)*2;D.tps=Math.max(0,(cyc<.65?55*Math.sin(cyc/.65*Math.PI):0)+Math.sin(t*3)*4);
+ D.ect=194+4*Math.sin(t*.12);D.v=14.1+.12*Math.sin(t*.8);D.mpg=Math.max(6,Math.min(48,42-D.tps*.55+Math.sin(t*.7)*2));D.cel=Math.floor(t/20)%3===2?1:0;D.mil=!!D.cel;
+ D.lat=.32*Math.sin(t*.55);D.lon=.25*Math.cos(t*.9);D.iat=72;D.load=20+up*50;D.stft=2*Math.sin(t*1.7);D.ltft=3.1;D.adv=12+up*20;D.map=32+up*55};
+
+/*__DESIGNS__*/
+
+/* ===== Luxury EV+ (owner's favorite, with more on it) ===== */
+function luxPlus(c,W,H,t){const S=H/360,G=.6;let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a1c21');g.addColorStop(1,'#08090b');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const eff=cl((D.mpg-10)/30,0,1),hue=20+eff*120,breathe=1+.06*Math.sin(t*1.2);
+ const orb=c.createRadialGradient(W/2,H*.47,0,W/2,H*.47,200*S*breathe);orb.addColorStop(0,`hsla(${hue},80%,55%,${.38*G+.12})`);orb.addColorStop(1,`hsla(${hue},80%,55%,0)`);c.fillStyle=orb;c.fillRect(0,0,W,H);
+ for(let i=0;i<26;i++){const x=(i*173.3%W+t*6*S*(1+i%3))%W,y=(i*97.7)%H+Math.sin(t*.5+i)*6*S;c.fillStyle=`hsla(${hue},70%,70%,${.06+.06*Math.sin(t+i)})`;c.beginPath();c.arc(x,y,(1+i%2)*S,0,7);c.fill()}
+ const cx=W/2,cy=H*.47,R=118*S;arcS(c,cx,cy,R,A0,A0+SW,2*S,'rgba(255,255,255,.07)');arcS(c,cx,cy,R,A0,A0+SW*cl(D.spd/100,0,1),2*S,`hsl(${hue},80%,62%)`,10*S*G);
+ txt(c,Math.round(D.spd),cx,cy+40*S,{size:124*S,font:"'Exo 2'",w:200,color:'#fff'});txt(c,'mph',cx,cy+68*S,{size:16*S,font:"'Exo 2'",w:300,color:'rgba(255,255,255,.55)',ls:2*S});
+ const bx=W*.3,bw=W*.4,by=H-30*S;c.fillStyle='rgba(255,255,255,.1)';c.fillRect(bx,by,bw,2*S);const bgd=c.createLinearGradient(bx,0,bx+bw,0);bgd.addColorStop(0,`hsla(${hue},80%,60%,.2)`);bgd.addColorStop(1,`hsl(${hue},85%,62%)`);c.fillStyle=bgd;c.fillRect(bx,by,bw*cl(D.tps,0,100)/100,2*S);
+ c.fillStyle='#fff';c.shadowColor=`hsl(${hue},90%,65%)`;c.shadowBlur=12*S*G;c.beginPath();c.arc(bx+bw*cl(D.tps,0,100)/100,by+1*S,4*S,0,7);c.fill();c.shadowBlur=0;txt(c,'Throttle '+Math.round(D.tps)+'%',bx,by-9*S,{size:11*S,font:"'Exo 2'",w:300,color:'rgba(255,255,255,.45)',align:'left'});
+ const spark=(x,y,w,h,arr,col)=>{if(arr.length<2)return;const mn=Math.min(...arr),mx=Math.max(...arr),rg=mx-mn||1;c.beginPath();arr.forEach((v,i)=>{const px=x+w*i/(arr.length-1),py=y+h-(v-mn)/rg*h;i?c.lineTo(px,py):c.moveTo(px,py)});c.strokeStyle=col;c.lineWidth=1.4*S;c.stroke()};
+ const item=(x,y,lbl,val,u,fr,col,al,arr)=>{txt(c,lbl,x,y,{size:12*S,font:"'Exo 2'",w:300,color:'rgba(255,255,255,.5)',align:al,ls:1*S});
+  if(al==='left'){txt(c,val,x,y+36*S,{size:36*S,font:"'Exo 2'",w:200,color:'#fff',align:'left'});txt(c,u,x+c.measureText(val).width+6*S,y+36*S,{size:14*S,font:"'Exo 2'",w:300,color:'rgba(255,255,255,.5)',align:'left'})}
+  else{txt(c,u,x,y+36*S,{size:14*S,font:"'Exo 2'",w:300,color:'rgba(255,255,255,.5)',align:'right'});const uw=c.measureText(u).width;txt(c,val,x-uw-6*S,y+36*S,{size:36*S,font:"'Exo 2'",w:200,color:'#fff',align:'right'})}
+  const lw=120*S,lx=al==='left'?x:x-lw;c.fillStyle='rgba(255,255,255,.1)';c.fillRect(lx,y+48*S,lw,1.5*S);c.fillStyle=col;c.fillRect(al==='left'?lx:lx+lw-lw*fr,y+48*S,lw*fr,1.5*S);if(arr)spark(lx,y+56*S,lw,16*S,arr,'rgba(255,255,255,.35)')};
+ const H2=hist.slice(-60);
+ item(36*S,H*.16,'Coolant',String(Math.round(D.ect)),'°F',cl((D.ect-100)/160,0,1),heat((D.ect-100)/160),'left',H2.map(h=>h.ect));
+ item(36*S,H*.52,'Battery',D.v.toFixed(1),'V',cl((D.v-10)/6,0,1),'#9ad1ff','left',H2.map(h=>h.v));
+ item(W-36*S,H*.16,'Efficiency now',D.mpg.toFixed(1),'mpg',eff,`hsl(${hue},80%,60%)`,'right',H2.map(h=>h.mpg));
+ const avg=trip.mpgN?trip.mpgSum/trip.mpgN:0;item(W-36*S,H*.52,'This drive',avg?avg.toFixed(1):'--','mpg avg',cl((avg-10)/30,0,1),'rgba(255,255,255,.5)','right');
+ const st=D.mil?(D.cel+' code'+(D.cel===1?'':'s')+' · check engine'):'All systems normal';txt(c,st,W-36*S,H-26*S,{size:13*S,font:"'Exo 2'",w:300,color:D.mil?'#ffb547':'rgba(255,255,255,.6)',align:'right'});
+ c.fillStyle=D.mil?'#ffb547':'#5be39a';c.shadowColor=c.fillStyle;c.shadowBlur=10*S*G;c.beginPath();c.arc(W-36*S-c.measureText(st).width-12*S,H-30*S,4*S,0,7);c.fill();c.shadowBlur=0;
+ const cs=source==='demo'?'DEMO DATA':obd.ready?'LIVE':'CONNECTING';txt(c,(obd.rec&&source!=='demo'?'● REC  ':'')+cs,36*S,H-26*S,{size:11*S,font:"'Exo 2'",w:400,color:source==='demo'?'#ffb547':obd.ready?'rgba(255,255,255,.55)':'#ffb547',align:'left',ls:2*S})}
+
+const LAYOUTS=[{n:'Luxury EV',f:luxPlus},{n:'Hypercar HUD',f:hyper},{n:'Hologram',f:holo}];
+
+/* ===== OBD over Web Bluetooth (ELM327) ===== */
+const obd={dev:null,rx:null,tx:null,buf:'',chain:Promise.resolve(),ready:false,rec:false,sup:new Set(),
+ async connect(reuse){if(!navigator.bluetooth){toast('This browser has no Bluetooth support. Use Chrome on Android.',5000);return}
+  try{if(!reuse||!this.dev){this.dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0xfff0,0xffe0,0x18f0,0xffb0,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000fff0-0000-1000-8000-00805f9b34fb']});
+    this.dev.addEventListener('gattserverdisconnected',()=>{this.ready=false;setConn('Disconnected. Reconnecting…');setTimeout(()=>this.connect(true),4000)})}
+   setConn('Connecting to '+(this.dev.name||'adapter')+'…');const srv=await this.dev.gatt.connect();const svcs=await srv.getPrimaryServices();this.rx=this.tx=null;
+   for(const s of svcs){let chs=[];try{chs=await s.getCharacteristics()}catch(e){continue}const n=chs.find(x=>x.properties.notify||x.properties.indicate),w=chs.find(x=>x.properties.write||x.properties.writeWithoutResponse);if(n&&w){this.rx=n;this.tx=w;break}}
+   if(!this.rx){setConn('Connected, but no serial channel found on this adapter. Tell Claude the adapter name: '+(this.dev.name||'?'));return}
+   await this.rx.startNotifications();this.rx.addEventListener('characteristicvaluechanged',e=>{this.buf+=new TextDecoder().decode(e.target.value)});
+   setSource('car');await this.init()}catch(e){setConn('Connect failed: '+e.message);if(reuse)setTimeout(()=>this.connect(true),6000)}},
+ send(cmd,ms=2500){const job=()=>new Promise(async res=>{this.buf='';const data=new TextEncoder().encode(cmd+'\r');try{for(let i=0;i<data.length;i+=20){const ch=data.slice(i,i+20);if(this.tx.properties.writeWithoutResponse&&this.tx.writeValueWithoutResponse)await this.tx.writeValueWithoutResponse(ch);else await this.tx.writeValue(ch)}}catch(e){return res('')}
+   const t0=Date.now();const wait=()=>{const k=this.buf.indexOf('>');if(k>=0){const out=this.buf.slice(0,k);this.buf=this.buf.slice(k+1);res(out)}else if(Date.now()-t0>ms)res(this.buf);else setTimeout(wait,15)};wait()});
+  const p=this.chain.then(job,job);this.chain=p.catch(()=>{});return p},
+ lines(r){return r.replace(/SEARCHING\.\.\./g,'').split(/[\r\n]+/).map(x=>x.replace(/\s/g,'').toUpperCase()).filter(Boolean)},
+ data(r,hdr){for(const l of this.lines(r)){const k=l.indexOf(hdr);if(k>=0){const hex=l.slice(k+hdr.length);const b=[];for(let i=0;i+1<hex.length;i+=2)b.push(parseInt(hex.substr(i,2),16));if(b.every(x=>!isNaN(x)))return b}}return null},
+ async init(){setConn('Starting adapter…');await this.send('ATZ',4000);for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP0'])await this.send(c);
+  setConn('Talking to the engine computer (K-Line can take ~10 s)…');const r=await this.send('0100',15000);const b=this.data(r,'4100');
+  if(!b){setConn('Adapter OK, but the car did not answer. Ignition ON? Reply: '+r.trim().slice(0,60));setTimeout(()=>this.init(),8000);return}
+  this.sup=new Set();b.slice(0,4).forEach((byte,i)=>{for(let j=0;j<8;j++)if(byte&(0x80>>j))this.sup.add(i*8+j+1)});
+  if(this.sup.has(0x20)){const b2=this.data(await this.send('0120',4000),'4120');if(b2)b2.slice(0,4).forEach((byte,i)=>{for(let j=0;j<8;j++)if(byte&(0x80>>j))this.sup.add(0x20+i*8+j+1)})}
+  this.ready=true;this.rec=true;setConn('Live. Car reports '+this.sup.size+' supported readings'+(this.sup.has(0x10)?' (has MAF).':' (no MAF: MPG uses an estimate).'));LS.set('sup',[...this.sup]);this.loop()},
+ async q(pid){const h=pid.toString(16).toUpperCase().padStart(2,'0');return this.data(await this.send('01'+h),'41'+h)},
+ async loop(){const fast=[0x0D,0x0C,0x11,0x05],slow=[0x01,0x0F,0x04,0x06,0x07,0x0E,0x0B,0x10,0x2F].filter(p=>p===0x01||this.sup.has(p));let i=0,lastV=0;
+  while(this.ready&&source==='car'){for(const p of fast){if(!this.ready)break;const b=await this.q(p);if(b)apply(p,b)}
+   const p=slow[i++%slow.length];const b=await this.q(p);if(b)apply(p,b);
+   if(Date.now()-lastV>3000){const r=await this.send('ATRV');const m=r.match(/(\d+(\.\d+)?)\s*V/);if(m)D.v=+m[1];lastV=Date.now()}calcMpg()}}};
+/* standard SAE J1979 scaling (Wikipedia "OBD-II PIDs"); values stored in mph / °F */
+function apply(p,b){const A=b[0],B=b[1];switch(p){
+ case 0x0C:D.rpm=(A*256+B)/4;break;case 0x0D:D.spd=A*0.621371;break;case 0x05:D.ect=(A-40)*9/5+32;break;case 0x0F:D.iat=(A-40)*9/5+32;break;
+ case 0x11:D.tps=A*100/255;break;case 0x04:D.load=A*100/255;break;case 0x06:D.stft=(A-128)*100/128;break;case 0x07:D.ltft=(A-128)*100/128;break;
+ case 0x0E:D.adv=A/2-64;break;case 0x0B:D.map=A;break;case 0x10:D.maf=(A*256+B)/100;break;case 0x2F:D.fuel=A*100/255;break;
+ case 0x01:{const mil=!!(A&0x80);if(mil&&!D.mil)say('Check engine light on');D.mil=mil;D.cel=A&0x7F;break}}}
+/* MPG: MAF if the car has it, else a speed-density estimate (2.4 L, 80% VE assumed: UNVERIFIED, calibrate with fill-ups) */
+function calcMpg(){const kph=D.spd/0.621371;let maf=D.maf;if(maf==null){const tk=((D.iat-32)*5/9)+273.15;maf=(D.rpm/120)*0.0024*0.80*(D.map*1000)*0.02897/(8.314*tk)*1000}
+ D.mpg=kph>2&&maf>0?cl(7.107*kph/maf*S.mpgCal,0,99):0}
+
+/* ===== source switching ===== */
+function setConn(m){$('connState').textContent=m;$('srcLine').textContent=m;if(source==='car')toast(m)}
+function setSource(s){source=s;if(s==='demo'){obd.ready=false;setConn('Demo mode: sample data, not your car.')}}
+$('bConnect').onclick=()=>obd.connect(false);$('bDemo').onclick=()=>{setSource('demo');toast('Demo data')};
+
+/* ===== voice warnings ===== */
+const lastSaid={};
+function say(m,key=m){if(!S.voice||!('speechSynthesis' in window))return;const now=Date.now();if(lastSaid[key]&&now-lastSaid[key]<60000)return;lastSaid[key]=now;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.rate=1;speechSynthesis.speak(u)}catch(e){}toast('⚠ '+m,4000)}
+function checkWarn(){if(source!=='car'||!obd.ready)return;const L=S.lim;
+ if(L.ect&&D.ect>L.ect)say('Coolant hot','ect');if(L.vlo&&D.rpm>500&&D.v<L.vlo)say('Battery voltage low','vlo');if(L.vhi&&D.v>L.vhi)say('Charging voltage high','vhi');
+ if(L.trim&&(Math.abs(D.stft+D.ltft)>L.trim))say('Fuel trims way off. Possible vacuum leak.','trim');if(L.rpm&&D.rpm>L.rpm)say('Over rev','rpm')}
+
+/* ===== recording ===== */
+let rows=LS.get('drive',[]);const COLS=['time','mph','rpm','coolF','iatF','volts','throttle','load','stft','ltft','timing','mapkPa','mpg'];
+let lastRec=0,lastSave=0,lastT=performance.now();
+function record(now){const dt=(now-lastT)/1000;lastT=now;if(dt>0&&dt<2)trip.dist+=D.spd*dt/3600;if(source==='car'&&dt>0&&dt<2)S.milesSince+=D.spd*dt/3600;
+ if(D.spd>2){trip.mpgSum+=D.mpg;trip.mpgN++}
+ if(now-lastH>500){hist.push({ect:D.ect,v:D.v,mpg:D.mpg});if(hist.length>240)hist.shift();lastH=now}
+ if(source==='car'&&obd.ready&&now-lastRec>1000){rows.push([new Date().toISOString(),D.spd,D.rpm,D.ect,D.iat,D.v,D.tps,D.load,D.stft,D.ltft,D.adv,D.map,D.mpg].map((x,i)=>i?+(+x).toFixed(2):x));if(rows.length>14400)rows.shift();lastRec=now}
+ if(now-lastSave>30000){LS.set('drive',rows);saveS();lastSave=now}}
+
+/* ===== drive screen ===== */
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d)};addEventListener('resize',size);size();
+const dots=()=>{$('dots').innerHTML=LAYOUTS.map((_,i)=>`<i class="${i===S.layout?'on':''}"></i>`).join('')};dots();
+const T0=performance.now();let z={armed:false,t0:0,res:null};
+function frame(now){const t=(now-T0)/1000;if(source==='demo')demo(t);record(now);checkWarn();zeroSixty(now);
+ try{ctx.setTransform(1,0,0,1,0,0);if(H>W){ctx.fillStyle='#0b0c0f';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W,0);ctx.rotate(Math.PI/2);LAYOUTS[S.layout].f(ctx,H,W,t);ctx.restore()}else LAYOUTS[S.layout].f(ctx,W,H,t)}catch(e){console.error(e)}
+ if(!$('big').hidden)bigUpdate();requestAnimationFrame(frame)}
+/* swipe = change layout, tap = big view */
+let p0=null;const drive=$('drive');
+drive.addEventListener('pointerdown',e=>{if(e.target.closest('.fab'))return;p0={x:e.clientX,y:e.clientY}});
+drive.addEventListener('pointerup',e=>{if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;const big=!$('big').hidden;p0=null;
+ if(big){if(dy>60){$('big').hidden=true}else{bigI=(bigI+1)%BIG.length;bigUpdate()}return}
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){S.layout=(S.layout+(dx<0?1:LAYOUTS.length-1))%LAYOUTS.length;saveS();dots();toast(LAYOUTS[S.layout].n,1200)}
+ else if(Math.abs(dx)<10&&Math.abs(dy)<10){bigI=0;$('big').hidden=false;bigUpdate()}});
+const BIG=[['Coolant',()=>Math.round(D.ect),'°F'],['Efficiency',()=>D.mpg.toFixed(1),'mpg'],['Speed',()=>Math.round(D.spd),'mph'],['Battery',()=>D.v.toFixed(1),'V'],['Throttle',()=>Math.round(D.tps),'%']];let bigI=0;
+function bigUpdate(){const b=BIG[bigI];$('bigV').textContent=b[1]();$('bigL').textContent=b[0].toUpperCase()+' · '+b[2]}
+
+/* ===== pages ===== */
+const PAGES=['health','codes','trip','service','settings'];
+function go(p){$('sheet').hidden=true;PAGES.forEach(x=>$('p-'+x).hidden=x!==p);if(p==='health')health();if(p==='trip')tripPage();if(p==='service')svc();if(p==='codes')codeLog();if(p==='settings')loadSet();LS.set('page',p)}
+$('menuBtn').onclick=()=>{$('sheet').hidden=false};$('sheetClose').onclick=()=>{$('sheet').hidden=true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+setInterval(()=>{if(!$('p-health').hidden)health();if(!$('p-trip').hidden)tripPage(true)},1000);
+function card(h,v,u,p){return`<div class="card"><h4>${h}</h4><div class="val">${v}<small>${u}</small></div>${p?`<p>${p}</p>`:''}</div>`}
+function health(){const f=(x,d=0)=>source==='demo'||obd.ready?(+x).toFixed(d):'--';$('healthGrid').innerHTML=[
+ card('BATTERY',f(D.v,1),'V','Engine running: shows charging. Engine off: shows resting battery.'),
+ card('COOLANT',f(D.ect),'°F','Engine temperature.'),card('INTAKE AIR',f(D.iat),'°F','Air going into the engine.'),
+ card('SHORT-TERM FUEL TRIM',f(D.stft,1),'%','Quick fuel correction. Swings around zero are normal.'),
+ card('LONG-TERM FUEL TRIM',f(D.ltft,1),'%','Learned correction. Large positive = engine adding fuel (often a vacuum leak). Large negative = removing fuel.'),
+ card('ENGINE LOAD',f(D.load),'%',''),card('TIMING ADVANCE',f(D.adv),'°',''),card('INTAKE PRESSURE',f(D.map),'kPa','Low at idle (vacuum), near outside air pressure at full throttle.'),
+ card('CHECK ENGINE',D.mil?'ON':'OFF','',D.mil?D.cel+' stored code(s). See Diagnostics.':'No light.')].join('')}
+/* --- diagnostics --- */
+const DTC={P0101:'Mass air flow circuit range/performance',P0102:'Mass air flow circuit low input',P0106:'MAP sensor circuit range/performance',P0107:'MAP sensor circuit low input',P0108:'MAP sensor circuit high input',P0112:'Intake air temp sensor low input',P0113:'Intake air temp sensor high input',P0116:'Coolant temp sensor range/performance',P0117:'Coolant temp sensor low input',P0118:'Coolant temp sensor high input',P0122:'Throttle position sensor low input',P0123:'Throttle position sensor high input',P0128:'Coolant thermostat: engine below regulating temperature',P0131:'O2 sensor low voltage (bank 1 sensor 1)',P0133:'O2 sensor slow response (bank 1 sensor 1)',P0134:'O2 sensor no activity (bank 1 sensor 1)',P0135:'O2 sensor heater circuit (bank 1 sensor 1)',P0137:'O2 sensor low voltage (bank 1 sensor 2)',P0141:'O2 sensor heater circuit (bank 1 sensor 2)',P0171:'System too lean (bank 1)',P0172:'System too rich (bank 1)',P0300:'Random/multiple cylinder misfire',P0301:'Cylinder 1 misfire',P0302:'Cylinder 2 misfire',P0303:'Cylinder 3 misfire',P0304:'Cylinder 4 misfire',P0325:'Knock sensor 1 circuit',P0335:'Crankshaft position sensor A circuit',P0340:'Camshaft position sensor A circuit',P0420:'Catalyst efficiency below threshold (bank 1)',P0440:'EVAP system malfunction',P0441:'EVAP incorrect purge flow',P0442:'EVAP small leak',P0455:'EVAP large leak',P0456:'EVAP very small leak',P0500:'Vehicle speed sensor',P0505:'Idle air control system',P0506:'Idle speed lower than expected',P0507:'Idle speed higher than expected',P0562:'System voltage low',P0563:'System voltage high',P0601:'Control module memory checksum error',P0685:'ECM/PCM power relay control circuit open',P0700:'Transmission control system (see transmission codes)',P0730:'Incorrect gear ratio',P0740:'Torque converter clutch circuit'};
+const meaning=c=>DTC[c]?DTC[c]+' (generic SAE meaning from memory: verify)':(/^P1/.test(c)?'Honda-specific code: look it up (tsb-guide, Chilton) or ask Claude':'Not in the built-in list: ask Claude');
+const decodeDTC=(a,b)=>'PCBU'[a>>6]+((a>>4)&3)+(a&15).toString(16).toUpperCase()+(b>>4).toString(16).toUpperCase()+(b&15).toString(16).toUpperCase();
+function parseDTCs(r,hdr){const out=[];for(const l of obd.lines(r)){let k=l.indexOf(hdr);if(k<0)continue;let hex=l.slice(k+2);if((hex.length/2)%2===1)hex=hex.slice(2);for(let i=0;i+3<hex.length;i+=4){const a=parseInt(hex.substr(i,2),16),b=parseInt(hex.substr(i+2,2),16);if(a||b)out.push(decodeDTC(a,b))}}return[...new Set(out)]}
+const needCar=()=>{if(source!=='car'||!obd.ready){toast('Connect to the car first (Settings).');return true}return false};
+$('bRead').onclick=async()=>{if(needCar())return;$('codeOut').innerHTML='<p class="note">Reading…</p>';const st=parseDTCs(await obd.send('03',6000),'43'),pd=parseDTCs(await obd.send('07',6000),'47');
+ const all=st.map(c=>[c,'Stored']).concat(pd.filter(c=>!st.includes(c)).map(c=>[c,'Pending']));
+ $('codeOut').innerHTML=all.length?all.map(([c,k])=>`<div class="dtc"><b>${c}</b><span>${meaning(c)}</span><small>${k}</small></div>`).join(''):'<p class="note ok">No engine codes stored or pending.</p>';
+ const log=LS.get('codes',[]);log.push({when:new Date().toLocaleString(),odo:odoEst(),codes:all.map(([c,k])=>c+' ('+k.toLowerCase()+')')});LS.set('codes',log);codeLog()};
+$('bClear').onclick=()=>{$('clearBox').hidden=false};$('bClearNo').onclick=()=>{$('clearBox').hidden=true};
+$('bClearYes').onclick=async()=>{$('clearBox').hidden=true;if(needCar())return;const r=await obd.send('04',6000);toast(/44/.test(r.replace(/\s/g,''))?'Engine codes cleared.':'Clear did not confirm: '+r.trim().slice(0,40),4000)};
+$('bFreeze').onclick=async()=>{if(needCar())return;const ff=async(pid)=>{const h=pid.toString(16).toUpperCase().padStart(2,'0');return obd.data(await obd.send('02'+h+'00',4000),'42'+h+'00')};
+ const dt=await ff(0x02);if(!dt||!(dt[0]||dt[1])){$('freezeOut').innerHTML='<p class="note">No freeze frame stored.</p>';return}
+ const rows2=[['Code that set it',decodeDTC(dt[0],dt[1])]];const add=async(p,l,fn)=>{const b=await ff(p);if(b)rows2.push([l,fn(b)])};
+ await add(0x05,'Coolant',b=>Math.round((b[0]-40)*9/5+32)+' °F');await add(0x0C,'RPM',b=>Math.round((b[0]*256+b[1])/4));await add(0x0D,'Speed',b=>Math.round(b[0]*0.621371)+' mph');await add(0x04,'Load',b=>Math.round(b[0]*100/255)+' %');await add(0x06,'Short trim',b=>((b[0]-128)*100/128).toFixed(1)+' %');await add(0x07,'Long trim',b=>((b[0]-128)*100/128).toFixed(1)+' %');
+ $('freezeOut').innerHTML='<h2 style="font-size:18px;margin:20px 0 8px">Freeze frame</h2><div class="mon">'+rows2.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')+'</div>'};
+$('bReady').onclick=async()=>{if(needCar())return;const b=await obd.q(0x01);if(!b){toast('No answer');return}const [A,B,C,Dd]=b;
+ const mons=[['Misfire',B&1,B&16],['Fuel system',B&2,B&32],['Components',B&4,B&64]];const names=['Catalyst','Heated catalyst','EVAP','Secondary air','A/C refrigerant','O2 sensor','O2 sensor heater','EGR'];
+ if(!(B&8))names.forEach((n,i)=>mons.push([n,C&(1<<i),Dd&(1<<i)]));
+ $('readyOut').innerHTML='<h2 style="font-size:18px;margin:20px 0 8px">Readiness monitors</h2><div class="mon">'+mons.map(([n,s,inc])=>`<div><span>${n}</span><b class="${!s?'na':inc?'inc':'ok'}">${!s?'n/a':inc?'Not ready':'Ready'}</b></div>`).join('')+'</div><p class="note">MIL '+(A&0x80?'ON':'off')+' · '+(A&0x7F)+' stored code(s).</p>'};
+function codeLog(){const log=LS.get('codes',[]);$('codeLog').value=log.length?'Engine code reads (Accord Dash):\n'+log.map(r=>`${r.when}, odometer ~${r.odo??'not set'} mi: ${r.codes.join(', ')||'no codes'}`).join('\n'):'No reads saved yet.'}
+$('bCopyLog').onclick=async()=>{try{await navigator.clipboard.writeText($('codeLog').value);toast('Copied')}catch(e){$('codeLog').select();toast('Long-press to copy')}};
+/* --- drive log --- */
+const GCH=[['mph',1],['coolF',3],['volts',5],['mpg',12],['stft',8],['ltft',9],['rpm',2],['throttle',6]];
+$('gSel').innerHTML=GCH.map(([n,i])=>`<option value="${i}">${n}</option>`).join('');$('gSel').onchange=()=>tripPage();
+function tripPage(light){const mins=(Date.now()-trip.start)/60000,avg=trip.mpgN?trip.mpgSum/trip.mpgN:0;
+ $('tripGrid').innerHTML=card('RECORDING',source==='car'&&obd.ready?'ON':'OFF','',source==='car'?rows.length+' samples saved on this phone':'Only records real car data.')+card('THIS DRIVE',trip.dist.toFixed(1),'mi',Math.round(mins)+' min since app opened')+card('AVG MPG (EST.)',avg?avg.toFixed(1):'--','mpg','Estimate. Calibrate in Settings.');
+ if(light)return;const g=$('graph'),d=Math.min(devicePixelRatio||1,2),gw=g.width=g.clientWidth*d,gh=g.height=g.clientHeight*d,c=g.getContext('2d'),ci=+$('gSel').value,data=rows.map(r=>r[ci]);
+ c.fillStyle='#14161a';c.fillRect(0,0,gw,gh);if(data.length<2){c.fillStyle='#8d939c';c.font=`${14*d}px Figtree`;c.fillText('No recorded drive yet. Connect to the car and drive.',16*d,gh/2);return}
+ const mn=Math.min(...data),mx=Math.max(...data),rg=mx-mn||1,pad=28*d;c.strokeStyle='#23262c';c.lineWidth=1;[0,.5,1].forEach(f=>{const y=pad+(gh-2*pad)*f;c.beginPath();c.moveTo(pad,y);c.lineTo(gw-8*d,y);c.stroke();c.fillStyle='#8d939c';c.font=`${11*d}px Figtree`;c.fillText((mx-rg*f).toFixed(1),4*d,y-3*d)});
+ c.beginPath();data.forEach((v,i)=>{const x=pad+(gw-pad-8*d)*i/(data.length-1),y=pad+(gh-2*pad)*(1-(v-mn)/rg);i?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle='#5be39a';c.lineWidth=2*d;c.stroke()}
+$('bCsv').onclick=()=>{if(!rows.length){toast('Nothing recorded yet');return}const csv=COLS.join(',')+'\n'+rows.map(r=>r.join(',')).join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='accord-drive-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download blocked')}};
+$('bNewDrive').onclick=()=>{if($('bNewDrive').dataset.sure){rows=[];LS.set('drive',rows);trip={dist:0,start:Date.now(),mpgSum:0,mpgN:0};$('bNewDrive').dataset.sure='';$('bNewDrive').textContent='Start new log';tripPage()}else{$('bNewDrive').dataset.sure='1';$('bNewDrive').textContent='Tap again: erase saved drive'}};
+function zeroSixty(now){if(D.spd<1){if(!z.armed){z.armed=true;z.t0=0;$('zs').textContent='Armed. Go when safe (closed road only).'}}else if(z.armed&&!z.t0){z.t0=now}
+ if(z.armed&&z.t0&&D.spd>=60){z.res=(now-z.t0)/1000;z.armed=false;z.t0=0;$('zt').innerHTML=z.res.toFixed(2)+'<small>s</small>';$('zs').textContent='Last run. Stop to re-arm.'}
+ if(z.armed&&z.t0&&now-z.t0>30000){z.armed=false;z.t0=0}}
+/* --- maintenance --- */
+const odoEst=()=>S.odoNow?Math.round(S.odoNow+S.milesSince):null;
+function svc(){$('odoNow').value=odoEst()??'';$('odoOil').value=S.odoOil??'';$('oilInt').value=S.oilInt??'';
+ const now=odoEst(),left=now!=null?S.odoOil+S.oilInt-now:null,f=left!=null?cl(left/S.oilInt,0,1):0;$('oilLeft').innerHTML=left==null?'Enter odometer':(left>=0?left.toLocaleString()+'<small>mi to oil change</small>':'<span style="color:var(--bad)">'+(-left).toLocaleString()+'</span><small>mi overdue</small>');
+ $('oilSub').textContent='Due at '+(S.odoOil+S.oilInt).toLocaleString()+' mi';const g=$('ring'),d=Math.min(devicePixelRatio||1,2),s=g.width=g.height=170*d,c=g.getContext('2d');c.clearRect(0,0,s,s);
+ c.lineWidth=10*d;c.lineCap='round';c.strokeStyle='#23262c';c.beginPath();c.arc(s/2,s/2,s/2-12*d,A0,A0+SW);c.stroke();c.strokeStyle=f>.2?'#5be39a':f>0?'#ffb547':'#ff4d5e';c.beginPath();c.arc(s/2,s/2,s/2-12*d,A0,A0+SW*Math.max(.01,f));c.stroke();
+ c.fillStyle='#f1f2f4';c.font=`200 ${40*d}px 'Exo 2'`;c.textAlign='center';c.fillText(Math.round(f*100)+'%',s/2,s/2+14*d);c.font=`300 ${12*d}px 'Exo 2'`;c.fillStyle='#8d939c';c.fillText('OIL LIFE',s/2,s/2+36*d)}
+$('bSaveSvc').onclick=()=>{const n=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)?x:null};const o=n($('odoNow').value);if(o!=null){S.odoNow=o;S.milesSince=0}const l=n($('odoOil').value);if(l!=null)S.odoOil=l;const iv=n($('oilInt').value);if(iv)S.oilInt=iv;saveS();svc();toast('Saved')};
+$('bOilDone').onclick=()=>{const now=odoEst();if(now==null){toast('Enter the odometer first');return}S.odoOil=now;saveS();svc();toast('Oil change logged at '+now.toLocaleString()+' mi. Tell Claude so it goes in log.md.',5000)};
+/* --- settings --- */
+const LIM=[['lEct','ect'],['lVlo','vlo'],['lVhi','vhi'],['lTrim','trim'],['lRpm','rpm']];
+function loadSet(){$('sAwake').checked=S.awake;$('sVoice').checked=S.voice;$('sMpgCal').value=S.mpgCal;LIM.forEach(([id,k])=>$(id).value=S.lim[k]??'')}
+$('bSaveLim').onclick=()=>{LIM.forEach(([id,k])=>{const x=parseFloat($(id).value);if(isFinite(x))S.lim[k]=x;else delete S.lim[k]});const c=parseFloat($('sMpgCal').value);if(isFinite(c)&&c>0)S.mpgCal=c;saveS();toast('Limits saved')};
+$('sAwake').onchange=e=>{S.awake=e.target.checked;saveS();wake()};$('sVoice').onchange=e=>{S.voice=e.target.checked;saveS()};
+$('bSay').onclick=()=>{const v=S.voice;S.voice=true;delete lastSaid.test;say('Voice warnings are working','test');S.voice=v};
+$('bFull').onclick=()=>{try{document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(()=>{})}catch(e){}};
+let lock=null;async function wake(){try{if(S.awake&&'wakeLock' in navigator&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen');else if(lock){lock.release();lock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{wake();if(document.visibilityState==='hidden'){LS.set('drive',rows);saveS()}});wake();
+/* phone motion for g-force (used by designs when live) */
+addEventListener('devicemotion',e=>{if(source==='demo')return;const a=e.acceleration||{};if(a.x!=null){D.lat=D.lat*.8+(a.x/9.81)*.2;D.lon=D.lon*.8+(a.y/9.81)*.2}});
+
+/* ===== start ===== */
+setSource('demo');
+const start=()=>{requestAnimationFrame(frame);const last=LS.get('page','drive');if(last&&last!=='drive')go(last);
+ setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').remove(),700)},matchMedia('(prefers-reduced-motion: reduce)').matches?100:1600)};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start,start);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
