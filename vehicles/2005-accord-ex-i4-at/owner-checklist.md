@@ -51,13 +51,13 @@ chat files it (photos → `sources/photos/`, paperwork → `receipts/`).
 - [ ] Oil drain bolt socket size (lead: 17 mm, COMMUNITY; test-fit, record in the oil change procedure).
 - [ ] Right axle: brand/part number on the tag or boot clamp; right axle seal dry?
 
-**Dash pod (OBD screen): no measuring, print the fit kit** (`mods/dash-pod-print/README.md`, Round 1)
-- [ ] Ruler frame: phone in face down, photo from straight above + photo of the button side.
-- [ ] Radius gauge: R number that fits the phone corner.
-- [ ] Slat gauge at the vent: slot number, slats horizontal/vertical, comb fits between slats?
-- [ ] Cup gauge: lowest number above the cup holder rim; did it touch bottom?
-- [ ] Hold the ruler frame at the spot from the driver's seat: road, Eonon screen, climate
-      knobs all visible? Photo.
+**Dash pod (OBD screen): print `mods/dash-pod-print/measure-pages.pdf` at 100 %, take photos**
+- [ ] Page 1: card in box, phone face down, photo from straight above.
+- [ ] Page 2: 3 low side photos (button side, USB-C end, top end) on the ruler.
+- [ ] Page 3 (cut out): cup strip across and standing in the cup holder; slat card at the
+      vent's slat ends + one photo of the whole vent.
+- [ ] Page 4 (cut out): hold the template at the spot, photo from the driver's seat.
+- [ ] Send original photos (Drive), not chat-pasted ones, for pages 1 and 2.
 
 ## 2. Phone call A: Honda dealer **parts counter**, with the VIN (`vehicle.json`), ~15 min
 Ask for the part number **for this VIN** and the price of each:

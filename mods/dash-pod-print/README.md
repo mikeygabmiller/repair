@@ -9,12 +9,13 @@ fully reversible.** Not a repair item, so no car specs here; the phone sizes are
 
 **Status: designed, not printed.** The phone outline comes from Motorola's spec page as quoted
 in a search result (the page itself wasn't opened; the owner's caliper check confirms it). Buttons, camera and
-corner radius are **guesses** until the fit kit is printed (Round 1 below). No measuring
+corner radius are **guesses** until the owner sends the Round 1 photos (paper pages). No measuring
 needed.
 
 ## Files
 | File | What |
 |---|---|
+| `measure-pages.pdf` | **Print this first.** 4 paper pages for the measuring photos (`make_pages.py` makes it) |
 | `dash-pod.scad` | The design (OpenSCAD). Every size is a variable at the top |
 | `build.py` | Makes every STL: `python3 build.py`, or with measurements: `python3 build.py pwr_from_bottom=88 slat_t=1.8` |
 | `preview/` | Pictures of the fit kit and the assembled pod |
@@ -32,7 +33,32 @@ The design leaves wide openings at both ends (56 mm at the USB end, 30 mm at the
 so the port, jack, mic and speaker stay clear wherever they turn out to be. A notch in the
 bezel over the earpiece keeps a top speaker clear too.
 
-## Round 1: print the fit kit (no measuring)
+## Round 1: paper pages + photos (no measuring, no printing plastic)
+Print `measure-pages.pdf` on a normal printer (**100 % / "Actual size"**), put the phone on
+the pages, take the photos, send them. Claude reads every size off the photos. Made by
+`make_pages.py`.
+
+| Page | What you do | Photos to send | What Claude gets from it |
+|---|---|---|---|
+| 1 Phone back | Card or license in its box. Phone **face down** in the outline, USB-C to the right | 1, from straight above, ~3 ft up, all 4 black squares in it, no flash | Outline size, corner radius, camera island spot and size. `../tool-tray-print/scan.py` flattens it to true scale; the card fixes any printer shrink |
+| 2 Buttons and ends | Phone face down, edge touching the ruler line, end against the bar | 3, from the side with the camera low: button side, USB-C end, top end | Button positions and lengths; port, jack, mic and speaker spots |
+| 3 Car strips (cut out) | Cup strip across the cup holder, then standing in it; slat card against the end of the vent slats | 2 cup + 1 close slat + 1 whole vent | Cup holder diameter and depth; slat thickness, gap, depth, direction |
+| 4 Size template (cut out) | The pod's real front size: hold it at the spot from the driver's seat | 1 | Does it block the road, the Eonon screen or the climate knobs? |
+
+Send the **original photos** (upload to Google Drive, or attach as files): images pasted into
+chat arrive shrunk (2026-11-18 tool-tray note). Shrunk ones still work for pages 3 and 4.
+
+Why this works: the black squares tell Claude exactly how the page is tilted in the photo,
+so it can be flattened to a true top view; the card is a known size (85.60 x 53.98 mm), so
+even a page printed a bit small reads true. Page 2's ruler sits right under the phone's
+edge, so a side photo reads positions directly. Expect about 0.5 mm accuracy, which every
+clearance in the design covers. Not covered: the camera bump height (a top view can't see
+it), so the camera pocket stays deep (1.6 mm) until the test frame shows otherwise.
+
+**Backup: printed fit kit.** If photos don't come out, the plastic gauges below do the same
+job.
+
+## Printed fit kit (backup to Round 1)
 Four quick PLA prints replace the ruler and calipers. Each one has the numbers printed on
 it: you read a number or send a photo, and Claude sets the sizes. About 70 g of PLA total.
 
@@ -167,7 +193,7 @@ Freight is cheapest per screw and covers future prints; single packs (Hillman at
 store) cost more per screw but you can buy today. Prices UNVERIFIED; check the listing.
 
 ## Fit-check list
-0. **Fit kit** (Round 1 above), then Claude remakes the STLs.
+0. **Round 1 photos** (paper pages), then Claude remakes the STLs.
 1. **Test frame (PLA)**: drop the phone in face down. Look for:
    - Bezel covers only the black border, none of the picture (swipe from each edge to check).
    - Power and volume line up with their openings and press without catching.
@@ -195,7 +221,7 @@ acts as a little press and keeps the nut aligned with the hole.
 | Phase | What | Status |
 |---|---|---|
 | 0 | Design, STLs with guesses | Done 2026-12-02 |
-| 1 | Fit kit (PLA): ruler frame, radius, slat and cup gauges; photos/numbers to Claude | Ready to print 2026-12-02 |
+| 1 | Paper pages (`measure-pages.pdf`) + photos to Claude; printed fit kit only as backup | Ready 2026-12-02 |
 | 2 | Claude remakes STLs; test frame + dovetail test (PLA) | |
 | 3 | Housing in PETG | |
 | 4 | Mount(s) | |
