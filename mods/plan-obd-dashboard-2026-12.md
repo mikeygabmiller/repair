@@ -38,6 +38,26 @@ the dashboard with app pinning, printed housing (separate chat). Adapter: Vgate 
 BT3.0/BLE4.0 (Amazon, due Thu 2026-12-03). Dashboard = web app in Chrome (Web Bluetooth).
 ESP32 screens set aside.
 
+**Screen changed (owner, 2026-12-02, later): a spare iPhone, not the Moto G Play** ("the
+Moto isn't an option right now"). Frameo in the car was considered and advised against: no
+Bluetooth expected, no battery (reboots every start), too big to mount without blocking
+the view, heat. It stays the home wall screen. What changes with an iPhone:
+- **No Web Bluetooth in Safari or Chrome on iOS.** The dashboard runs in **Bluefy – Web BLE
+  Browser** (free; App Store listing says iOS 12.0 or later, site must be HTTPS; the
+  Netlify app is). Whether Bluefy talks to the Vgate is UNVERIFIED: test it.
+- The Vgate iCar Pro is dual BT3.0/BLE4.0; iOS uses only BLE. Connect from inside the app,
+  not from iOS Bluetooth settings (COMMUNITY).
+- Lock to one app with iOS **Guided Access** (Settings → Accessibility), Auto-Lock off.
+- Old iPhone battery plugged in on every drive in a hot car: check it isn't already swollen
+  (screen lifting, phone rocks on a table) before mounting.
+- `dash-pod-print/` was drawn for the Moto G Play's outline: it needs the iPhone's model
+  and size before printing.
+- Test order when the Vgate arrives (Thu 2026-12-03): (1) Car Scanner on the iPhone with
+  the Vgate, engine running, to prove adapter + car + phone; (2) the Accord Dash app in
+  Bluefy. Free fallback to try: Car Scanner on the Eonon head unit (UNVERIFIED that its
+  Bluetooth lets apps reach the Vgate).
+- Still needed from the owner: iPhone model and iOS version (Settings → General → About).
+
 ## App answers (owner's questionnaire, `mods/obd-app-questionnaire.html`, 2026-12-02)
 - Landscape, always on every drive, mount spot undecided. Wants lots of info, "as many as fit".
 - **Rated all 8 design concepts "Nope", no favorite.** Next: ask for a photo or
