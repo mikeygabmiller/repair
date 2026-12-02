@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge Picker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a garage project
+   IDEA an instrument-cluster showroom: pick a cluster, see it running
+   PICTURE a big live car-screen preview in a bezel, animated with sample engine data
+   COLOUR white / near-black ground, ink, signal red accent; the screens carry their own palettes
+   TYPE Figtree 800 for headings + Figtree; Barlow Semi Condensed on the gauges
+   LAYOUT title over the preview; option sections stacked below; picks box last, sticky copy */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eceef1);--mute:light-dark(#5b626b,#9aa3ad);--line:light-dark(#dfe2e6,#2a3038);--panel:light-dark(#f4f5f7,#161b22);--acc:#e6261f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.bezel{background:#1b1d20;border-radius:22px;padding:clamp(10px,2vw,18px);box-shadow:inset 0 0 0 2px #2c2f34;max-width:860px}
+.bezel svg{display:block;width:100%;height:auto;border-radius:8px}
+.cap{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin-top:10px}
+section{border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.card{background:var(--panel);border:2px solid transparent;border-radius:14px;padding:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--line)}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card[aria-pressed=true]{border-color:var(--acc)}
+.card svg{display:block;width:100%;height:auto;border-radius:6px}
+.card b{display:block;margin-top:8px}
+.card span{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip small{opacity:.75;margin-left:4px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.warn{color:var(--acc);font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:12px;padding:12px;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.checks small{display:block;color:var(--mute);font-size:14px}
+textarea{width:100%;min-height:190px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:48px}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+#copied{font-weight:600}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Gauge Picker</h1>
+  <p class="lede">Tap what you like in each section. The screen below updates live with sample data (not your car yet). When you're done, hit <b>Copy my picks</b> at the bottom and paste it back to me.</p>
+  <div class="bezel" id="big"></div>
+  <div class="cap"><span id="capStyle"></span><span id="capTheme"></span><span id="capSize"></span></div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2>1. Layout style</h2>
+  <p class="sub">How the gauges are drawn.</p>
+  <div class="cards" id="styles"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>2. Colors</h2>
+  <p class="sub">"Daylight" is easiest to read in sun. "Amber night" is easiest on the eyes after dark.</p>
+  <div class="cards" id="themes"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>3. Gauges <span id="count" style="color:var(--mute);font-weight:600"></span></h2>
+  <p class="sub">Pick up to 6, in the order you tap them. The first one is the big one in the "Focus" layout.</p>
+  <div class="chips" id="gauges"></div>
+  <p class="note">Your Accord's data port is the slow kind (K-Line, no CAN), so every gauge you add makes the others update slower. 4 is the sweet spot; we'll measure the real speed in your car. <span class="warn" id="max" hidden>That's 6. Untap one to swap.</span></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>4. Screen</h2>
+  <p class="sub">Changes the preview shape.</p>
+  <div class="chips" id="sizes"></div>
+  <div class="chips" id="units" style="margin-top:10px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>5. Extras</h2>
+  <p class="sub">Warning limits get set later from verified numbers for your car, not guessed.</p>
+  <div class="checks" id="extras"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Your picks</h2>
+  <p class="sub">Copy this and paste it back in the chat.</p>
+  <textarea id="out" readonly aria-label="Your picks"></textarea>
+  <div class="row"><button class="btn" id="copy" type="button">Copy my picks</button><span id="copied" aria-live="polite"></span></div>
+</div></section>
+
+<script>
+{
+const FONT="'Barlow Semi Condensed',Figtree,sans-serif";
+const STYLES=[
+ {id:'round',name:'Modern dials',desc:'Clean arcs, number in the middle.'},
+ {id:'grid',name:'Numbers grid',desc:'Big digits in tiles. Fastest to read.'},
+ {id:'bars',name:'Race bars',desc:'Bar graphs plus a shift-light strip.'},
+ {id:'analog',name:'Classic needles',desc:'Tick marks and needles, old-school.'},
+ {id:'focus',name:'Focus',desc:'One huge reading, the rest small below.'}];
+const THEMES=[
+ {id:'red',name:'Red line',bg:'#0b0b0c',ink:'#f4f4f4',dim:'#34363b',acc:'#e5222b',hot:'#ffd400'},
+ {id:'amber',name:'Amber night',bg:'#0d0a05',ink:'#ffb347',dim:'#3e2d12',acc:'#ffcc33',hot:'#ff4b2b'},
+ {id:'ice',name:'Ice blue',bg:'#050b12',ink:'#e8f4ff',dim:'#17324a',acc:'#33b6ff',hot:'#ff4b5c'},
+ {id:'day',name:'Daylight',bg:'#000000',ink:'#ffffff',dim:'#3a3a3a',acc:'#ffe600',hot:'#ff2d2d'},
+ {id:'green',name:'Green glow',bg:'#020a04',ink:'#9dffb2',dim:'#123a1c',acc:'#39ff6a',hot:'#ffcf3a'}];
+const SIZES=[{id:'43',name:'4.3" screen',W:500,H:300},{id:'28',name:'2.8" screen',W:400,H:300},{id:'phone',name:'Phone sideways',W:600,H:280}];
+const G=[
+ {id:'rpm',name:'RPM',u:'rpm',min:0,max:8000,dec:0},
+ {id:'spd',name:'Speed',u:'mph',uM:'km/h',min:0,max:120,dec:0,m:1.609},
+ {id:'ect',name:'Coolant temp',short:'Coolant',u:'°F',uM:'°C',min:100,max:260,dec:0,c:1},
+ {id:'v',name:'Battery voltage',short:'Volts',u:'V',min:10,max:16,dec:1},
+ {id:'iat',name:'Intake air temp',short:'Intake air',u:'°F',uM:'°C',min:0,max:150,dec:0,c:1},
+ {id:'load',name:'Engine load',short:'Load',u:'%',min:0,max:100,dec:0},
+ {id:'tps',name:'Throttle',u:'%',min:0,max:100,dec:0},
+ {id:'stft',name:'Short fuel trim',short:'ST trim',u:'%',min:-25,max:25,dec:1},
+ {id:'ltft',name:'Long fuel trim',short:'LT trim',u:'%',min:-25,max:25,dec:1},
+ {id:'adv',name:'Timing advance',short:'Timing',u:'°',min:-10,max:50,dec:0},
+ {id:'map',name:'Intake pressure (MAP)',short:'MAP',u:'kPa',min:0,max:110,dec:0},
+ {id:'o2',name:'O2 sensor',short:'O2',u:'V',min:0,max:1,dec:2}];
+const EXTRAS=[
+ {id:'shift',name:'Shift light',d:'Screen flashes at an RPM you choose.'},
+ {id:'warn',name:'Warning flash',d:'Gauge turns red if coolant runs hot or voltage drops.'},
+ {id:'beep',name:'Warning beep',d:'Needs a screen with a speaker.'},
+ {id:'cel',name:'Check-engine alert',d:'Shows the trouble code on screen when the light comes on.'},
+ {id:'peak',name:'Max / min memory',d:'Tap a gauge to see its highest and lowest this drive.'},
+ {id:'dim',name:'Auto night dim',d:'Dims the screen after dark.'},
+ {id:'timer',name:'0–60 timer',d:'Just for fun. Only on a closed road.'}];
+let S={style:'round',theme:'red',size:'43',units:'us',gauges:['rpm','spd','ect','v'],extras:['warn']};
+try{const s=JSON.parse(localStorage.getItem('gp')||'null');if(s&&s.gauges)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('gp',JSON.stringify(S))}catch(e){}};
+const byId=(a,id)=>a.find(x=>x.id===id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let t=0;
+const sim=()=>{const cyc=(t%14)/14;const up=cyc<.7?cyc/.7:1-(cyc-.7)/.3;const gear=Math.floor(up*3.2);const rpm=800+((up*3.2-gear)*3600+gear*400)*(up>.02?1:0)+Math.sin(t*7)*25;
+ return{rpm,spd:up*68+Math.sin(t*.3)*2,ect:194+3*Math.sin(t*.09),v:14.1+.15*Math.sin(t*.7),iat:70+5*Math.sin(t*.05),load:18+up*55+Math.sin(t*3)*4,tps:Math.max(0,up*60+Math.sin(t*2)*6),stft:2.3*Math.sin(t*1.7),ltft:3.1,adv:12+up*20,map:32+up*55,o2:.45+.4*Math.sin(t*4.3)}};
+const val=(g,d)=>{let v=d[g.id];if(S.units==='m'){if(g.m)v*=g.m;if(g.c)v=(v-32)*5/9}return v};
+const rng=g=>{if(S.units==='m'&&g.c)return[(g.min-32)*5/9,(g.max-32)*5/9];if(S.units==='m'&&g.m)return[g.min,g.max*g.m];return[g.min,g.max]};
+const frac=(g,d)=>{const[a,b]=rng(g);return clamp((val(g,d)-a)/(b-a),0,1)};
+const unit=g=>S.units==='m'&&g.uM?g.uM:g.u;
+const fmt=(g,d)=>val(g,d).toFixed(g.dec);
+const lab=g=>g.short||g.name;
+const P=(cx,cy,r,a)=>(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);
+const arc=(cx,cy,r,a0,a1)=>`M${P(cx,cy,r,a0)} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${P(cx,cy,r,Math.max(a0+.001,a1))}`;
+const A0=Math.PI*.75,SW=Math.PI*1.5;
+const T=(x,y,s,fill,txt,anch='middle',w=700)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${s.toFixed(1)}" fill="${fill}" font-family="${FONT}" font-weight="${w}" text-anchor="${anch}">${txt}</text>`;
+const cells=(n,W,H,top=0)=>{const cols=n<=3?n:n===4?2:3,rows=Math.ceil(n/cols),cw=W/cols,ch=(H-top)/rows;return Array.from({length:n},(_,i)=>({x:(i%cols)*cw,y:top+Math.floor(i/cols)*ch,w:cw,h:ch}))};
+const hotC=(th,f)=>S.extras.includes('warn')&&f>.92?th.hot:th.acc;
+const R={
+ round(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),r=Math.min(c.w,c.h*1.02)/2-10,cx=c.x+c.w/2,cy=c.y+c.h/2+r*.08;
+  return`<path d="${arc(cx,cy,r,A0,A0+SW)}" stroke="${th.dim}" stroke-width="${r*.13}" fill="none" stroke-linecap="round"/><path d="${arc(cx,cy,r,A0,A0+SW*f)}" stroke="${hotC(th,f)}" stroke-width="${r*.13}" fill="none" stroke-linecap="round"/>`+T(cx,cy+r*.12,r*.5,th.ink,fmt(g,d))+T(cx,cy+r*.42,r*.19,th.ink,unit(g),'middle',500)+T(cx,cy+r*.86,r*.21,th.acc,lab(g))}).join('')},
+ grid(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),p=6,x=c.x+p,y=c.y+p,w=c.w-2*p,h=c.h-2*p,s=Math.min(h*.42,w*.3);
+  return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${th.dim}" stroke-width="2"/>`+T(x+10,y+h*.2+4,Math.min(h*.15,18),th.acc,lab(g),'start',600)+T(x+10,y+h*.72,s,th.ink,fmt(g,d),'start')+T(x+w-10,y+h*.72,Math.min(h*.13,16),th.ink,unit(g),'end',500)+`<rect x="${x+10}" y="${y+h-12}" width="${w-20}" height="4" fill="${th.dim}"/><rect x="${x+10}" y="${y+h-12}" width="${(w-20)*f}" height="4" fill="${hotC(th,f)}"/>`}).join('')},
+ bars(W,H,th,gs,d){const rf=frac(G[0],d),n=10,lit=Math.round(rf*n*1.15);let o='';for(let i=0;i<n;i++){const c=i<6?'#2bd94f':i<8?th.acc:'#ff2d2d';o+=`<circle cx="${W/2+(i-4.5)*Math.min(W/12,34)}" cy="24" r="${Math.min(W/30,12)}" fill="${i<lit?c:th.dim}"/>`}
+  const top=50,rh=(H-top-8)/gs.length,lw=W*.27;return o+gs.map((g,i)=>{const f=frac(g,d),y=top+i*rh,bh=Math.max(6,rh*.42),fs=Math.min(rh*.42,24);
+  return T(12,y+rh*.62,fs*.8,th.acc,lab(g),'start',600)+`<rect x="${lw}" y="${y+(rh-bh)/2}" width="${W-lw-100}" height="${bh}" rx="3" fill="${th.dim}"/><rect x="${lw}" y="${y+(rh-bh)/2}" width="${(W-lw-100)*f}" height="${bh}" rx="3" fill="${hotC(th,f)}"/>`+T(W-12,y+rh*.66,fs,th.ink,fmt(g,d)+' <tspan font-size="'+(fs*.55).toFixed(1)+'" font-weight="500">'+unit(g)+'</tspan>','end')}).join('')},
+ analog(W,H,th,gs,d){return cells(gs.length,W,H).map((c,i)=>{const g=gs[i],f=frac(g,d),r=Math.min(c.w,c.h*1.12)/2-8,cx=c.x+c.w/2,cy=c.y+c.h/2+r*.1;let o=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${th.dim}" stroke-width="2"/>`;
+  const[a,b]=rng(g);for(let k=0;k<=20;k++){const an=A0+SW*k/20,big=k%4===0;o+=`<path d="M${P(cx,cy,r*.93,an)} L${P(cx,cy,r*(big?.78:.86),an)}" stroke="${th.ink}" stroke-width="${big?2.2:1}"/>`;if(big&&r>45){let v=a+(b-a)*k/20;v=g.id==='rpm'?v/1000:v;o+=T(+P(cx,cy,r*.64,an).split(' ')[0],+P(cx,cy,r*.64,an).split(' ')[1]+r*.06,r*.14,th.ink,Math.round(v*(g.max<=1?10:1))/(g.max<=1?10:1),'middle',500)}}
+  const an=A0+SW*f;return o+`<path d="M${P(cx,cy,r*.2,an+Math.PI)} L${P(cx,cy,r*.88,an)}" stroke="${hotC(th,f)}" stroke-width="${Math.max(2,r*.045)}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${r*.09}" fill="${th.ink}"/>`+T(cx,cy+r*.5,r*.2,th.ink,fmt(g,d))+T(cx,cy+r*.72,r*.14,th.acc,lab(g)+(g.id==='rpm'?' ×1000':''),'middle',600)}).join('')},
+ focus(W,H,th,gs,d){const g=gs[0],f=frac(g,d),r=H*.3,cx=W/2,cy=H*.4;let o=`<path d="${arc(cx,cy,r,A0,A0+SW)}" stroke="${th.dim}" stroke-width="${r*.1}" fill="none" stroke-linecap="round"/><path d="${arc(cx,cy,r,A0,A0+SW*f)}" stroke="${hotC(th,f)}" stroke-width="${r*.1}" fill="none" stroke-linecap="round"/>`+T(cx,cy+r*.22,r*.62,th.ink,fmt(g,d))+T(cx,cy+r*.55,r*.17,th.acc,lab(g)+' · '+unit(g),'middle',600);
+  const rest=gs.slice(1);if(!rest.length)return o;const sh=H*.22,y=H-sh,cw=W/rest.length;o+=`<line x1="10" y1="${y}" x2="${W-10}" y2="${y}" stroke="${th.dim}" stroke-width="2"/>`;
+  return o+rest.map((g2,i)=>T(cw*i+cw/2,y+sh*.5,Math.min(sh*.42,cw*.26),th.ink,fmt(g2,d))+T(cw*i+cw/2,y+sh*.85,Math.min(sh*.2,14),th.acc,lab(g2)+' '+unit(g2),'middle',600)).join('')}};
+const draw=(style,themeId,d)=>{const sz=byId(SIZES,S.size),th=byId(THEMES,themeId),gs=S.gauges.map(id=>byId(G,id));const{W,H}=sz;
+ const body=gs.length?R[style](W,H,th,gs,d):T(W/2,H/2,22,th.ink,'Pick at least one gauge');return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${byId(STYLES,style).name} preview"><rect width="${W}" height="${H}" fill="${th.bg}"/>${body}</svg>`};
+const $=id=>document.getElementById(id);
+const pressed=(b,on)=>b.setAttribute('aria-pressed',on?'true':'false');
+$('styles').innerHTML=STYLES.map(s=>`<button class="card" type="button" data-s="${s.id}"><div class="pv"></div><b>${s.name}</b><span>${s.desc}</span></button>`).join('');
+$('themes').innerHTML=THEMES.map(s=>`<button class="card" type="button" data-t="${s.id}"><div class="pv"></div><b>${s.name}</b></button>`).join('');
+$('gauges').innerHTML=G.map(g=>`<button class="chip" type="button" data-g="${g.id}">${g.name}<small></small></button>`).join('');
+$('sizes').innerHTML=SIZES.map(s=>`<button class="chip" type="button" data-z="${s.id}">${s.name}</button>`).join('');
+$('units').innerHTML=`<button class="chip" type="button" data-u="us">mph · °F</button><button class="chip" type="button" data-u="m">km/h · °C</button>`;
+$('extras').innerHTML=EXTRAS.map(e=>`<label><input type="checkbox" id="x-${e.id}" data-x="${e.id}"><span><b>${e.name}</b><small>${e.d}</small></span></label>`).join('');
+const summary=()=>{const gs=S.gauges.map(id=>byId(G,id).name);const ex=S.extras.map(id=>byId(EXTRAS,id).name);
+ return`My OBD screen picks:\nStyle: ${byId(STYLES,S.style).name}\nColors: ${byId(THEMES,S.theme).name}\nScreen: ${byId(SIZES,S.size).name}\nUnits: ${S.units==='us'?'mph / °F':'km/h / °C'}\nGauges (in order): ${gs.join(', ')||'none'}\nExtras: ${ex.join(', ')||'none'}`};
+const sync=()=>{document.querySelectorAll('[data-s]').forEach(b=>pressed(b,b.dataset.s===S.style));document.querySelectorAll('[data-t]').forEach(b=>pressed(b,b.dataset.t===S.theme));
+ document.querySelectorAll('[data-g]').forEach(b=>{const k=S.gauges.indexOf(b.dataset.g);pressed(b,k>=0);b.querySelector('small').textContent=k>=0?'#'+(k+1):''});
+ document.querySelectorAll('[data-z]').forEach(b=>pressed(b,b.dataset.z===S.size));document.querySelectorAll('[data-u]').forEach(b=>pressed(b,b.dataset.u===S.units));
+ document.querySelectorAll('[data-x]').forEach(c=>c.checked=S.extras.includes(c.dataset.x));
+ $('count').textContent=S.gauges.length+' of 6';$('max').hidden=S.gauges.length<6;
+ $('capStyle').textContent=byId(STYLES,S.style).name;$('capTheme').textContent=byId(THEMES,S.theme).name;$('capSize').textContent=byId(SIZES,S.size).name;
+ $('out').value=summary();save();frame()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.s)S.style=ds.s;else if(ds.t)S.theme=ds.t;else if(ds.z)S.size=ds.z;else if(ds.u)S.units=ds.u;
+ else if(ds.g){const k=S.gauges.indexOf(ds.g);if(k>=0)S.gauges.splice(k,1);else if(S.gauges.length<6)S.gauges.push(ds.g);else{$('max').hidden=false;return}}
+ else return;sync()});
+$('extras').addEventListener('change',e=>{const id=e.target.dataset.x;if(!id)return;S.extras=EXTRAS.map(x=>x.id).filter(x=>x===id?e.target.checked:S.extras.includes(x));sync()});
+$('copy').addEventListener('click',async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it in the chat.'}catch(err){$('out').focus();$('out').select();$('copied').textContent='Copy blocked here: the text is selected, long-press it and choose Copy.'}});
+function frame(){const d=sim();$('big').innerHTML=draw(S.style,S.theme,d);
+ document.querySelectorAll('[data-s] .pv').forEach(el=>el.innerHTML=draw(el.parentNode.dataset.s,S.theme,d));
+ document.querySelectorAll('[data-t] .pv').forEach(el=>el.innerHTML=draw(S.style,el.parentNode.dataset.t,d))}
+const slow=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+sync();
+const tick=setInterval(()=>{t+=slow?1:.15;frame()},slow?1000:150);
+}
+</script>
+
+</html>
