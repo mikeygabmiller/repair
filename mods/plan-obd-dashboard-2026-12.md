@@ -15,6 +15,10 @@ codes. Reversible: plugs into the OBD port, no drilling, no wire cutting.
   PIDs the car answers and how fast, then port the layout to the ESP32 screen.
 - Fallback screens discussed: onn. 7" tablet (Walmart, $59), Moto G Play prepaid ($29.88).
 
+- **Screen (owner, 2026-12-02): Moto G Play (2024), no SIM, landscape, always on USB
+  power.** Printed gauge-pod housing with swappable dovetail mounts: `dash-pod-print/README.md`.
+  Waiting on the owner's phone and vent/cup-holder measurements.
+
 ## Car facts that shape the build
 - 1998–2007 Accord is **K-Line (ISO 9141-2) only, no CAN** (OFFICIAL RECORD: Honda bulletin
   PDF on static.nhtsa.gov, odi/tsbs/2017, found by web search 2026-12-02; not in `tsbs.md`). K-Line is slow: show 4–6 values, not 20.
@@ -22,8 +26,8 @@ codes. Reversible: plugs into the OBD port, no drilling, no wire cutting.
   not expected (UNVERIFIED).
 - Battery drain is an open issue: unplug the adapter when parked until its sleep draw is
   measured.
-- Mount: never on the passenger-side dash top (airbag zone); vent or cup-holder mount, or a
-  printed bezel/clip.
+- Mount: never on the passenger-side dash top (airbag zone); vent or cup-holder mount
+  (`dash-pod-print/`).
 
 ## MADDOX
 Keep it for now: it read the car's SRS and ABS codes, which the Vgate likely can't. Return

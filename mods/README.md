@@ -12,6 +12,9 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
 `profile.md`) are in `vehicles/2005-accord-ex-i4-at/`.
 
 ## Research files
+- `dash-pod-print/README.md`: 3D-printed housing that makes the Moto G Play (2024) a
+  landscape gauge-pod screen for the OBD app, with dovetail mounts (vent clip, cup holder,
+  1/4-20/AMPS) (2026-12-02). OpenSCAD source, STLs, print settings, fit checks.
 - `tool-tray-print/README.md`: 3D-printed bottom layer of the toolbox (2026-11-18): what goes
   in it, the photo scan sheet, and the print phases.
 - `tools-plan.md`: staged tool-buying plan, budget vs name-brand, loaner tools, the 2020
