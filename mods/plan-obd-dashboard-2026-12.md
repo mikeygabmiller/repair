@@ -29,5 +29,35 @@ codes. Reversible: plugs into the OBD port, no drilling, no wire cutting.
 Keep it for now: it read the car's SRS and ABS codes, which the Vgate likely can't. Return
 window ends 2027-01-16 (`tools-owned.md`).
 
+## Route chosen (owner, 2026-12-02): dedicated phone
+Moto G Play 2024 prepaid (Walmart, $29.88), no SIM, no Google account, locked to
+the dashboard with app pinning, printed housing (separate chat). Adapter: Vgate iCar Pro
+BT3.0/BLE4.0 (Amazon, due Thu 2026-12-03). Dashboard = web app in Chrome (Web Bluetooth).
+ESP32 screens set aside.
+
+## App answers (owner's questionnaire, `mods/obd-app-questionnaire.html`, 2026-12-02)
+- Landscape, always on every drive, mount spot undecided. Wants lots of info, "as many as fit".
+- **Rated all 8 design concepts "Nope", no favorite.** Next: ask for a photo or
+  description of a look they like before designing. Wants swipe between 2–3 layouts,
+  smooth animation, Orbitron ("Sci-fi") numbers, auto night theme, stands out (no
+  dash-light match).
+- Gauges, must: coolant temp, estimated MPG, check-engine code count. Nice: speed,
+  battery voltage, throttle. Skip on screen: RPM, IAT, load, trims, timing, MAP, O2,
+  clock, trip, averages, peaks. mph/°F.
+- Pages: Drive, Diagnostics, Car health check, Maintenance (oil countdown). Open last used.
+- Warnings (all by **voice**, also at night): coolant hot, low voltage, charging high,
+  check-engine on, fuel trims way off, hard acceleration/overrev. The app must still read
+  RPM and trims in the background for these. Limits come from `specs.md`/owner's manual
+  only; overrev needs a verified redline.
+- Diagnostics: read and clear engine codes (confirm step; warn that clearing resets
+  readiness monitors), plain-English meaning, freeze frame, readiness monitors, save
+  codes with date and mileage. Engine computer only; never clear SRS.
+- Record every drive automatically; export file for Claude; graphs afterward.
+- Auto-connect, screen stays on, name splash (no text given), tap gauge = fullscreen,
+  0–60 timer. Edit lock while moving: owner said no (Claude advised yes, for safety).
+- "notifications?" in the free text: meaning unclear, ask.
+
 ## Open
-- Owner's gauge list and style; which computer is available for the first USB flash.
+- Design direction (all concepts rejected); meaning of "notifications?".
+- Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
+- Whether Car Scanner + Vgate reads Honda SRS/ABS (decides the MADDOX return by 2027-01-16).
