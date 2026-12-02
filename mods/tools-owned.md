@@ -57,7 +57,7 @@ bought and returned are left out. Tools broken, lost or lent are not tracked; te
 ## Diagnostics and electrical
 | Tool | SKU | Bought | Notes |
 |---|---|---|---|
-| MADDOX ("MRBT") Smart Mobile Device OBDII code reader | 70894 | 2026-10-18, $59.99 | 2-yr replacement plan bought with it. May not reach ABS (`log.md`) |
+| MADDOX ("MRBT") Smart Mobile Device OBDII code reader | 70894 | 2026-10-18, $59.99 | Harbor Freight Monroe receipt (Gmail, 2026-10-18): $59.99 + 2-yr replacement plan $12.99 + tax $6.86 = $79.84. 90-day return window ends **2027-01-16** (receipt: "within 90 days"; opened items may carry up to 20% restocking fee per HF policy page). It read this car's SRS and ABS codes; a generic ELM327 adapter likely can't (UNVERIFIED), so don't return it until SRS/ABS are settled. May not reach ABS live data (`log.md`) |
 | Off-road light wiring kit | 64330 | 2026-10-29 | With a 6 in LED spotlight (57189) and 2-yr plan |
 
 ## Hand tools and shop
