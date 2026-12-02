@@ -12,6 +12,10 @@ Chrome's Web Bluetooth. Plan and owner's answers: `../plan-obd-dashboard-2026-12
   Tap = big single reading. Menu: Car health, Diagnostics, Drive log & 0–60,
   Maintenance, Settings.
 
+**Live:** https://accord-dash-v1.netlify.app (Netlify project accord-dash-v1, deployed
+2026-12-02 from a folder holding only index.html, sw.js, manifest and icon. Never deploy
+the whole repo: it's private.)
+
 ## Status (2026-12-02)
 - v1 runs in demo mode (tested headless in Chromium, no errors). **Not yet tested on the
   car or the phone.** First car test when the Vgate arrives.
