@@ -60,7 +60,26 @@ ESP32 screens set aside.
   0–60 timer. Edit lock while moving: owner said no (Claude advised yes, for safety).
 - "notifications?" in the free text: meaning unclear, ask.
 
+## Framework (owner, 2026-12-02): same one as the home wall screen
+The owner wants the car screen built on the framework made for the home wall screen
+(Frameo frame, dashboard repo): swipe pages, a theme per page (6 themes) and a section
+list per page, all changeable by the owner. Mockup: https://claude.ai/artifact/Wwisc5rnTw7oPrQdaHzGhp.
+This replaces picking from fixed design concepts: the owner sets the look himself.
+- One shared engine (pages, sections, themes, settings), two screens. The car adds OBD
+  sections (coolant, est. MPG, check-engine count, speed, voltage, throttle, codes,
+  readiness, drive log); the wall adds business sections.
+- The car app talks to the Vgate itself (Chrome Web Bluetooth, BLE). The wall frame
+  can't: no Bluetooth expected, old browser.
+- OBD sections work with no internet. Business sections in the car (next job, drive
+  time) need the owner's phone hotspot; they show "offline" without it.
+- Driving rules: no texting page in the car; settings and page edits locked while the car
+  is moving (speed PID above 0). Washington's distracted-driving law (RCW 46.61.672)
+  allows only a single touch on a mounted device while driving (UNVERIFIED wording: read
+  the RCW before relying on it).
+- Order: (1) Vgate on the owner's phone: which PIDs answer and how fast; (2) shared
+  engine in the dashboard repo; (3) wall screen; (4) car screen, same engine, OBD sections.
+
 ## Open
-- Design direction (all concepts rejected); meaning of "notifications?".
+- Meaning of "notifications?".
 - Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
 - Whether Car Scanner + Vgate reads Honda SRS/ABS (decides the MADDOX return by 2027-01-16).
