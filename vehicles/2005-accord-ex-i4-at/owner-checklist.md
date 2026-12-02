@@ -51,6 +51,16 @@ chat files it (photos → `sources/photos/`, paperwork → `receipts/`).
 - [ ] Oil drain bolt socket size (lead: 17 mm, COMMUNITY; test-fit, record in the oil change procedure).
 - [ ] Right axle: brand/part number on the tag or boot clamp; right axle seal dry?
 
+**Dash pod (OBD screen), mm ruler or calipers** (`mods/dash-pod-print/README.md`, items 1-10)
+- [ ] Phone (portrait, USB-C down): power and volume button centers from the bottom edge
+      and their lengths; corner radius; camera island spot, size and height.
+- [ ] Phone height, width, thickness with calipers (checks Motorola's numbers). Anything
+      on the bottom edge more than 28 mm from center, or on the top edge more than 15 mm?
+- [ ] Vent you'd clip to: slats horizontal or vertical, slat thickness, slat depth, drop
+      to the trim below. Cup holder: top and bottom diameter, depth.
+- [ ] Hold a 173 x 84 mm cardboard cutout at the spot from the driver's seat: road, Eonon
+      screen and climate knobs all still visible? Photo.
+
 ## 2. Phone call A: Honda dealer **parts counter**, with the VIN (`vehicle.json`), ~15 min
 Ask for the part number **for this VIN** and the price of each:
 - [ ] Oil filter (15400-PLM-A02?) and drain bolt washer (94109-14000?)
