@@ -9,48 +9,54 @@ fully reversible.** Not a repair item, so no car specs here; the phone sizes are
 
 **Status: designed, not printed.** The phone outline comes from Motorola's spec page as quoted
 in a search result (the page itself wasn't opened; the owner's caliper check confirms it). Buttons, camera and
-corner radius are **guesses** until the owner measures them (list below). Print the test
-frame first.
+corner radius are **guesses** until the fit kit is printed (Round 1 below). No measuring
+needed.
 
 ## Files
 | File | What |
 |---|---|
 | `dash-pod.scad` | The design (OpenSCAD). Every size is a variable at the top |
 | `build.py` | Makes every STL: `python3 build.py`, or with measurements: `python3 build.py pwr_from_bottom=88 slat_t=1.8` |
-| `stl/` | Ready STLs made with the **current guesses**. Fine for the test frame and dovetail test; remake the rest after measuring |
+| `preview/` | Pictures of the fit kit and the assembled pod |
+| `stl/` | Ready STLs. The 4 fit-kit pieces are final; the rest use the **current guesses** until Round 1 is done |
 
 ## The phone (what's sourced, what isn't)
 | Item | Value | Source |
 |---|---|---|
-| Height x width x thickness | **163.82 x 74.96 x 8.29 mm** | UNVERIFIED: Motorola Support US, "Specifications - moto g play (2024)", answer 177738, as quoted in a search excerpt 2026-12-02 (page blocked automated reading). GSMArena and PhoneArena agree (they likely copy Motorola). Confirm with calipers, item 6 |
+| Height x width x thickness | **163.82 x 74.96 x 8.29 mm** | UNVERIFIED: Motorola Support US, "Specifications - moto g play (2024)", answer 177738, as quoted in a search excerpt 2026-12-02 (page blocked automated reading). GSMArena and PhoneArena agree (they likely copy Motorola). The fit kit and test frame confirm it |
 | Power button, volume rocker | Right side (portrait) | COMMUNITY: leaked-render report (Gizmochina). Positions **not published** |
-| USB-C, headset jack, speaker | Bottom edge likely; speaker spot unknown | UNVERIFIED (a review of the sister Moto G 5G 2024). Measure |
-| Corner radius, camera island size and spot | Not published | Measure |
+| USB-C, headset jack, speaker | Bottom edge likely; speaker spot unknown | UNVERIFIED (a review of the sister Moto G 5G 2024). Fit kit |
+| Corner radius, camera island size and spot | Not published | Fit kit |
 
 The design leaves wide openings at both ends (56 mm at the USB end, 30 mm at the top end),
 so the port, jack, mic and speaker stay clear wherever they turn out to be. A notch in the
 bezel over the earpiece keeps a top speaker clear too.
 
-## Measurements only the owner can take (calipers or a mm ruler)
-Phone held **portrait, screen facing you, USB-C at the bottom**. "From bottom" = from the
-bottom edge to the **center** of the item.
+## Round 1: print the fit kit (no measuring)
+Four quick PLA prints replace the ruler and calipers. Each one has the numbers printed on
+it: you read a number or send a photo, and Claude sets the sizes. About 70 g of PLA total.
 
-| # | Measure | Variable | Current guess |
+| Print | What it finds | How to use it | Send Claude |
 |---|---|---|---|
-| 1 | Power button: from bottom, and length | `pwr_from_bottom`, `pwr_len` | 92, 12 |
-| 2 | Volume rocker: from bottom, and length | `vol_from_bottom`, `vol_len` | 118, 24 |
-| 3 | Is anything (speaker holes, mic, jack) on the bottom edge more than 28 mm from center? On the top edge more than 15 mm? | `usb_slot_w`, `top_slot_w` | 56, 30 |
-| 4 | Corner radius (lay the phone on a coin or card of known radius and compare, or trace the corner) | `phone_r` | 9 |
-| 5 | Camera island on the back: distance from the top edge, from the button side, its length, width, and how far it sticks out | `cam_*` | big 62 x 46 mm pocket, 1.6 deep |
-| 6 | Height and width with calipers, to check Motorola's numbers (a case or screen protector adds thickness) | `phone_L/W/T` | Motorola |
+| `ruler_frame` (200 x 95 mm, front face down) | Button, port, speaker and camera positions; whether the bezel hides the phone's border | Drop the phone in **face down**. Rulers on three sides: the long one reads mm from the USB end, the end ones read mm from the button side | **One photo from straight above** (all three rulers in the shot) + **one photo of the button side** from the side, rulers sharp. Or read off: power button start/end, volume start/end |
+| `radius_gauge` (8 tabs, R5 to R12) | Phone corner radius | Lay the phone face down; push each notch onto a corner. The right one touches both edges **and** the curve with no gap and no rocking | The R number |
+| `slat_gauge` (comb, slots 1.0 to 4.0 mm) | Vent slat thickness, and whether the clip fingers fit between slats | Slide each slot onto the front edge of one slat. The thinnest slot that slides on **without forcing** = slat thickness. Then slide the comb **flat** between two slats: if it goes in, the clip fingers (same 2.4 mm thickness) will too. The ticks on the first tooth are every 5 mm | Slot number, slats horizontal or vertical, does the comb fit between slats, and a side photo of the vent if you can |
+| `cup_gauge` (stepped tower, 56 to 92 mm) | Cup holder size | Lower it **narrow end first** into the cup holder until a step sits on the rim | The **lowest number still above the rim**, and whether it touched the bottom first |
 
-For the mounts, measured in the car:
-| # | Measure | Variable |
-|---|---|---|
-| 7 | Vent you'd use: slats horizontal or vertical? Slat thickness, slat depth front to back, gap between slats | `slat_horizontal`, `slat_t`, `slat_depth` |
-| 8 | Distance from the bottom of that vent down to the trim below it (for a support leg) | `brace_drop`, `brace_reach` |
-| 9 | Cup holder: diameter at the top rim, diameter at the bottom, depth | `cup_d_top`, `cup_d_bot`, `cup_h` |
-| 10 | A photo from the driver's seat of where you'd put it | placement check, below |
+Plus, at the spot you like: hold up the ruler frame (it's the pod's size) from the driver's
+seat. Can you still see the road, the Eonon screen and the climate knobs? Photo.
+
+Why this works: a printed scale is as accurate as the printer, about 0.2 mm, and every
+design clearance is bigger than that. The photo from straight above has its own rulers in
+it, so Claude can read positions off it even after the chat shrinks the image (same idea
+as the tool-tray scan sheet).
+
+**Round 2** (after your numbers): Claude remakes the STLs; you print `test_frame` (the real
+clearances) and `dovetail_test`. **Round 3**: the housing in PETG.
+
+Variables Claude sets from your results (for reference): `pwr_from_bottom`, `pwr_len`,
+`vol_from_bottom`, `vol_len`, `usb_slot_w`, `top_slot_w`, `phone_r`, `cam_*`,
+`slat_horizontal`, `slat_t`, `cup_d_top`, `cup_d_bot`.
 
 ## How it's built
 - **Front frame**: bezel with a 2 mm lip over the glass edge (hides the phone's border, so
@@ -84,7 +90,7 @@ For the mounts, measured in the car:
   out. In a deployment the pod becomes a projectile.
 - It must not block your view of the road, the **Eonon screen**, or the **climate knobs**
   under it. Check this before printing a mount: cut a **173 x 84 mm** piece of cardboard
-  (the pod's front) and hold it at the spot while sitting in the driver's seat.
+  (the pod's front), or the ruler frame, and hold it at the spot while sitting in the driver's seat.
 - **Vent mount + heater**: in winter the vent blows hot air straight onto a phone that's
   already warm from charging. Close that vent's louver, or use the cup mount in winter.
 - **Power**: use a USB adapter in a 12 V accessory socket, not the head unit's USB (that
@@ -132,6 +138,10 @@ tear chips out of glass. A thin glue layer gives it something to stick to that l
 
 | Part | Print it | Size (mm) | Notes |
 |---|---|---|---|
+| `ruler_frame` | Front down, as exported | 200 x 95 x 10 | PLA, ~20 g. Fits the 220 mm bed straight on |
+| `radius_gauge` | As exported | 124 x 60 x 3 | PLA, ~7 g |
+| `slat_gauge` | As exported | 58 x 37 x 3 | PLA, ~5 g |
+| `cup_gauge` | Narrow end down | 92 x 92 x 65 | PLA, ~36 g solid; less with 2 walls, 0 % infill (it's all walls anyway) |
 | `test_frame` | Front down, as exported | 168 x 79 x 10 | PLA OK, ~10 g |
 | `dovetail_test` | As exported | 80 x 24 x 9 | PLA OK for a first look; check the final fit in PETG |
 | `front_frame` | Front (bezel) face down | 173 x 84 x 10 | Bed face = the face you see |
@@ -157,6 +167,7 @@ Freight is cheapest per screw and covers future prints; single packs (Hillman at
 store) cost more per screw but you can buy today. Prices UNVERIFIED; check the listing.
 
 ## Fit-check list
+0. **Fit kit** (Round 1 above), then Claude remakes the STLs.
 1. **Test frame (PLA)**: drop the phone in face down. Look for:
    - Bezel covers only the black border, none of the picture (swipe from each edge to check).
    - Power and volume line up with their openings and press without catching.
@@ -164,8 +175,7 @@ store) cost more per screw but you can buy today. Prices UNVERIFIED; check the l
    - Snug but no forcing. Too tight: raise `clr_xy` by 0.2. Rattles: lower it by 0.2.
 2. **Dovetail test**: slide the rail in. It should slide by hand and click. Too tight:
    `dt_clr` +0.1. Wobbly: -0.05. Weak click: `det_h` +0.2.
-3. Put the measurements in (`build.py name=value ...` or edit the top of the .scad), remake
-   the STLs, print the **front frame and back plate in PETG**.
+3. Print the **front frame and back plate in PETG**.
 4. Phone in, back on, 4 screws **snug only** (plastic threads strip if you crank them).
 5. Print the receiver and one mount; press the nuts into the mount face (tip below), bolt
    on the receiver.
@@ -185,15 +195,15 @@ acts as a little press and keeps the nut aligned with the hole.
 | Phase | What | Status |
 |---|---|---|
 | 0 | Design, STLs with guesses | Done 2026-12-02 |
-| 1 | Owner measures the phone (items 1-6) and picks a spot (items 7-10) | Waiting |
-| 2 | Test frame + dovetail test (PLA) | |
+| 1 | Fit kit (PLA): ruler frame, radius, slat and cup gauges; photos/numbers to Claude | Ready to print 2026-12-02 |
+| 2 | Claude remakes STLs; test frame + dovetail test (PLA) | |
 | 3 | Housing in PETG | |
 | 4 | Mount(s) | |
 | Later | Optional sun hood over the screen (glare), as a clip-on part | Idea |
 
 ## What I couldn't verify (free checks)
-- Phone size 163.82 x 74.96 x 8.29 mm: calipers (item 6).
-- Button, port, speaker, camera positions and corner radius: measure (items 1-5).
+- Phone size 163.82 x 74.96 x 8.29 mm: the test frame fit.
+- Button, port, speaker, camera positions and corner radius: the fit kit.
 - AMPS 30 x 38 mm: the mount you buy.
 - Filament softening points: spool maker's data sheet.
 - PTFE hotend limit and 250 mm build height: Creality's Ender 3 Pro spec page.

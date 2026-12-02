@@ -5,7 +5,7 @@ Pass name=value pairs to override parameters, e.g.:
 Overrides go to every part, so put the owner's measurements here or edit the .scad."""
 import pathlib, subprocess, sys
 
-PARTS = ["test_frame", "dovetail_test", "front_frame", "back_plate", "receiver",
+PARTS = ["ruler_frame", "radius_gauge", "slat_gauge", "cup_gauge", "test_frame", "dovetail_test", "front_frame", "back_plate", "receiver",
          "mount_vent", "mount_cup", "mount_adapter"]
 here = pathlib.Path(__file__).resolve().parent
 out = here / "stl"

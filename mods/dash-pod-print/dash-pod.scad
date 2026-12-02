@@ -3,6 +3,7 @@
 //
 // Build one part:   openscad -D 'part="front_frame"' -o front_frame.stl dash-pod.scad
 // Build them all:   python3 build.py
+// Fit kit (print first, no measuring): ruler_frame, radius_gauge, slat_gauge, cup_gauge
 // Parts: front_frame, back_plate, test_frame, dovetail_test, receiver,
 //        mount_vent, mount_cup, mount_adapter, assembly (preview only)
 //
@@ -364,6 +365,107 @@ module dovetail_test() {
   translate([25, 0, 0]) receiver(Lr = Lt, wings = false);
 }
 
+
+/* ================= fit kit (round 1: no measuring) =================
+   ruler_frame : phone drops in face down; rulers on 3 sides show button, port and
+                 camera positions (read them, or send one photo from straight above)
+   radius_gauge: 8 corner notches, r 5-12 mm; the one the phone corner sits in = corner radius
+   slat_gauge  : comb with slots 1.0-4.0 mm; the one that slides onto a vent slat = its thickness
+   cup_gauge   : stepped ring tower 56-92 mm; the number just above the rim = cup holder size */
+kit_font = "DejaVu Sans:style=Bold";
+tick_h = 0.6;   // raised height of ticks and numbers
+
+module kit_text(t, size = 3.5, halign = "center", valign = "center")
+  linear_extrude(tick_h) text(t, size = size, font = kit_font, halign = halign, valign = valign);
+
+// ticks along +X from x0, every 1 mm for n mm; labels every 10 = lab(i)
+module tick_row(n, lab_off = 9) {
+  for (i = [0:n]) {
+    l = i % 10 == 0 ? 5.5 : (i % 5 == 0 ? 3.8 : 2.2);
+    translate([i - 0.25, 0, 0]) cube([0.5, l, tick_h]);
+  }
+}
+
+module ruler_frame() {
+  c = 0.6; wf = 1.6; rf = 3; strip = 16;
+  pL = phone_L + 2*c; pW = phone_W + 2*c; oL = pL + 2*wf; oW = pW + 2*wf;
+  win_L = phone_L - 2*lip_overlap; win_W = phone_W - 2*lip_overlap;
+  difference() {
+    union() {
+      linear_extrude(H) rrect(oL, oW, rf + wf);
+      // strips at lip height: +Y side (buttons) and both ends
+      translate([-oL/2, pW/2, 0]) cube([oL, wf + strip, lip]);
+      for (sx = [-1, 1]) translate([sx > 0 ? pL/2 : -pL/2 - wf - strip, -oW/2, 0]) cube([wf + strip, oW, lip]);
+    }
+    translate([0, 0, lip]) linear_extrude(H) rrect(pL, pW, rf);
+    translate([0, 0, -1]) linear_extrude(lip + 2) rrect(win_L, win_W, max(1, phone_r - lip_overlap));
+    // lower the walls (keep 12 mm corner posts) so buttons and ports show
+    translate([-pL/2 + 12, pW/2 - 1, lip + 1]) cube([pL - 24, wf + 2, H]);
+    for (sx = [-1, 1]) translate([sx > 0 ? pL/2 - 1 : -pL/2 - wf - 1, -pW/2 + 12, lip + 1]) cube([wf + 2, pW - 24, H]);
+  }
+  // +Y ruler: distance from the phone's BOTTOM (USB) edge, 0..160
+  translate([phone_L/2, pW/2 + wf + 0.5, lip]) mirror([1, 0, 0]) {
+    tick_row(160);
+    for (i = [0:10:160]) translate([i, 10, 0]) mirror([1, 0, 0]) kit_text(str(i), 3.2);
+  }
+  translate([-pL/2 + 4, pW/2 + wf + strip - 2.5, lip]) kit_text("<- TOP", 2.6, "left");
+  translate([pL/2 - 4, pW/2 + wf + strip - 2.5, lip]) kit_text("USB ->", 2.6, "right");
+  // end rulers: distance from the BUTTON side edge (+Y), 0..74
+  for (sx = [-1, 1]) translate([sx*(pL/2 + wf + 0.5), phone_W/2, lip])
+    rotate([0, 0, sx > 0 ? -90 : -90]) {
+      if (sx > 0) { tick_row(74);
+        for (i = [0:10:70]) translate([i, 10, 0]) kit_text(str(i), 3.2); }
+      else mirror([0, 1, 0]) { tick_row(74);
+        for (i = [0:10:70]) translate([i, 10, 0]) mirror([0, 1, 0]) kit_text(str(i), 3.2); }
+    }
+}
+
+module radius_gauge() {
+  arm = 6; sz = 28;
+  for (i = [0:7]) { r = 5 + i;
+    translate([(i % 4)*(sz + 4), floor(i / 4)*(sz + 4), 0]) {
+      difference() {
+        cube([sz, sz, 2]);
+        translate([arm, arm, -1]) linear_extrude(4) offset(r = r) offset(delta = -r) square(40);
+      }
+      translate([arm/2, sz/2 + 2, 2]) rotate([0, 0, 90]) kit_text(str("R", r), 3.4);
+    }
+  }
+}
+
+module slat_gauge() {
+  widths = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]; tooth = 5; len = 25; base = 12; t = 2.4;
+  pos = [for (i = [0:len(widths)]) i*tooth + (i == 0 ? 0 : sum_to(widths, i - 1))];
+  total = pos[len(widths)] + tooth;
+  difference() {
+    cube([total, base + len, t]);
+    for (i = [0:len(widths) - 1]) translate([pos[i] + tooth, base, -1]) cube([widths[i], len + 1, t + 2]);
+  }
+  for (i = [0:len(widths) - 1]) translate([pos[i] + tooth + widths[i]/2, base/2, t])
+    rotate([0, 0, 90]) kit_text(str(widths[i]), 3);
+  // depth ticks on the first tooth, every 5 mm from the slot bottom
+  for (d = [0:5:len]) translate([0, base + d - 0.25, t]) cube([tooth*0.7, 0.5, tick_h]);
+}
+function sum_to(v, i) = i < 0 ? 0 : v[i] + sum_to(v, i - 1);
+
+module cup_gauge() {
+  d0 = 56; step = 3; n = 13; h = 5; w = 1.6;
+  for (i = [0:n - 1]) { d = d0 + i*step;
+    translate([0, 0, i*h]) difference() {
+      cylinder(d = d, h = h, $fn = 120);
+      translate([0, 0, -1]) cylinder(d = d - 2*w, h = h + 2, $fn = 120);
+      // number engraved on the outside, facing -Y
+      translate([0, -d/2 + 0.5, h/2]) rotate([90, 0, 0]) linear_extrude(2)
+        text(str(d), size = 3.2, font = kit_font, halign = "center", valign = "center");
+    }
+    // ledge joining this ring to the next (bigger) one
+    if (i < n - 1) translate([0, 0, (i + 1)*h - 1.2]) difference() {
+      cylinder(d = d + step, h = 1.2, $fn = 120);
+      translate([0, 0, -1]) cylinder(d = d - 2*w, h = 4, $fn = 120);
+    }
+  }
+}
+
 /* ================= assembly preview ================= */
 module assembly() {
   color("dimgray") frame();
@@ -383,3 +485,7 @@ if (part == "mount_vent")    rotate([180, 0, 0]) mount_vent();     // face down:
 if (part == "mount_cup")     mount_cup();
 if (part == "mount_adapter") rotate([180, 0, 0]) mount_adapter();  // face down
 if (part == "assembly")      assembly();
+if (part == "ruler_frame")   ruler_frame();
+if (part == "radius_gauge")  radius_gauge();
+if (part == "slat_gauge")    slat_gauge();
+if (part == "cup_gauge")     cup_gauge();
