@@ -117,6 +117,10 @@ Owner asked whether the Eonon can show the gauges and codes and replace the MADD
   (2) Car Scanner's SRS/ABS reach on this car is tested, not assumed; (3) the adapter's
   parked draw is measured or the habit of unplugging it is set. Ask HF whether the opened
   item takes a restocking fee and whether the $12.99 plan refunds separately.
+- **2026-12-03 (owner): Car Scanner on the Eonon connected to the Vgate.** So the Eonon's
+  Bluetooth does let apps reach the adapter (answers the open question above). Eonon's
+  stock OBD app is "Torque scanner" (owner); not used. Still to test: protocol shown,
+  codes vs MADDOX, SRS/ABS reach, PIDs and refresh rate.
 
 ## Open
 - Meaning of "notifications?".
