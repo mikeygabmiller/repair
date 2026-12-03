@@ -109,6 +109,14 @@ Owner asked whether the Eonon can show the gauges and codes and replace the MADD
 - If it works: gauges share the screen with maps/music; whether split screen works while
   CarPlay/Android Auto is running is UNVERIFIED. Spare iPhone stays the fallback.
 - MADDOX: keep until the Vgate is shown to read SRS and ABS on this car (see above).
+- **2026-12-03: Vgate arrived; owner installing Car Scanner on the Eonon. Owner's plan:
+  Vgate replaces the MADDOX, return the MADDOX, accept losing SRS/ABS reads.** Claude's
+  advice: fine in principle (the dealer reads SRS with a Honda tool anyway; ABS on this
+  car is checked by the light after the bearing job), but hold the return until close to
+  2027-01-16 and only after: (1) the Vgate reads the same engine codes the MADDOX shows;
+  (2) Car Scanner's SRS/ABS reach on this car is tested, not assumed; (3) the adapter's
+  parked draw is measured or the habit of unplugging it is set. Ask HF whether the opened
+  item takes a restocking fee and whether the $12.99 plan refunds separately.
 
 ## Open
 - Meaning of "notifications?".
