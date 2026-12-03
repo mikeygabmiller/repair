@@ -99,6 +99,17 @@ This replaces picking from fixed design concepts: the owner sets the look himsel
 - Order: (1) Vgate on the owner's phone: which PIDs answer and how fast; (2) shared
   engine in the dashboard repo; (3) wall screen; (4) car screen, same engine, OBD sections.
 
+## Head unit as the gauge screen (owner asked, 2026-12-03)
+Owner asked whether the Eonon can show the gauges and codes and replace the MADDOX.
+- Gauges on the Eonon: possible only if its Bluetooth lets Android apps reach the Vgate.
+  Eonon lists its own separate Bluetooth module (`plan-head-unit-2026-10.md`); on many
+  Android head units that module handles phone/audio only (COMMUNITY, UNVERIFIED for this
+  unit). Test on Vgate day: Car Scanner on the Eonon first, then the Accord Dash app in
+  Chrome on the Eonon (Android, so Web Bluetooth may work there, unlike the iPhone).
+- If it works: gauges share the screen with maps/music; whether split screen works while
+  CarPlay/Android Auto is running is UNVERIFIED. Spare iPhone stays the fallback.
+- MADDOX: keep until the Vgate is shown to read SRS and ABS on this car (see above).
+
 ## Open
 - Meaning of "notifications?".
 - Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
