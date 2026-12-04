@@ -122,6 +122,34 @@ Owner asked whether the Eonon can show the gauges and codes and replace the MADD
   stock OBD app is "Torque scanner" (owner); not used. Still to test: protocol shown,
   codes vs MADDOX, SRS/ABS reach, PIDs and refresh rate.
 
+## ESP32 5" dash-corner screen (handoff from another chat, owner pasted 2026-12-04)
+Plan as pasted: Hosyond 5" ESP32-S3 800x480 capacitive touch (~$30, Amazon), Arduino +
+LVGL, BLE to the Vgate, 5 V USB, printed case, mounted on the dash corner left of the
+steering wheel. Pages: gauges, codes (03/07/0A, freeze frame, clear with hold-to-confirm),
+readiness, check-engine alert. Budget ~$50. Brings the ESP32 back after it was set aside.
+Corrections Claude made against the repo:
+- Car: 2005 Accord EX-L, 2.4 L, automatic. K-Line only (above): 4–6 gauges max.
+- Gauges already picked in the questionnaire: coolant, est. MPG, check-engine count; then
+  speed, voltage, throttle. **No boost**: the 2.4 is not turbocharged.
+- Est. MPG: works from MAF (PID 0x10) if the car reports it, else a speed-density guess
+  (see `dash-app/README.md`). Which one this car gives: test.
+- Voltage: ELM327 `AT RV` reads it at the adapter on any car; PID 0x42 may not exist on a
+  2005 (UNVERIFIED).
+- Permanent codes (Mode 0A): expect nothing on a 2005 (requirement started around the
+  2010 model years: UNVERIFIED). The app must treat "NO DATA" as normal.
+- "OK to leave the Vgate plugged in": conflicts with the rule above (unplug when parked
+  until its sleep draw is measured). Repo rule stands.
+- Power: front accessory sockets, fuse #9 15 A (`quick-reference.md`). Whether they go
+  dead with the key off is UNVERIFIED: test with a charger's LED.
+- Mount: driver-side dash corner widens the A-pillar blind spot (pedestrians on left
+  turns) and may block the side vent. Curtain airbags on this car: UNVERIFIED; look for
+  "SRS AIRBAG" on the A-pillar trim and check the owner's manual SRS section.
+- Board: LVGL at 800x480 needs PSRAM; confirm the listing says 8 MB PSRAM before buying.
+- Code: ELMduino takes any Arduino `Stream`, so a small BLE-to-Stream wrapper lets it run
+  over the Vgate's BLE link (UNVERIFIED until tested).
+- Still needed: owner's call on whether this replaces or adds to the Eonon (already
+  connects to the Vgate), dash-corner measurement, nRF Connect UUID screenshot.
+
 ## Open
 - Meaning of "notifications?".
 - Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
