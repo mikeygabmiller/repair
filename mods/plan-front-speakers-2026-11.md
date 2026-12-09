@@ -264,3 +264,18 @@ need a new tweeter run. Gain target for a 55 W RMS, 3 Ω speaker: √(55 × 3) �
      bass track then high-pitched track; listen only for buzz/rattle and a working tweeter
      (loose speakers always have weak bass). Compare against the driver side with the balance.
   Buzz only → thin E6000 on both sides of the crack (COMMUNITY), cure 24 h, retest. Fails 1–3 → junk.
+
+## "Not loud enough" (owner, 2026-12-09; odometer not given)
+Speakers and sub all play and the Eonon EQ is tuned, but max volume is nowhere near too loud.
+Which front speakers and sub are in now: not recorded yet (ask; log + ledger still owed).
+Likely causes, cheapest check first (reasoning, not a sourced diagnosis):
+1. **Amp LEVELS still at or near MIN.** Earlier advice (session 2, sub page) was to start at
+   MIN. Hertz Pre-In range is 0.6–5 V (tech sheet above): at MIN it needs ~5 V in for full power.
+   If the Eonon's RCA puts out ~2 V (UNVERIFIED; typical for head units), the amp reaches only
+   about (2/5)² ≈ 16% of its power, ≈ 8 dB short (arithmetic). Fix: set each gain with the meter.
+2. **Gain never set with the meter.** Targets: V = √(W RMS × Ω) at the amp terminals, test tone,
+   EQ flat, bass boost 0, head unit at its highest clean volume.
+3. **A speaker out of phase** (gray RF pair had no stripe, polarity "by ear"; sub polarity also
+   by ear). Out-of-phase fronts cancel bass and sound weak.
+4. **Source volume**: phone media volume not at max, or the Eonon EQ boosted (boosts eat headroom).
+5. Rears still on the Eonon's built-in amp; they add little.
