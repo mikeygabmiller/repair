@@ -285,3 +285,14 @@ Likely causes, cheapest check first (reasoning, not a sourced diagnosis):
    by ear). Out-of-phase fronts cancel bass and sound weak.
 4. **Source volume**: phone media volume not at max, or the Eonon EQ boosted (boosts eat headroom).
 5. Rears still on the Eonon's built-in amp; they add little.
+
+**Update 2026-12-10 (owner):** gain knobs at max and still not loud, so cause 1 is ruled out.
+Session 2 already noted the front LEVELS knob "makes little difference, even at max". A gain
+knob with no effect points to the signal or the supply, not the knob. Next: measure, don't
+guess. With a 1 kHz test tone from USB (short bursts), DM500 on AC V:
+(a) at the front RCA (tip to shell), (b) at the amp's front speaker terminals, (c) DC V at the
+amp's +12/GND vs. across the battery, engine running, bass playing.
+Reading (b): ~13–15 V AC = amp at full power (√(55 × 4) ≈ 14.8 V, arithmetic from the tech
+sheet), so the limit is the system, not a fault. Low (b) + low (a) = head-unit signal. Low (b)
++ normal (a) = amp supply/ground or amp fault. Also ask: clean-but-quiet or distorted at max?
+Gains back to about 1/4 until measured (max gain + max volume clips and can burn tweeters).
