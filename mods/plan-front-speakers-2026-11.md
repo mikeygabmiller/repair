@@ -243,6 +243,12 @@ factory dash-tweeter lead joins the door circuit is not known, so a component in
 need a new tweeter run. Gain target for a 55 W RMS, 3 Ω speaker: √(55 × 3) ≈ 12.8 V AC
 (arithmetic from the rating; the session-2 page's 11 V was for the Kenwoods).
 
+**Ordered 2026-12-10: JBL Club 64FSL pair, Amazon, $50 on sale** (owner; about a third under
+the $74.95–79.95 seen 2026-11-24). Box specs per owner's listing: 55 W RMS, 92 dB @ 2.83 V,
+55 Hz–20 kHz, 3 Ω. Before install: measure door depth (~2" limit is COMMUNITY), check the
+seller is Amazon or an authorized JBL dealer (warranty), and set front gain to ~12.8 V AC with
+both doors on the JBLs. Install not done yet; log + ledger mod row when it is.
+
 ## Driver door Kenwood + inside handle problem (2026-11-22/23; odometer not given)
 - One used Kenwood KFC-1666S has a cracked cone (crack from the tweeter post to the surround,
   surround wrinkled, rim bent; owner photo). The **good one went in the driver's door**; the
