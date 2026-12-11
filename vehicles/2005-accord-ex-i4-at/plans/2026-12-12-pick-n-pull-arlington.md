@@ -157,6 +157,22 @@ so passing on a part isn't a lost chance.
 | Emblems ("H", "ACCORD") | $5.99 each | Only if yours are faded. Sale polish |
 | Factory jack and lug wrench | $9.99, $4.19 | Only if your trunk kit is missing them: check before you go |
 
+**C2. From the "what fails most on this car" research (2026-12-11)**
+Sources: the 2005 Accord NHTSA complaints already in the repo (`complaints-all.md`, 686
+complaints, COMMUNITY) plus the 1A Auto "Top 5 problems, 7th gen Accord sedan" video
+transcript and CarComplaints/TrueDelta owner reports (COMMUNITY). The most-reported parts
+that fail, and whether the yard is the right place for each:
+| Fails often | Evidence | Get it at the yard? |
+|---|---|---|
+| Automatic transmission | 86 complaints (most are V6, many 4-cyl too) | **No.** Not a yard part for a keep-to-500k car |
+| **Radio / climate panel lights or display go dark** | ~30 complaints; "HVAC/audio panel lights not lit", Honda extended the warranty on 2003–04 units per one owner (not confirmed) | **Yes: the climate control unit.** Yours is the **dual-zone** unit (DUAL button), which only EX-L and EX-V6 have (OM p.106). Donors: **row 28 (2005 EX-V6)**, or row 43/32 if they turn out to be EX-L. Look up the price at the counter (probably "CONTROL MODULE" $28.99). You can't power it in the yard (no batteries allowed): test it at home inside the 30-day exchange. Pick one that looks like yours, and match the label number on its case to yours when you get home. Center stack only, nowhere near the airbags, but leave any yellow connector alone. Your radio is already the Eonon, so the radio side doesn't matter |
+| A/C condenser punctured by road rocks | ~10 complaints | No. A used one's condition is unknown, and fitting one needs a shop to evacuate and recharge the A/C. Buy new if it happens |
+| Power steering high-pressure hose leaks | ~10 complaints | No. Rubber, ages on the shelf |
+| Door lock actuators | 7 complaints + 1A Auto + CarComplaints | No. A used one is as old as yours. New when it dies |
+| **Tail lights leak water** (brittle gasket) | 1A Auto | **Yes, a pair from a 2003–05 sedan, $29.99 each.** Plastic and glass don't age on a shelf. Check the lens for cracks and look inside for water marks. Reseal the gasket with butyl before you ever fit them. They pair well with the socket pigtails |
+| Ignition switch (no-start) | 1A Auto, 3 complaints | No. Electrical contacts wear; cheap new. It's also under the dash near the column (SRS area) |
+| Engine mounts (vibration at idle) | 1A Auto | No. Rubber |
+
 **D. Don't stock up (buy new when needed)**
 - **Safety-critical** (rule): brakes, hubs/bearings, axles, control arms, tie rods, struts,
   springs, steering, power-steering parts, lug nuts, seat belts, airbags, steering wheel,
