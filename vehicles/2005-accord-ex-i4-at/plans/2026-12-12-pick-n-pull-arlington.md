@@ -151,7 +151,7 @@ so passing on a part isn't a lost chance.
 | Item | Price | Check |
 |---|---|---|
 | **One OEM 16 in alloy wheel** | $36.99 + $14.99 core | Your left front rim may be bent (issue 11). It must match **16 x 6 1/2 JJ** (VERIFIED: OM p.240, `specs.md`) and the numbers stamped on the back of **your** wheel, and the bolt pattern and offset must be the same (photograph the back of yours first, or compare the two wheel designs side by side). Have the tire shop check runout before you drive on it. It may also work as a full-size spare, if it fits the trunk well (UNVERIFIED) |
-| Headlights, pair (2003–05) | $34.99 each | Only if clearer than yours; housing numbers 33151-SDA-A01 / 33101-SDA-A01 |
+| Headlights, pair (2003–05) | Likely the "HEADLIGHT COMP" line, $44.99 each (or "HEADLIGHT ASSY" $34.99; the counter decides) | **Owner's plan (2026-12-11): customize the yard pair, keep the original OEM pair for backup and resale** (fits the reversible rule; `mods/lighting-upgrades.md` "Housing picks" #1 needs exactly this spare pair). For a pair you'll customize, the **mounting tabs and aim adjusters** matter most. Lens haze can be polished out, and the reflector doesn't matter if projectors go in. Housing numbers 33151-SDA-A01 / 33101-SDA-A01 |
 | Front bumper cover | $72.99 + $4.99 core | Only in **NH658P Graphite Pearl**, 2003–05 sedan |
 | Hood in NH658P | $77.99 + $8.99 core | Your hood has rock chips to primer. Big and heavy, so only if it's chip-free and you have a way to haul it |
 | Emblems ("H", "ACCORD") | $5.99 each | Only if yours are faded. Sale polish |

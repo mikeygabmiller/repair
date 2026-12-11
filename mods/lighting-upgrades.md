@@ -114,6 +114,13 @@ Ranked by real light gained:
    DRL tube (an extra wire to splice = check it can go on a Posi-Tap / add-a-circuit).
    DOT/SAE marking on the lens not confirmed. Keep the OEM housings for resale.
 
+**Yard pair as the base (owner, 2026-12-11):** buy a used 2003–05 OEM pair at Pick-n-Pull
+Arlington, about $70–90 (price list, `../vehicles/2005-accord-ex-i4-at/plans/2026-12-12-pick-n-pull-arlington.md`), to customize. The
+original pair goes on the shelf. Practice opening the lenses on this pair first: whether
+these housings are sealed with butyl (oven-bake opens it) or a hard permanent glue (has to be
+cut) is not confirmed (UNVERIFIED). Check a 7th-gen Accord retrofit thread before buying
+projectors.
+
 **Budget cap $259 (owner, 2026-11-13).** A name-brand projector retrofit doesn't fit:
 Morimoto M-LED 2.0 bi-LED projectors alone list at ~$370–485 a pair (The Retrofit Source,
 Morimoto HID, Vehicle Accessory Pros listings, 2026-11-13; Summit's $193.60 is per
