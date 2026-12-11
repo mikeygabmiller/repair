@@ -65,6 +65,7 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 - `chilton-checklist.md`: Chilton items found / still missing.
 - `plan-right-front-2026-10.md`, `plans/2026-11-catch-up-maintenance.md`,
   `plans/long-term-ownership.md`, `plans/roadmap-500k.md`: plans.
+  `plans/2026-12-12-pick-n-pull-arlington.md`: junkyard trip (donor VINs, rules, prices).
 
 **Procedures (`procedures/`)**: see `procedures/README.md`.
 
