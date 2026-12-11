@@ -40,6 +40,9 @@ the same code:**
 | 2006–07 | 40, 33, 36 | 2007 | LX / LX / VP sedan 2.4 AT | 1HGCM56437A002968 (gold), 3HGCM56427G705916, 1HGCM56107A151456 | 12/04, 10/22, 10/12 |
 | skip | 17 | 2006 | EX-V6 coupe, manual | 1HGCM81696A009576 | 11/10 |
 
+- NHTSA decodes **your** car as plain EX, too, but the car itself is EX-L (`profile.md`). So
+  the two "EX" yard cars may be EX-L as well. Look inside: **leather plus a dual-zone climate
+  panel (DUAL button)** means EX-L, which is your interior. That's the best donor for trim.
 - 2006–07 cars are the facelift. Headlights, taillights, bumpers and some interior pieces
   may differ from your 2005 (UNVERIFIED). **Match by the part number printed on the part**,
   not by "it's an Accord."
@@ -90,11 +93,65 @@ yard part's history is unknown.
 **Never unplug or probe anything yellow (SRS) on a yard car.** Airbags on a yard car can
 still be live.
 
+## 4. Stocking up for later (owner asked 2026-12-11: "get things I'll need in the future")
+Arlington price list, read 2026-12-11. A used part is about 20 years old, and the exchange
+only covers 30 days (12 months with WarrantyPLUS at +30%). **Stock up on parts that don't
+wear out sitting on a shelf**: hard plastic, metal, glass, switches. **Don't stock up on
+parts that age**: rubber, motors, sensors, bearings. Buy those new when they fail.
+Also, same-generation Accords are very common here (12 at Arlington alone, more at Lynnwood),
+so passing on a part isn't a lost chance.
+
+**A. Buy: cheap, brittle, and likely to break or already broken (about $105 for all of it)**
+| Item | Price | Why |
+|---|---|---|
+| Inside door handles, both fronts (+ cables) | $9.99 each | Issue 12; the handle housings are brittle plastic |
+| Center dash vent ("VENT-A/C HEATER (INSIDE)") | $5.99 | Yours is broken (issue 8). Get 2: one to fix, one to modify for the dash pod |
+| Glove box lock / latch | $4.19 | Cheap; latches break |
+| Console lid ("CONSOLE COVER") | $8.99 | Hinge and latch wear; Type B color |
+| Cup holder | $7.99 | Same; also a spare to cut for a phone or OBD mount |
+| OEM floor mats, if clean | $4.09 each | Sale presentation |
+| Under-hood fuse box cover | $9.99 | Tabs snap; also shows the factory fuse layout |
+| Coolant overflow bottle ("RADIATOR OVER FLOW BOTTLE") | $12.99 | Plastic yellows and cracks; only if clear and uncracked |
+| Spare switch blank(s) ("SWITCH MISC") | $14.99 | Mods get cut on the spare, never the original |
+
+**B. Buy for mods: keeps every install reversible (your no-cut, no-drill rule)**
+- **Wire pigtails, $5.99 each**: cut factory connectors *off the yard car* with 6 in of
+  wire. Then any add-on plugs into your car's own connector, and no factory wire on your car
+  gets cut. Take pigtails for any connector a future mod might use (fog light, speaker,
+  tail/brake light socket, accessory power). Crimp to them per `mods/wiring-kit-2026-11.md`.
+- **A dash/console trim piece to cut** for the dash pod or a gauge mount (vent, cup holder, or
+  a bezel from section A). The original stays in a box for the sale.
+- **Speaker grilles**, $5.99, if yours get damaged during the audio work.
+
+**C. Worth it if it checks out**
+| Item | Price | Check |
+|---|---|---|
+| **One OEM 16 in alloy wheel** | $36.99 + $14.99 core | Your left front rim may be bent (issue 11). It must match **16 x 6 1/2 JJ** (VERIFIED: OM p.240, `specs.md`) and the numbers stamped on the back of **your** wheel, and the bolt pattern and offset must be the same (photograph the back of yours first, or compare the two wheel designs side by side). Have the tire shop check runout before you drive on it. It may also work as a full-size spare, if it fits the trunk well (UNVERIFIED) |
+| Headlights, pair (2003–05) | $34.99 each | Only if clearer than yours; housing numbers 33151-SDA-A01 / 33101-SDA-A01 |
+| Front bumper cover | $72.99 + $4.99 core | Only in **NH658P Graphite Pearl**, 2003–05 sedan |
+| Hood in NH658P | $77.99 + $8.99 core | Your hood has rock chips to primer. Big and heavy, so only if it's chip-free and you have a way to haul it |
+| Emblems ("H", "ACCORD") | $5.99 each | Only if yours are faded. Sale polish |
+| Factory jack and lug wrench | $9.99, $4.19 | Only if your trunk kit is missing them: check before you go |
+
+**D. Don't stock up (buy new when needed)**
+- **Safety-critical** (rule): brakes, hubs/bearings, axles, control arms, tie rods, struts,
+  springs, steering, power-steering parts, lug nuts, seat belts, airbags, steering wheel,
+  clock spring, seats (they have SRS wiring and sensors).
+- **Parts that age even on a shelf**: belts, hoses, engine/transmission mounts, the belt
+  tensioner, ignition coils, sensors (including the A/F sensor for P1157), water pump, fuel
+  pump, door lock actuators and window regulators. Those last two do fail on these cars
+  (`long-term-ownership.md`), but a 20-year-old used one is at the same point in its life as
+  yours. Buy new when yours dies.
+- **Relays**: P0685 says test PGM-FI main relay 1 with the factory procedure first
+  (`diagnostics.md` item 2). Don't buy a relay on a guess.
+- **Instrument cluster**: a different odometer reading is a legal and resale problem.
+
 ## What to bring
 - 3/8 in drive set with **10, 12, 14, 17, 19 mm** sockets (and 21 mm for the lug test),
   extensions, ratchet; 1/4 in drive with 8 and 10 mm. Your 63461 set covers most of it
   (`mods/tools-owned.md`).
-- Phillips #2 and flat screwdrivers, plastic trim tools, needle-nose pliers, a small pry bar.
+- Phillips #2 and flat screwdrivers, plastic trim tools, needle-nose pliers, a small pry bar,
+  **side cutters** (for the pigtails, with 6 in of wire on each).
 - Flashlight or headlamp, gloves, **closed-toe boots**, rain gear, a cardboard or foam pad to
   lie on (December mud).
 - Zip bags and a Sharpie for clips and bolts (write the donor VIN on the bag), tape measure,
