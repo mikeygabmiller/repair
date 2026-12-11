@@ -119,6 +119,30 @@ so passing on a part isn't a lost chance.
   wire. Then any add-on plugs into your car's own connector, and no factory wire on your car
   gets cut. Take pigtails for any connector a future mod might use (fog light, speaker,
   tail/brake light socket, accessory power). Crimp to them per `mods/wiring-kit-2026-11.md`.
+- **Headlight and tail light sockets and wiring (owner asked 2026-12-11).** From a
+  **2003–05 sedan** (rows 43, 32, 27, 36). The 2006–07 tail lights changed at the facelift,
+  so their sockets may differ (UNVERIFIED).
+  - Front, both sides: the **HB3/9005 (high)** and **HB4/9006 (low)** connectors (bulb types
+    VERIFIED: OM p.275), the front turn/parking socket, and the side marker.
+  - Rear, both sides: the twist-out bulb sockets for brake/tail, turn and reverse, the license
+    plate light socket, and the third brake light connector. If the tail light's sockets
+    come on one board, take the whole board ("TAILLIGHT BULB PANEL" $16.99).
+  - Priced as "WIRE PIGTAIL" $5.99 each. A full lamp harness isn't worth $48.99.
+  - **Before cutting:** look for melted or brown plastic, green corrosion, loose terminals or
+    torn seals, and skip any that have them. **Photograph the wire colors at each connector**,
+    so they can be matched to the factory wiring diagram later. Cut **8 in back** from the
+    connector, and bag and label each one ("L low beam, 2004 EX row 43").
+  - What they're for: (1) a spare if one of yours melts. The 55 W SilverStar Ultra low beams
+    run a bit hotter than the stock 51 W (`parts.md`), so check your low-beam connectors
+    for browning at the next bulb change. (2) plug-in adapters for lighting mods, so the
+    car's own plugs stay uncut.
+  - Fixing a melted socket on your car means splicing in the spare. That's a repair, not a mod:
+    crimped nylon butt connectors, tug-test each one, self-fusing silicone tape in the engine
+    bay (`mods/wiring-kit-2026-11.md`).
+  - COMMUNITY tip: a yard pigtail only gives you the **female** side. A plug-in Y-adapter (for
+    example, an aux-light trigger off the high beam) also needs a male end. New 9005
+    pigtail/extension sets cost a few dollars and are cleaner for that job. The yard
+    pigtails are the cheap spares.
 - **A dash/console trim piece to cut** for the dash pod or a gauge mount (vent, cup holder, or
   a bezel from section A). The original stays in a box for the sale.
 - **Speaker grilles**, $5.99, if yours get damaged during the audio work.
