@@ -1,4 +1,4 @@
-# Pick-n-Pull Arlington trip, Saturday 2026-12-12
+# Pick-n-Pull Arlington trip (moved to Friday 2026-12-11)
 
 Owner's first junkyard trip (the August notes said "no junkyard access"). Three goals, in
 order: **(1) learn things about this car for free** by looking at identical cars, **(2) see
@@ -8,7 +8,8 @@ parts**.
 ## The yard
 OFFICIAL (picknpull.com, read 2026-12-11):
 - **6323 172nd Street NE, Arlington, WA 98223. Store 360-403-9505.**
-- **Saturday 8:00 am to 5:00 pm. The yard closes 30 minutes earlier (4:30).**
+- **Mon–Fri 9:00 am to 5:00 pm; Sat–Sun 8:00 am to 5:00 pm. The yard closes 30 minutes before the store (4:30).**
+- Inventory re-checked the morning of 2026-12-11: same 32 Accords, rows unchanged.
 - There is an admission fee; the site doesn't give the amount. Nobody under 16 in the yard.
 - Banned: torches, body saws, **jacks**, **batteries**, battery jump packs, cores with oil,
   glass containers, alcohol, smoking. Don't move the wheel stands under the cars. Closed-toe
