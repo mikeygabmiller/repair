@@ -314,3 +314,9 @@ and rear LO PASS knob positions as set on the sub install day.
 Owner 2026-12-12: JBLs not installed yet, arriving late the week of 2026-12-14. Claude's view: none
 of these screens explains a gain knob with no effect; the 5.1 mode is the only one that could make
 the system noticeably quieter (vocals). The RCA / amp-terminal / supply measurements above are still the next step.
+**Owner 2026-12-12: no distortion at all at max volume, just quiet** (amp gains at max). Reasoning
+(not sourced): an amp at max gain with a normal input would clip on old speakers, and a weak supply
+also shows as distortion, so clean-but-quiet points to a **weak signal reaching the amp**. Note the
+log entry of 2026-11-05: Bluetooth was already quiet at max on the Eonon's own amp, before the Hertz.
+Next: same song/tone at max on FM, USB and Bluetooth; then RCA AC volts (a) with the USB 1 kHz tone
+(Hertz Pre-In 0.6–5 V, tech sheet). Low (a) on USB too = Eonon output; only Bluetooth quiet = phone/app volume path.
