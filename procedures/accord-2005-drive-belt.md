@@ -21,8 +21,8 @@ replacement.
    (COMMUNITY test).
 
 ## Replace (DRAFT, UNVERIFIED for the 2.4 L)
-- Part: Honda **31110-RAA-A02** or Gates **K060475** (past chats, **UNVERIFIED**: confirm by
-  VIN, `parts.md`).
+- Part: Gates **K070701** (7-rib, ~70.1 in) is the current lead; see `parts.md`. Gates K060475
+  from past chats is likely wrong. **UNVERIFIED**: confirm by VIN and rib count, `parts.md`.
 - **Photograph the belt routing before removing it** (no 2.4 L diagram in the repo; there
   is usually a routing sticker under the hood, Tier 1).
 - Relieve tension by turning the auto-tensioner with a long-handle wrench/breaker bar on its

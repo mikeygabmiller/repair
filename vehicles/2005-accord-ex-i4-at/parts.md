@@ -29,7 +29,7 @@ in a Honda dealer's online parts catalog by VIN.
 | Cabin air filter | 80292-SDA-407 (said to supersede SDA-A01 / SDA-406), qty 1; Fram CF10134 / CV10135, Ecogard XC35519C | HondaPartsNow (2026-11-03, $20.19) lists SDA-406 and SDA-A01 among the numbers it replaces; no 2005 row shown |
 | PCV valve | 17130-RAA-A01 | |
 | Throttle body / gasket | 16400-RAA-A61/A62/A63; gasket 16176-RAA-A01 | Coolant runs through it; don't unbolt without a gasket |
-| Serpentine belt | Honda 31110-RAA-A02; Gates K060475 | |
+| Serpentine belt | Honda 31110-RAA-A02 (past chats). **Gates K070701** (7-rib, ~70.1 in / 1782 mm) is the better lead: finditparts lists it for 2003–07 Accord 2.4 L and cross-references Honda 31110-RAA-A03 and 38920-RAA-A02/A03 (2026-12-12). The old lead Gates K060475 reads as 6-rib, 47.5 in by Gates' numbering: likely wrong | Confirm by VIN and by counting ribs on the old belt |
 | ATF | Honda ATF DW-1, quart 08200-9008; Idemitsu Type H-Plus (online; Idemitsu as Honda's DW-1 maker is a forum claim). Parts-store fallback: **Valvoline MaxLife Multi-Vehicle ATF**: Valvoline's product data sheet lists "ATF-Z1 (except in CVTs)" and "Honda DW-1" and says it is **not an OEM licensed product** (read 2026-11-14). Breaks the Honda-fluid rule: owner's call. Honda bulletins for other models (16-060, 2012–15 Odyssey; 2017 Ridgeline judder bulletin, both on nhtsa.gov, read 2026-11-14) say "Do not use non-Honda ATF because it can affect shift quality" and blame lock-up judder on deteriorated fluid. No source found that names MaxLife as harmful; forum reports are mixed | Manual specifies ATF-Z1 (OM p.219). DW-1 replacing Z1 is unverified: ask the parts counter |
 | ATF filter (external, inline) | Lead: **25430-PLR-003** "Filter (ATf)", Honda catalog via HondaPartsNow (2026-11-15), listed for 2003–2011 Accord trims incl. 4-cyl-only DX/VP/PZEV, KA/KL 5AT. **Not** 25450-RAY-003 (V6 only). Not on the OM maintenance schedule | **Owner: the filter under the fuse box looks like 25430-PLR-003 (visual match, 2026-11-15, no photo saved yet).** Still confirm by VIN before buying |
 | ATF drain plug washer | Lead: **90471-PX4-000** (18 mm), COMMUNITY: YouTube "Honda Accord 2.4L Automatic Transmission Fluid (ATF) Service Guide" description, found via NotebookLM 2026-11-07. Chilton shows only "new sealing washer", no number | Confirm in the Honda parts catalog by VIN or at a Honda parts counter before buying |
@@ -72,7 +72,7 @@ Safety-critical rows (marked ⚠): OEM or name-brand only.
 | Engine service | Air filter | 17220-RAA-A00 | Listing | Any major brand by this number |
 | Engine service | Cabin filter | 80292-SDA-407 (supersedes 80292-SDA-406, 80292-SDA-A01) | Lead | Fram CF10134 |
 | Engine service | Spark plugs | NGK IZFR6K-11 / DENSO SKJ20DR-M11 | VERIFIED: OM p.275 | Bosch 9614 installed 2026-10-18 |
-| Engine service | Serpentine belt | 31110-RAA-A02 | Lead | Gates K060475 (past chats) |
+| Engine service | Serpentine belt | 31110-RAA-A02 (past chats); 31110-RAA-A03 / 38920-RAA-A02/A03 per Gates cross-ref | Lead | Gates K070701 (finditparts, 2026-12-12); K060475 from past chats likely wrong |
 | Engine service | PCV valve | 17130-RAA-A01 | Lead | — |
 | Engine | Throttle body gasket | 16176-RAA-A01 | Lead | — |
 | Engine | Valve cover gasket set | Unknown | — | Needed with the valve adjustment (bulletin A15-020 is a rear head-cover gasket leak) |
