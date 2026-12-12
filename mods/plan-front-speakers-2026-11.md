@@ -336,3 +336,6 @@ Whether AMP volume affects the RCA outputs or only the built-in amp: unknown.
 asked for the HAC1X7A factory password + AMP volume path, the right AMP volume value and whether it
 raises the RCA outputs, any other volume/RCA limit, and a 90-day return/replacement if nothing fixes
 it. Waiting on the reply (their last reply took about half a day).
+Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
+Not yet tried: FM at max vs. Bluetooth, Android Auto (audio over USB, no Bluetooth), Developer
+options → "Disable absolute volume".
