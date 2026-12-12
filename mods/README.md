@@ -33,6 +33,10 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   (2026-10-26). `report.md` is the summary (`report.html` is the same as a phone page);
   `research/` holds the notes behind it.
 
+- `plan-engine-cover-paint-2026-12.md`: paint the **spare** coil cover and i-VTEC cover
+  **gloss black** (owner's pick, 2026-12-12); originals boxed for resale. Shopping list,
+  steps, cold-weather note. Not bought yet.
+
 ## Ideas noted
 - **Front speakers + door deadening (2026-11-16):** `plan-front-speakers-2026-11.md`.
   6-1/2" doors + dash tweeters. DIY ~$105–130 budget coaxial, ~$175–205 with Kilmat,
