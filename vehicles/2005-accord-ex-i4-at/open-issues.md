@@ -273,6 +273,21 @@ cable is hooked but slack, most likely the sheath end not seated in the handle h
 (UNVERIFIED). Fix steps and status: `../../mods/plan-front-speakers-2026-11.md` ("Driver door
 Kenwood + inside handle problem"). Status: not confirmed fixed.
 
+## 13. Drive belt edge fraying at the power steering pump (reported 2026-12-12, mileage not recorded)
+- **Owner photo, 2026-12-12:** a tan cord strand hangs off the belt's inner edge where it
+  wraps the power steering pump pulley (Claude's read of the photo: pump identified by the
+  outlet line on top, inlet hose with clamp below, PS reservoir beside it). The inner edge
+  looks chewed. Pump body is grimy/oily around the outlet fitting and below: old seep or
+  road grime, not yet known.
+- **Meaning:** a belt shedding cord is worn out: replace on condition
+  (`../../procedures/accord-2005-drive-belt.md`). Edge fraying often means a pulley out of
+  line or the belt riding one rib off (COMMUNITY), so the new belt would fray too unless
+  that's found.
+- **Next:** (1) engine off: is the strand attached to the belt (not twine caught in it)?
+  Check every rib seated on every pulley, tensioner indicator, wobble in the PS pulley and
+  idler/tensioner pulleys. (2) Wipe the pump clean, check PS fluid level, look again in a
+  week. (3) Replace the belt (part number still a lead: confirm by VIN, `parts.md`).
+
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,
   whether the owner's Moog K80228 went in. Ben was waiting on a **grease fitting** for
