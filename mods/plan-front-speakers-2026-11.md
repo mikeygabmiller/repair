@@ -332,3 +332,7 @@ them arbitrarily can stop the stereo working. This unit also runs the climate co
 CAN setup, so: photograph every factory screen first, change only AMP volume, nothing about car
 type/CAN/climate. Best route: ask Eonon chat for the HAC1X7A password and AMP volume default in writing.
 Whether AMP volume affects the RCA outputs or only the built-in amp: unknown.
+**Emailed Eonon 2026-12-12** (support@eonon.com, reply on the order thread, at the owner's request):
+asked for the HAC1X7A factory password + AMP volume path, the right AMP volume value and whether it
+raises the RCA outputs, any other volume/RCA limit, and a 90-day return/replacement if nothing fixes
+it. Waiting on the reply (their last reply took about half a day).
