@@ -311,3 +311,6 @@ fronts and one low-pass on the sub, each about 80 Hz, set in **either** the Eono
 both (two 12 dB/oct filters at the same point give a dip there); time alignment in **Manual** from
 tape-measured ear-to-speaker distances; EQ cuts by ear, no big boosts. Check: Hertz front PASS MODE
 and rear LO PASS knob positions as set on the sub install day.
+Owner 2026-12-12: JBLs not installed yet, arriving late the week of 2026-12-14. Claude's view: none
+of these screens explains a gain knob with no effect; the 5.1 mode is the only one that could make
+the system noticeably quieter (vocals). The RCA / amp-terminal / supply measurements above are still the next step.
