@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front toe, string method: 2005 Accord EX 2.4</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --mute:#5f5e5a; --line:#dddbd5;
+          --accent:#1f5fa8; --warn:#9a3b12; --warnbg:#fbeee6; --ok:#2d6a3a; --okbg:#e8f3ea; --tag:#eef2f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --card:#21211f; --ink:#ecebe7; --mute:#a5a39c; --line:#3a3936;
+            --accent:#7fb0ea; --warn:#f0a07a; --warnbg:#3a2419; --ok:#8fd19c; --okbg:#1d3022; --tag:#25303d; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:14px 16px 6px; max-width:720px; margin:auto; }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--mute); font-size:14px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin:10px 0 2px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--accent); width:0; transition:width .2s; }
+  .meta { display:flex; gap:10px; white-space:nowrap; justify-content:space-between; color:var(--mute); font-size:13px; }
+  main { max-width:720px; margin:auto; padding:8px 16px 110px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .phase { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  h2 { margin:4px 0 10px; font-size:22px; line-height:1.25; }
+  .time { display:inline-block; font-size:13px; color:var(--mute); margin-bottom:8px; }
+  p, li { margin:6px 0; }
+  ul { padding-left:20px; margin:6px 0; }
+  .why { background:var(--tag); border-radius:8px; padding:10px 12px; margin:12px 0 0; font-size:15px; }
+  .why b { color:var(--accent); }
+  .warn { background:var(--warnbg); color:var(--ink); border-left:4px solid var(--warn); border-radius:6px; padding:10px 12px; margin:12px 0 0; font-size:15px; }
+  .src { color:var(--mute); font-size:12.5px; font-style:italic; }
+  label.chk { display:flex; gap:10px; align-items:flex-start; padding:6px 0; border-bottom:1px solid var(--line); }
+  label.chk:last-child { border-bottom:0; }
+  label.chk input { width:22px; height:22px; margin-top:2px; flex:none; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .grid label { font-size:13px; color:var(--mute); display:block; }
+  .grid input, .full input, textarea { width:100%; font-size:18px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+  .full { margin-top:10px; }
+  .full label { font-size:13px; color:var(--mute); }
+  .result { margin-top:12px; padding:12px; border-radius:8px; background:var(--okbg); font-size:15px; }
+  .result.bad { background:var(--warnbg); }
+  .result b { font-size:16px; }
+  nav { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  nav .in { max-width:720px; margin:auto; display:flex; gap:10px; }
+  button { font-size:17px; padding:12px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  button.primary { flex:1; background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.4; }
+  select { font-size:14px; padding:6px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); max-width:100%; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin-top:8px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Front toe, string method</h1>
+  <div class="sub">2005 Accord EX sedan, 2.4 L, automatic · copy of <code>procedures/accord-2005-wheel-alignment-diy.md</code> (front toe only); the .md wins if they differ</div>
+  <div class="bar"><div id="prog"></div></div>
+  <div class="meta"><span id="count"></span><select id="jump" aria-label="Jump to step"></select></div>
+</header>
+<main><div class="card" id="step"></div></main>
+<nav><div class="in">
+  <button id="back">Back</button>
+  <button id="next" class="primary">Next</button>
+</div></nav>
+
+<script>
+const S = [
+{ ph:"Before you start", t:"What this is, and how long it takes", time:"Read: 2 min", h:`
+<p>You'll set <b>front toe to zero</b>, both wheels equal, with the steering wheel centered. Nothing else is adjusted.</p>
+<table>
+<tr><th>Part</th><th>First time</th></tr>
+<tr><td>Night before: soak tie rod threads, look up torque</td><td>15 min</td></tr>
+<tr><td>Prep: floor, tires, play check, settle car</td><td>30–40 min</td></tr>
+<tr><td>Strings up, parallel and centered</td><td>45–60 min</td></tr>
+<tr><td>Measure "before"</td><td>15–20 min</td></tr>
+<tr><td>Adjust both sides, tighten, re-measure</td><td>45–60 min</td></tr>
+<tr><td>Road test + write it down</td><td>15 min</td></tr>
+<tr><th>Total</th><th>about 2.5–3.5 h</th></tr>
+</table>
+<p>Add up to an hour if a jam nut is stuck. Second time: about 1–1.5 h. (The full four-wheel procedure in the .md, with rear toe and camber, is ~3–4 h the first time; this page is front toe only.)</p>
+<p class="src">Time: estimate (UNVERIFIED, not from a manual).</p>
+<div class="warn"><b>Only car:</b> the car stays drivable as long as you mark the starting positions (step 15). A <b>stripped or seized tie rod thread</b> is the one thing that could park it. Do it on a day off, not the night before work.</div>`},
+
+{ ph:"Before you start", t:"Gate: is the car ready to align?", time:"2 min", h:`
+<p>Toe set on a bent wheel or a loose part won't be right once the part is fixed. Tick these before you go on:</p>
+<label class="chk"><input type="checkbox" data-k="g1"><span>Left front rim checked after the ditch (the bead leak / possible bent rim, open item 11) and the low-speed wobble is gone.</span></label>
+<label class="chk"><input type="checkbox" data-k="g2"><span>No play in either front wheel (you'll check in step 7). The right front bearing is the known suspect.</span></label>
+<label class="chk"><input type="checkbox" data-k="g3"><span>Not touching tie rods, struts or the rack after this. Any of those means redoing toe.</span></label>
+<div class="why"><b>Why:</b> toe is a few millimetres. A rim that wobbles 2 mm or a bearing that rocks moves the reading more than the thing you're trying to set.</div>`},
+
+{ ph:"Night before", t:"Soak the threads and get the torque number", time:"15 min", h:`
+<ul>
+<li>Spray penetrating oil on the <b>outer tie rod jam nut</b> threads, both sides (where the inner rod screws into the outer tie rod end, behind each front wheel).</li>
+<li><b>Look up the jam nut torque</b> in the factory manual through Chilton Library (free with your library card): Steering › Tie Rods / Wheel Alignment. Write it here:</li>
+</ul>
+<div class="full"><label>Jam nut torque from Chilton (lbf·ft) + where you found it</label><input data-k="jamtq" placeholder="e.g. __ lbf·ft, Chilton › Steering › ..."></div>
+<div class="warn"><b>No number here on purpose.</b> It's a steering fastener; it has to come from the manual. Check your torque wrench reaches it: your Quinn digital adapter 58706 <b>starts at 25 ft-lb</b> (mods/tools-owned.md, HF receipt), so if the spec is lower, use another wrench (EverTough range not recorded) or a loaner.</div>
+<p>Also check the jam nut and the inner rod's flats for wrench size by test-fitting (sizes not verified).</p>`},
+
+{ ph:"Tools", t:"Gather everything", time:"10 min", h:`
+<label class="chk"><input type="checkbox" data-k="t1"><span>String: <b>braided nylon mason's line</b>. If your landscaping string is twisted twine or stretchy, it will sag (see why below).</span></label>
+<label class="chk"><input type="checkbox" data-k="t2"><span>4 stands at about hub height to tie the string to: your 2 Daytona jack stands + 2 anything stable (buckets, boxes, chairs). They only hold string.</span></label>
+<label class="chk"><input type="checkbox" data-k="t3"><span>Steel ruler with <b>mm</b> marks + tape measure</span></label>
+<label class="chk"><input type="checkbox" data-k="t4"><span>Digital level / angle gauge</span></label>
+<label class="chk"><input type="checkbox" data-k="t5"><span>Masking tape + paint pen or marker</span></label>
+<label class="chk"><input type="checkbox" data-k="t6"><span>Floor jack + jack stands (for the play check only)</span></label>
+<label class="chk"><input type="checkbox" data-k="t7"><span>Steering wheel holder: a stick or bar wedged between the wheel spokes and the driver seat</span></label>
+<label class="chk"><input type="checkbox" data-k="t8"><span>Optional "turn plates": per front tire, 2 squares of vinyl floor tile or plastic cutting board with grease between</span></label>
+<label class="chk"><input type="checkbox" data-k="t9"><span>Wrenches for jam nut and inner rod flats; torque wrench that covers the spec</span></label>
+<label class="chk"><input type="checkbox" data-k="t11"><span><b>Crowfoot wrench in the jam nut size</b>: a socket can't slide over the tie rod, so this is how the torque wrench grabs the nut (mods/tools-plan.md). Fit it at 90° to the wrench handle so the reading needs no correction (general practice, UNVERIFIED)</span></label>
+<label class="chk"><input type="checkbox" data-k="t10"><span>Phone/notepad for numbers (this page saves them)</span></label>
+<div class="why"><b>Why braided line:</b> the string is your reference "straight edge". Twisted twine stretches and sags between stands, so the gap to the wheel changes depending on where you touch it. Pull it tight; if you can pluck it and it hums, it's tight enough.</div>`},
+
+{ ph:"Prep", t:"Check your level, then the floor", time:"10 min", h:`
+<p><b>Your 0.07° on the counter:</b> not a problem. Test it this way:</p>
+<ol>
+<li>Set it on the counter, mark the spot with tape, read it (say <b>0.07</b>).</li>
+<li>Spin it end-for-end (180°) on the exact same spot and read again.</li>
+<li>Reads about the same size the other way (0.07 tilting the other direction) → the <b>counter</b> is 0.07° off, the gauge is fine. Reads very different → the gauge has an offset: run its calibration (in its manual; usually this same flip test).</li>
+</ol>
+<p>0.07° is about 1 mm of drop over a metre of counter; very few counters are better than that.</p>
+<p><b>Floor:</b> set the gauge on the floor where each tire sits. The four spots should read about the same. If one spot is clearly off, shim under that tire with plywood/tile and keep the shims for next time.</p>
+<div class="why"><b>Why it barely matters for toe:</b> toe is read with the ruler, not the gauge. The gauge here only checks the floor (and is the tool for a camber check). And for camber you'd <b>zero it on the floor at that wheel</b> first, so any offset cancels out.</div>`},
+
+{ ph:"Prep", t:"Tire pressures, cold", time:"5 min", h:`
+<p>Front <b>32 psi</b>, rear <b>30 psi</b>, cold.</p>
+<p class="src">VERIFIED: owner's manual p.276 (specs.md). The door-jamb sticker has the final word.</p>
+<div class="why"><b>Why:</b> a soft tire sits lower and squats sideways, which shifts where the rim sits relative to the string.</div>`},
+
+{ ph:"Prep", t:"Check for play (front wheels off the ground)", time:"15 min", h:`
+<ol>
+<li>Lift one front corner at a factory jack point, <b>jack stand under it</b>. Never work with only the jack holding it.</li>
+<li>Grab the tire at <b>9 and 3 o'clock</b> and rock it: play here = tie rod end or rack.</li>
+<li>Grab at <b>12 and 6</b> and rock it: play here = wheel bearing or ball joint.</li>
+<li>Lower, repeat on the other side.</li>
+</ol>
+<p><b>Any clunk or play → stop.</b> Fix that first; aligning now wastes the afternoon.</p>
+<p class="src">General practice (procedure step 3).</p>`},
+
+{ ph:"Prep", t:"Turn plates, settle the car, lock the steering", time:"10 min", h:`
+<ol>
+<li>(Optional) Slide a turn plate under each front tire: two plastic squares with grease between.</li>
+<li>Roll the car straight forward and back about a car length, <b>ending rolling forward</b>. Bounce each corner a few times.</li>
+<li>Steering wheel straight ahead, front wheels straight. Wedge the holder so the wheel can't turn.</li>
+<li>Load it the way you drive it. If the passenger seat or rear seatbacks are out, note it for the log.</li>
+</ol>
+<div class="why"><b>COMMUNITY, why the grease plates work:</b> a tire on concrete grips. When you turn the tie rod, the tire twists against the floor and doesn't fully move until you roll the car, so your re-measure lies. Greased plates let the tire slide to where the tie rod puts it. Without plates, roll the car back and forth after every adjustment instead.</div>`},
+
+{ ph:"Strings", t:"Put up the strings", time:"20 min", h:`
+<ol>
+<li>One stand ahead of each front corner and one behind each rear corner, a few inches outside the tires.</li>
+<li>Tie a string down each side, past both bumpers, at <b>hub-center height</b>. Use the tape measure from the floor to get both ends of each string the same height.</li>
+<li>Pull tight. Nothing (tire, mirror, mud flap) may touch the string.</li>
+</ol>`},
+
+{ ph:"Strings", t:"Make the strings parallel", time:"10–15 min", h:`
+<p>Measure the distance <b>between the two strings</b> just ahead of the front bumper and just behind the rear bumper. Move the stands until both are the same.</p>
+<div class="grid">
+<div><label>Gap at front (mm)</label><input data-k="gapF" inputmode="decimal"></div>
+<div><label>Gap at rear (mm)</label><input data-k="gapR" inputmode="decimal"></div>
+</div>
+<div class="why"><b>Why:</b> if the strings aren't parallel, it shows up as fake toe on the wheels.</div>`},
+
+{ ph:"Strings", t:"Center the strings on the car", time:"15–20 min", h:`
+<ol>
+<li>Measure string to the center of the front <b>hub/center cap</b> on the left and the right. Make them equal.</li>
+<li>Do the same at the rear hubs.</li>
+<li>That probably upset step 10: recheck parallel. Go back and forth until both hold.</li>
+<li>Tape around the stand feet. Don't bump them from here on.</li>
+</ol>
+<div class="grid">
+<div><label>Front hub: left (mm)</label><input data-k="hLF" inputmode="decimal"></div>
+<div><label>Front hub: right (mm)</label><input data-k="hRF" inputmode="decimal"></div>
+<div><label>Rear hub: left (mm)</label><input data-k="hLR" inputmode="decimal"></div>
+<div><label>Rear hub: right (mm)</label><input data-k="hRR" inputmode="decimal"></div>
+</div>
+<div class="why"><b>Why:</b> centered at both axles + parallel = each string runs parallel to the car's centerline. Then setting each front wheel to zero against its own string also <b>centers the steering wheel</b>. (The front and rear track widths can differ, so center front and rear separately; don't expect all four numbers to match.)</div>`},
+
+{ ph:"Measure", t:"Mark the measuring spots and the span", time:"5 min", h:`
+<ol>
+<li>On each front wheel, put a small tape mark on the <b>rim lip</b> at hub height, at the very front and very rear of the rim.</li>
+<li>Measure the distance between those two marks (front to back). That's your <b>span</b>.</li>
+</ol>
+<div class="full"><label>Span between marks (mm)</label><input data-k="span" inputmode="decimal" placeholder="about 400 mm on a 16 in rim"></div>
+<div class="why"><b>Why the rim, not the tire:</b> sidewalls bulge and tread blocks vary. The machined rim lip is a true circle. Same marked spot every time = no reading-to-reading drift. (COMMUNITY: The Mustang Source DIY toe write-up.)</div>`},
+
+{ ph:"Measure", t:"Measure \"before\"", time:"10 min", calc:"b", h:`
+<p>With the ruler level, measure from the <b>string to the rim lip</b> at your front mark and rear mark, each wheel. Read to the nearest mm.</p>`},
+
+{ ph:"Measure", t:"Optional: cancel rim wobble", time:"10 min", h:`
+<p>Roll the car exactly half a wheel turn (the tape marks swap places), re-measure, and average the two sets. Roll back.</p>
+<div class="why"><b>Why:</b> a slightly bent rim reads high on one side of its turn and low on the other. Averaging two readings 180° apart cancels it. If the two sets differ by more than a couple of mm, suspect the rim (item 11) before blaming toe.</div>`},
+
+{ ph:"Adjust", t:"Mark the starting position", time:"5 min", h:`
+<p>On each side, draw one straight paint-pen line across the <b>inner tie rod, the jam nut and the outer tie rod end</b>. Take a photo.</p>
+<div class="why"><b>Why:</b> if anything goes wrong, you can line the marks back up and drive away with the alignment you came in with.</div>`},
+
+{ ph:"Adjust", t:"Loosen one jam nut", time:"5–15 min", h:`
+<ol>
+<li>Start with whichever wheel is further off. The steering stays locked; work from behind the front wheel.</li>
+<li>Hold the <b>inner tie rod flats</b> with one wrench and break the <b>jam nut</b> loose with the other, turning it away from the outer tie rod end.</li>
+</ol>
+<div class="warn"><b>Stuck?</b> More penetrating oil and wait. <b>No heat</b> near the rubber rack boot. If it won't move with normal force, stop and put it back; a rounded or stripped tie rod leaves the car undrivable.</div>`},
+
+{ ph:"Adjust", t:"Turn a little, re-measure, learn the direction", time:"10 min", h:`
+<ol>
+<li>Turn the <b>inner rod</b> by its flats a small amount: <b>1/8 turn</b>. Mark the rod so you can count turns.</li>
+<li>Watch the rack boot: it must not twist with the rod. If it does, loosen its small outer clamp and let it turn back.</li>
+<li>Roll/settle the car if you're not on plates. Re-measure that wheel (calculator on the next step).</li>
+<li>Now you know which way and roughly how many mm per flat.</li>
+</ol>
+<div class="why"><b>Why a small test turn:</b> the thread pitch and which way is "in" aren't in your notes, so measure it rather than guess. Counting turns lets you do the same amount on the other side.</div>
+<p class="src">Steps general practice; boot clamp detail UNVERIFIED for this car.</p>`},
+
+{ ph:"Adjust", t:"Set each wheel to zero", time:"20–30 min", calc:"a", h:`
+<p>Keep adjusting that wheel until its toe reads <b>0</b> (front and rear readings the same). Then do the other side the same way. Use the calculator below while you work.</p>
+<p>Target: front toe <b>0.00 in (0.0 mm)</b>. <span class="src">VERIFIED: owner's manual p.275 (specs.md).</span> Tolerance (±) not verified: get it as close as your ruler reads, both sides equal.</p>`},
+
+{ ph:"Adjust", t:"Tighten the jam nuts", time:"10 min", h:`
+<ol>
+<li>Hold the inner rod flats so it can't turn.</li>
+<li>Snug the jam nut against the outer tie rod end, then torque it with the <b>crowfoot at 90° to the handle</b> to the <b>Chilton spec you wrote down</b>:</li>
+</ol>
+<p id="jamshow" style="font-size:20px;font-weight:600"></p>
+<p>Make sure the outer tie rod end's ball stud sits in its normal position (not cocked to one side) before final torque.</p>
+<div class="warn">No spec written down? Stop here and look it up. Don't drive on a jam nut tightened by feel.</div>`},
+
+{ ph:"Finish", t:"Settle and re-measure (\"after\")", time:"15 min", calc:"f", h:`
+<ol>
+<li>Remove the steering holder and turn plates.</li>
+<li>Roll forward and back a car length, ending forward. Bounce each corner.</li>
+<li>Re-measure both wheels. Toe often moves a little when the jam nuts tighten. If it's off, loosen, correct, re-torque.</li>
+</ol>`},
+
+{ ph:"Finish", t:"Road test", time:"10 min", h:`
+<ul>
+<li>Straight, level road: steering wheel centered, no pull.</li>
+<li>Steering wheel crooked but toe reads right → one tie rod long, one short. Lengthen one and shorten the other by the <b>same amount (count the turns)</b>, re-check both.</li>
+<li>Pull with good toe → swap the two front tires side to side; if the pull changes sides, it's the tire.</li>
+</ul>
+<p class="src">General practice (procedure steps 19, 30).</p>`},
+
+{ ph:"Finish", t:"Write it down", time:"5 min", h:`
+<div class="full"><label>Odometer</label><input data-k="odo" inputmode="numeric"></div>
+<div class="full"><label>Notes (flats turned each side, seats in/out, anything stuck)</label><textarea data-k="notes" rows="3"></textarea></div>
+<p>Send me the summary below (screenshot is fine) and I'll add it to <code>log.md</code> and <code>ledger.csv</code>.</p>
+<div class="result" id="summary"></div>
+<h3 style="margin-top:16px">What I couldn't verify (free checks)</h3>
+<ul>
+<li>Jam nut torque, toe tolerance (±), whether toe is total or per wheel: Chilton Library (free with library card), wheel alignment and tie rod sections.</li>
+<li>Jam nut and inner rod flat wrench sizes: test-fit.</li>
+<li>Which way the rod turns for toe-in, and mm per turn: the test turn in step 17 tells you.</li>
+<li>Rack boot clamp needing to be loosened: look at it while turning.</li>
+<li>Times: estimates, not from a manual.</li>
+</ul>`}
+];
+
+const KEY = "accord-front-toe-v1";
+let D = {}; try { D = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e) {} };
+let i = Math.min(+(D._i || 0), S.length - 1);
+
+function calcHTML(p) {
+  const f = (k, l) => `<div><label>${l}</label><input data-k="${p}${k}" inputmode="decimal"></div>`;
+  return `<div class="grid">${f("LFf","Left: front of rim (mm)")}${f("LFr","Left: rear of rim (mm)")}${f("RFf","Right: front of rim (mm)")}${f("RFr","Right: rear of rim (mm)")}</div>
+  <div class="result" id="res"></div>
+  <div class="why"><b>How to read it:</b> the string is <b>outside</b> the wheel. If the front of the rim is <b>farther</b> from the string than the rear, the wheel points inward = <b>toe-in</b>. So toe = front reading − rear reading (+ = in, − = out).</div>`;
+}
+const num = k => { const v = parseFloat(D[k]); return isNaN(v) ? null : v; };
+function toe(p, side) { const a = num(p+side+"f"), b = num(p+side+"r"); return (a===null||b===null) ? null : a - b; }
+function desc(t) {
+  if (t === null) return "—";
+  const span = num("span"); const deg = span ? (Math.atan(t/span)*180/Math.PI) : null;
+  const w = Math.abs(t) < 0.5 ? "zero" : (t > 0 ? "toe-IN" : "toe-OUT");
+  return `${t>0?"+":""}${t.toFixed(1)} mm (${w})${deg!==null?` ≈ ${deg.toFixed(2)}°`:""}`;
+}
+function updCalc(p) {
+  const r = document.getElementById("res"); if (!r) return;
+  const L = toe(p,"LF"), R = toe(p,"RF");
+  const tot = (L!==null && R!==null) ? L + R : null;
+  r.className = "result" + ((tot!==null && (Math.abs(L)>=1 || Math.abs(R)>=1)) ? " bad" : "");
+  r.innerHTML = `Left: <b>${desc(L)}</b><br>Right: <b>${desc(R)}</b><br>Total: <b>${desc(tot)}</b>` +
+    (span() ? "" : `<br><span class="src">Enter the span (step 12) to see degrees.</span>`) +
+    `<br><span class="src">Target 0.0 mm each side (OM p.275). Green = both within 1 mm (about what a ruler reads; not a factory tolerance).</span>`;
+}
+const span = () => num("span");
+function summary() {
+  const b = p => `L ${desc(toe(p,"LF"))}, R ${desc(toe(p,"RF"))}`;
+  return `Front toe, string method. Odometer: ${D.odo||"(not recorded)"}<br>Before: ${b("b")}<br>After: ${b("f")}<br>Span: ${D.span||"?"} mm. Jam nut torque used: ${D.jamtq||"(not recorded)"}<br>Notes: ${(D.notes||"").replace(/</g,"&lt;")}`;
+}
+
+function render() {
+  const s = S[i];
+  const el = document.getElementById("step");
+  el.innerHTML = `<div class="phase">${s.ph}</div><h2>${i+1}. ${s.t}</h2><div class="time">⏱ ${s.time}</div>${s.h}${s.calc?calcHTML(s.calc):""}`;
+  el.querySelectorAll("[data-k]").forEach(inp => {
+    const k = inp.dataset.k;
+    if (inp.type === "checkbox") inp.checked = !!D[k]; else if (D[k] !== undefined) inp.value = D[k];
+    inp.addEventListener("input", () => { D[k] = inp.type==="checkbox" ? inp.checked : inp.value; save(); if (s.calc) updCalc(s.calc); if (document.getElementById("summary")) document.getElementById("summary").innerHTML = summary(); });
+  });
+  if (s.calc) updCalc(s.calc);
+  const js = document.getElementById("jamshow"); if (js) js.textContent = D.jamtq ? "Spec: " + D.jamtq : "Spec: (not entered in step 3)";
+  const sm = document.getElementById("summary"); if (sm) sm.innerHTML = summary();
+  document.getElementById("prog").style.width = ((i+1)/S.length*100) + "%";
+  document.getElementById("count").textContent = `Step ${i+1} of ${S.length}`;
+  document.getElementById("back").disabled = i === 0;
+  document.getElementById("next").textContent = i === S.length-1 ? "Done" : "Next";
+  document.getElementById("jump").value = i;
+  D._i = i; save(); window.scrollTo(0,0);
+}
+const jump = document.getElementById("jump");
+S.forEach((s,k) => { const o = document.createElement("option"); o.value = k; o.textContent = `${k+1}. ${s.t}`; jump.appendChild(o); });
+jump.onchange = () => { i = +jump.value; render(); };
+document.getElementById("back").onclick = () => { if (i>0) { i--; render(); } };
+document.getElementById("next").onclick = () => { if (i<S.length-1) { i++; render(); } };
+render();
+</script>
+</body>
+</html>

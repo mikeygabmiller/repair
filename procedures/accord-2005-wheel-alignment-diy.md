@@ -127,8 +127,10 @@ What that means in practice:
 11. At each wheel, measure from the string to the **rim lip** (not the tire: sidewalls
     bulge) at the **front** edge and the **rear** edge of the rim, both at hub height.
     Same spot on the lip each time. Write it down.
-12. Per wheel: **rear reading − front reading**. Positive = toe-in, negative = toe-out.
-    Total toe for an axle = left + right.
+12. Per wheel: **front reading − rear reading**. Positive = toe-in, negative = toe-out.
+    Total toe for an axle = left + right. (Why: the string is outside the wheel, so a
+    toed-in wheel's front edge sits farther from the string. Corrected 2026-12-12; the
+    first draft had the sign backwards.)
 13. Measure your span: the distance between the two points on the rim lip (front to
     back). Needed for the conversion above and to turn it into degrees:
     `angle ≈ (difference ÷ span) × 57.3°`.

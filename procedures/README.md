@@ -35,6 +35,7 @@ Current procedures (by job):
 | Headlight aiming (wall method) | `accord-2005-headlight-aim.md` | DRAFT (OM has no procedure) |
 | Roadside: flat, jump, overheating, warning lights, towing | `accord-2005-roadside.md` | Sourced (OM pp.245–264) |
 | Wheel alignment (string method) | `accord-2005-wheel-alignment-diy.md` | DRAFT |
+| Front toe only: one-step-at-a-time phone page with toe calculator | `accord-2005-front-toe-stepper.html` | Copy of the alignment procedure above (front toe); the .md wins if they differ |
 
 **Phone checklists:** `checklists.html` is generated from every procedure here by
 `python3 tools/checklists.py` (never edit it by hand). It's published as the private
