@@ -320,3 +320,15 @@ also shows as distortion, so clean-but-quiet points to a **weak signal reaching 
 log entry of 2026-11-05: Bluetooth was already quiet at max on the Eonon's own amp, before the Hertz.
 Next: same song/tone at max on FM, USB and Bluetooth; then RCA AC volts (a) with the USB 1 kHz tone
 (Hertz Pre-In 0.6–5 V, tech sheet). Low (a) on USB too = Eonon output; only Bluetooth quiet = phone/app volume path.
+
+**Research 2026-12-12: hidden "AMP volume" in the Eonon factory menu** (COMMUNITY: search snippets
+only; forum pages blocked, none for the HAC1X7A). Other Eonon models have an AMP volume setting in
+dB under Settings → (CAR or Other) → Factory settings → password, then Apply + reboot. Owners set it
+to −15 dB to make a too-loud unit quieter, so a unit shipped with a negative value would be quiet
+everywhere. Passwords reported by model: 126 (E46A12S-U manual on manualslib; an Eonon answer on
+Amazon), 8888 (Q49Pro manual, manuals.plus), 123456 (several manuals.plus Eonon manuals), 121212
+(GA9380, per Eonon support). Eonon manuals warn factory settings are for manufacturing and changing
+them arbitrarily can stop the stereo working. This unit also runs the climate controls through its
+CAN setup, so: photograph every factory screen first, change only AMP volume, nothing about car
+type/CAN/climate. Best route: ask Eonon chat for the HAC1X7A password and AMP volume default in writing.
+Whether AMP volume affects the RCA outputs or only the built-in amp: unknown.
