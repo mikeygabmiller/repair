@@ -296,3 +296,18 @@ Reading (b): ~13–15 V AC = amp at full power (√(55 × 4) ≈ 14.8 V, arithme
 sheet), so the limit is the system, not a fault. Low (b) + low (a) = head-unit signal. Low (b)
 + normal (a) = amp supply/ground or amp fault. Also ask: clean-but-quiet or distorted at max?
 Gains back to about 1/4 until measured (max gain + max volume clips and can burn tweeters).
+
+## Eonon DSP settings as found (owner photos, 2026-12-12)
+- EQ: preset "Standard", every band 0 dB, Q 3.0 (first page shows 24–315 Hz; more bands past the arrow).
+- Sound field: **Auto**, listening position "User", L–R speaker distance 1.40 m, front–rear 1.10 m
+  (the unit's defaults or owner-entered: not known; front–rear not measured on this car).
+- Effects: **3D Surround on, level 5**.
+- Crossover page: **5.1 mode** selected (other choice 4.2), **center** speaker selected, HPF and LPF
+  both THRU. This car has **no center speaker** (Eonon Center Out #17 is unused, wiring notes above).
+Advice given (general car-audio practice, not an Eonon source; what 5.1/4.2 do inside this unit is
+UNVERIFIED): effects off (they eat headroom and smear the stereo image); try **4.2** and compare
+vocals, since a 5.1 mode may steer centre content to the missing center output; one high-pass on the
+fronts and one low-pass on the sub, each about 80 Hz, set in **either** the Eonon or the Hertz, never
+both (two 12 dB/oct filters at the same point give a dip there); time alignment in **Manual** from
+tape-measured ear-to-speaker distances; EQ cuts by ear, no big boosts. Check: Hertz front PASS MODE
+and rear LO PASS knob positions as set on the sub install day.
