@@ -390,6 +390,18 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   "OL" = over range. AC ranges 4/40/400/600 V; frequency response "50Hz - 1kHz (sine)" (p.5), but
   p.10 says AC is measured "from 40 Hz to 400 Hz". So use a **400 Hz sine** test tone (inside both
   statements), not 1 kHz. This replaces the UNVERIFIED meter steps in `amp-install-session-2.html`.
+- **Muse round 3 (2026-12-13), kept items:** Eonon returns page says "Within 3 months" (not
+  90 days): from the 2026-10-26 order that is 2027-01-26; plan on **2027-01-24** to be safe.
+  Eonon's own X7S-vs-X6S2 blog lists 4.0 V vs 1.8 V preamp and calls higher voltage suitable
+  for external amps, so 1.0 V is low by Eonon's own comparison (X7S fit/climate on a 2003–07
+  Accord: NOT FOUND, so not an exchange option yet). UX7A-PLUS owner review (COMMUNITY): 5.1/4.2
+  with "independent level controls for every channel": check every channel level on the DSP
+  page. Spotify volume normalization (OFFICIAL, Spotify support): try "Loud" or off.
+  Extra tests: swap front RCA ↔ sub RCA at the amp at low volume (does "quiet" follow the cable
+  or stay with the channel?); amp DC volts engine running at +12/GND and REM. Sub RCA: meter
+  with a 50 Hz tone (low-pass filtered).
+  Not kept: factory speaker wire colors from a 2003 example (irrelevant: the Eonon-side wires are
+  already identified and cut) and the rear speaker location/size claims (sources disagree).
 - Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
   built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
