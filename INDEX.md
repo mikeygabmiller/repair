@@ -75,4 +75,4 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 
 **Sources (`sources/`)**: owner's manual PDF, Chilton pulls, project history (trust it for
 what was done, never for specs). **Prompts (`prompts/`)**: Muse Chilton pulls (Part 1, 2, 3),
-NotebookLM. **Receipts (`receipts/`)**: invoices (private).
+NotebookLM, `muse-eonon-quiet-audio.md` (deep web research on the quiet Eonon). **Receipts (`receipts/`)**: invoices (private).
