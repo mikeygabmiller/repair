@@ -1,0 +1,134 @@
+# Deep research: Eonon HAC1X7A quiet audio (prompt for Muse)
+
+Written 2026-12-13. Paste everything between the two lines into Muse. Before pasting, fill in
+the two `[FILL IN]` lines from the Eonon's Settings → About screen (a photo is fine).
+Import rules for the answers: same as `prompts/muse-chilton-pull.md`. A screenshot or a quote
+with a URL = can be cited; a value typed with no source = UNVERIFIED. Results go in
+`mods/plan-front-speakers-2026-11.md` ("Not loud enough" section).
+
+---
+
+You are doing deep web research for me. I need you to **actually open and read web pages**,
+not answer from memory or from search-result snippets. For every fact, give the exact URL
+you opened, a word-for-word quote of the part that supports it, and the date you read it.
+If a page is blocked, paywalled or won't load, say so and move to the next source; do not
+fill the gap with a guess. "I couldn't find it" is a good answer. A made-up menu path or
+password is a bad one.
+
+## The car and the system
+
+- 2005 Honda Accord sedan, 2.4 L 4-cylinder, automatic (US).
+- Head unit: **Eonon HAC1X7A** (order says HAC1X7A-C, the backup-camera bundle). 10.1"
+  Android 14, RK3562 4-core, built-in DSP, 48-band EQ, wired + wireless CarPlay/Android Auto.
+  Built-in amp chip listed as ST TDA7388 "4×45W max". The unit also **runs the car's climate
+  controls** (factory climate panel removed; the unit talks to the car through a CAN box).
+  Bought from eonon.com on 2026-10-26.
+- About screen of my unit: **[FILL IN: System/firmware version]**, **[FILL IN: MCU version]**.
+- Signal path now: Eonon **Front Audio Out L/R RCA** → **Hertz HCP 4** 4-channel amp →
+  front door speakers. Eonon Subwoofer Out RCA → sub on the amp's rear channels. Rear door
+  speakers are still on the Eonon's built-in amp.
+- Phone: Android, playing Spotify over Bluetooth (also have wired/wireless Android Auto).
+
+## The problem
+
+The whole system is **clean but quiet**. Even at max volume with the amp gain knobs at max,
+there is **no distortion at all**. It just isn't loud. Bluetooth was already quiet at max on
+the Eonon's own built-in amp before the external amp went in. Turning the amp's gain knob
+makes little difference. The amp is definitely driving the front speakers (pulling its fuse
+silences them).
+
+Already checked: phone media volume and Spotify volume settings are at max; the Eonon EQ is
+flat (all bands 0 dB). Eonon DSP as found: 3D Surround on (level 5), crossover page set to
+**5.1 mode** with "center" selected (the car has no center speaker), sound field Auto.
+
+What I already found (search snippets only, not confirmed on this model): other Eonon
+units have a hidden **"AMP volume"** setting in dB under Settings → Car (or Other) →
+Factory settings, behind a password. Reported passwords for other models: 126, 8888,
+123456, 121212. A negative AMP volume would make the unit quiet on every source.
+
+## What I need you to research (in priority order)
+
+### 1. The factory / hidden settings on this unit
+a. Which software platform does the HAC1X7A run? Chinese Android head units usually use
+   one of a few firmware platforms (for example FYT, or the ones found on Joying, ATOTO,
+   Dasaita and similar units). Find what platform Eonon's 2024–2026 Android 13/14 RK3562
+   units use, and which **other Eonon models share it** (same chip, same Android version,
+   same settings menu). Use my firmware/MCU version above to match it if you can.
+b. For the HAC1X7A, or a sibling model on the same platform: the **exact menu path** to the
+   factory settings, the **password**, and the **name, default value and range** of every
+   setting that affects output level. Look for names like: AMP volume, amplifier gain,
+   volume gain, max volume, volume curve, default volume, BT volume / Bluetooth volume gain,
+   RCA output level, line-out level, audio output gain, media volume offset, "AMP" on/off.
+c. Does that setting raise the **RCA pre-outs**, or only the built-in amp? Quote the source.
+d. Any warnings in Eonon manuals about the factory menu. List which settings in that menu
+   touch **car type / CAN / canbus / climate / steering wheel controls**, so I know what
+   **not** to touch.
+e. Video sources count: if a YouTube video shows the factory menu or password on screen,
+   give the video URL, the **timestamp**, the model shown, and exactly what is on screen.
+
+### 2. Eonon RCA pre-out output voltage
+The rated output voltage (V RMS) of the RCA pre-outs on the HAC1X7A or its siblings.
+Product page, manual spec table, or an Eonon support answer. Any measured values from
+owners (multimeter or oscilloscope) count as community data; give the source.
+
+### 3. Owner reports of the same problem
+Search for owners of Eonon Android units (any model, prioritize same platform/year) who
+reported "quiet", "low volume", "not loud", "weak RCA output", "amp not loud", "Bluetooth
+volume low" and **what fixed it**. For each: model, URL, quote of the fix, and whether the
+poster said it worked.
+
+### 4. Quiet Bluetooth from Android phones on these units
+Fixes reported for low Bluetooth media volume on Android-based head units: Android
+Developer options "Disable absolute volume", Bluetooth AVRCP version, Bluetooth codec
+(SBC/AAC/LDAC), any Bluetooth volume setting on the head unit itself. Say which fixes were
+reported for Eonon or the same platform, and which only for other brands.
+
+### 5. DSP modes on this unit
+What the **5.1 vs. 4.2** crossover modes and the "center" speaker selection do on this
+Eonon/platform, and whether 5.1 sends part of the signal (vocals/center) to a center output.
+Whether 3D Surround or other effects lower the output level.
+
+### 6. Hertz HCP 4 input side
+From the Hertz HCP 4 owner's manual or Hertz's own site: is there any **input level /
+input sensitivity switch** (besides the gain knob), what the gain knob's input range is
+(the tech sheet says Pre-In 0.6–5 V RMS), and anything in the manual about low output
+from the source. Give page numbers.
+
+### 7. Eonon return policy
+Eonon's current return/refund/exchange policy page: is the 90 days counted from the
+**order date or the delivery date**, who pays return shipping, and how to start a return.
+
+## Where to look (open these, don't stop at the search page)
+
+- eonon.com: the HAC1X7A product page, its "Download"/manual/firmware links, Eonon's FAQ,
+  support articles, blog, and Eonon's own forum if it has one.
+- Manuals: manualslib.com, manuals.plus, and any PDF manual for Eonon models on the same
+  platform.
+- Forums: xda-developers.com (Android head unit sections), 4pda.to (Russian; translate),
+  reddit r/CarAV and r/AndroidAuto and r/CarAV-related subs, caraudio.com, the12volt.com,
+  driveaccord.net, and Facebook groups that show up in public search.
+- Amazon: Q&A and reviews on the Eonon listings for this model and its siblings (Eonon
+  staff often answer there).
+- YouTube: Eonon's own channel and owner videos showing the settings / factory menu.
+
+## Rules
+
+1. Label every item with **which exact model** the source is about. Never present a
+   different model's password or menu path as the HAC1X7A's; write "SIBLING MODEL: <name>"
+   and explain why you think it shares the platform.
+2. Rank each item: **OFFICIAL** (eonon.com, Eonon manual, Eonon staff reply, Hertz
+   manual), **COMMUNITY** (forums, reviews, videos), or **NOT FOUND**.
+3. When two sources disagree, show both with their URLs; don't pick one silently.
+4. Do not recommend changing car type, CAN, canbus or climate settings, and do not suggest
+   flashing firmware unless an official Eonon source says it fixes this exact problem; if
+   so, quote it and give the firmware version.
+5. No paid sites or subscriptions.
+
+## Output format
+
+1. **Top answer** (5 lines max): the single most likely fix, with its source and rank.
+2. **Findings by section 1–7**: each fact as: claim → model → rank → URL → quote → date read.
+3. **Step-by-step** for the most likely fix (menu taps exactly as the source shows them),
+   with what to photograph before changing anything.
+4. **Not found**: what you searched for and where, so I don't repeat it.
+5. **Full list of every URL you actually opened.**
