@@ -144,6 +144,15 @@ checks first: haze/reflector look, voltage-drop test (item 2), aim; (2) if the l
 buy the cheapest pair whose listing photos show **DOT + SAE marks on the lens** and say
 **sedan**, reuse the SilverStar Ultra bulbs, keep the OEM pair, get aimed (OM p.226).
 
+**High-beam bulbs (owner asked 2026-12-13, aux hood spots already on the high-beam
+trigger): skip.** A performance 9005 halogen in the same housing gives a small gain at best.
+The 9006 SilverStar Ultra low-beam swap (2026-10-27) made little difference, and the highs use the
+same lens, reflector and wiring, so the same limits apply. With the aux spots lit, the 9005s
+are a smaller share of the light. Better spend: the voltage-drop test (item 2 above), which
+also covers the highs, and the housing plan above, which upgrades high and low together. No
+LED/HID 9005 (same NHTSA problem) and no over-wattage "100 W" 9005s. COMMUNITY: they overheat
+the plug and the reflector; they're sold "off-road only".
+
 ## Option B: interior LEDs (fine, legal, reversible)
 Name-brand only (Sylvania ZEVO, Philips Ultinon), size read off the old bulb (`parts.md`).
 Dome bulb is a **31 mm festoon, 8 W** (owner, 2026-10-26). The middle courtesy light dims
