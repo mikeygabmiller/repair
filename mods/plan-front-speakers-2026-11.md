@@ -339,6 +339,29 @@ it. Waiting on the reply (their last reply took about half a day).
 2026-12-13: only Eonon's auto-reply so far (team works Mon–Fri, China time). Return window: the
 product page says 90 days; counted from the 2026-10-26 order date that ends **2027-01-24**
 (arithmetic; whether Eonon counts from order or delivery is UNVERIFIED, ask in the same thread).
+
+**Muse deep research 2026-12-13** (prompt `prompts/muse-eonon-quiet-audio.md`):
+- Eonon return policy (VERIFIED: eonon.com/support/Returns.aspx, read by Claude 2026-12-13): product
+  issue "Within 3 months: Full refund/ Free exchange"; non-product issue, opened/installed: "Return
+  shipping fee + 20% depreciation expense", not accepted after 3 months; "Please contact us before
+  returning". Order vs. delivery date as the start: not stated.
+- HAC1X7A **preamp voltage "1.0V"**, "4 RCA" + sub, no center RCA (Muse quote of the eonon.com
+  product page spec table; Claude's fetch could not see the script-loaded table: UNVERIFIED until
+  a screenshot). 1.0 V is low for an amp feed; the Hertz Pre-In range is 0.6–5 V (tech sheet).
+  If a "quiet" unit meets its own 1.0 V spec, Eonon may call it no product issue (Claude's reading).
+- Hidden "AMP volume" (126/8888) is documented only on older, different-platform Eonons. Closest
+  sibling path: GPA13/UA13 manual (fccpdf.com 2BDS8-GPA13), Settings → System → Factory Setting,
+  password 1234, with no output-gain item listed. HAC1X7A: NOT FOUND. Same-problem X7 reports: NOT FOUND.
+- Android "Disable absolute volume" (OFFICIAL, source.android.com Bluetooth services page, generic).
+- Hertz input sensitivity: manual p.30 Pre-In 0.6–5 V RMS, Speaker-In 1.5–12 V RMS (47 Ω), "USE
+  PRE-IN OR HI-IN: NOT BOTH" (p.6); manual p.3 says 0.3–5 V; Crutchfield says 0.2–5 V / 0.8–20 V.
+  Tech sheet (higher rank, Tier 3 maker doc) = 0.6–5 V.
+- Claude's reading: at max sensitivity (0.6 V) a true 1.0 V input should clip the amp, so
+  clean-but-quiet means either the RCA is well under 0.6 V on the sources used, or the LEVEL knobs
+  are actually at the **low-gain end** (knobs marked in volts are max gain at the *low* volt mark).
+  Next: photo of the HCP 4 LEVEL knob markings and position; then the 1 kHz RCA volts test.
+- Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
+  built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
 Not yet tried: FM at max vs. Bluetooth, Android Auto (audio over USB, no Bluetooth), Developer
 options → "Disable absolute volume".
