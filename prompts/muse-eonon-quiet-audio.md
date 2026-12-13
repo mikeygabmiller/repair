@@ -180,3 +180,68 @@ YouTube timestamps), NOT FOUND instead of guesses:
 4. Music player repeat-one, MP3 from a USB stick's top folder, built-in web browser.
 5. Anything new on HAC1X7A/X7 owners with quiet RCA outputs and the fix.
 Told Muse what is already covered so it doesn't repeat it.
+
+## Master research prompt (2026-12-13, for any research AI)
+
+Owner asked for one copy-paste prompt that covers everything still open. Paste the block below.
+
+```
+You are a careful research assistant. Actually open web pages, PDFs and videos; don't answer from memory.
+
+THE CAR AUDIO SYSTEM
+- Car: 2005 Honda Accord sedan, 4-cylinder.
+- Head unit: Eonon HAC1X7A (Android, 7", made for 2003-2007 Accord; it also runs the climate
+  controls). Its own amp powers the rear speakers.
+- Amp: Hertz HCP 4 (4-channel). It is fed from the head unit's FRONT RCA outputs. FRONT channels
+  drive the front door speakers; the REAR channels drive a Pioneer TS-A3000LB sub (2 ohm, on
+  REAR L). The amp's REAR IN switch is OFF, so the rear channels copy the front input.
+- Problem: the sound is clean (no distortion) but too quiet, even with the radio at max volume
+  and both amp gains at MAX.
+- The head unit's sound (DSP) app is set to 5.1 mode, but the car has no center speaker. The
+  head unit has a Center Audio Out wire, and nothing is connected to it.
+
+ALREADY KNOWN (don't repeat these)
+- The eonon.com spec table lists the HAC1X7A preamp voltage as 1.0V.
+- The Hertz HCP 4 input sensitivity is 0.6-5 V on the tech sheet and 0.2/0.3-5 V in the 2024
+  manual.
+- The HAC1X7A manual is image-based (i.sbo2.com/page/HAC1X7A_EN.html). The factory password is
+  1234. "Sound mixing ratio" is the navigation-vs-music mix.
+- Eonon returns: "Within 3 months" for a product issue.
+- The Doyle DM500 meter steps are known.
+
+FIND, IN THIS ORDER
+1. The Eonon HAC1X7A / X7A / UX7A sound app. Give the names of the buttons along the bottom of the
+   screen and what each page shows. Which page has per-speaker (per-channel) levels? Where are
+   balance and fader? What are the level ranges (0 dB max, or +/- dB)?
+2. Eonon 5.1 vs 4.2 mode. Does 5.1 mode send the centred (mono) sound, such as vocals, to Center
+   Out and remove it from the front L/R outputs? Owner posts, videos, manuals, or any Android head
+   unit that uses the same DSP app.
+3. The factory settings menu (password 1234) on this unit or a sibling model. Give the exact path
+   and every item listed, especially AMP, gain, RCA, preamp, output level, volume curve or
+   "max volume".
+4. Whether Eonon's "preamp voltage" is RMS or peak, and at what volume and signal level it is
+   measured.
+5. Owners of Eonon HAC1X7A, X7, UX7A or similar (same platform) who say the RCA/amp output is
+   quiet. Give the exact fix they used (setting, firmware, line output converter, using the
+   speaker-level input instead).
+6. If the RCA output really is weak, compare the fixes for feeding a Hertz HCP 4 louder:
+   - its speaker-level input (HI-IN) fed from the head unit's speaker wires: the plug name, the
+     Hertz part number, and where to buy it;
+   - a line driver: AudioControl LC1i vs a budget one. Give the input and output volts, the price,
+     and any known problems.
+7. Hertz HCP 4: how to tell which hardware revision an amp is from its label or serial number.
+   Does the input sensitivity differ by revision?
+
+RULES
+- For every fact: the exact URL, plus a short exact quote or a screenshot or video timestamp.
+- Say what each source is: the maker (Eonon or Hertz official), a retailer, a forum, or a video.
+- If you can't find something, write NOT FOUND. Never guess or fill in from memory.
+- A sibling model is OK only if you label it SIBLING MODEL and name it.
+- Ignore "fits 2003-2007 Accord" sales claims unless they include specs.
+
+OUTPUT
+- One section per item (1-7).
+- In each section: the findings, each with its link and quote, then a one-line "What this means
+  for a quiet system".
+- End with the full list of URLs you opened.
+```
