@@ -146,7 +146,7 @@ Good work. Same rules as before (open the page, URL + word-for-word quote + date
 
 3. Hertz HCP 4 speaker-level input (HI-IN): what connector it uses, the Hertz part name/number of the plug/harness that normally comes with the amp, and where it can be bought now as a spare (Hertz, Crutchfield, eBay, Amazon), with prices. Also whether ART auto turn-on works with HI-IN, from the manual.
 
-4. Line output drivers / signal boosters that take a ~1 V RCA signal and output 4 V or more: give 2 name-brand (e.g. AudioControl, Rockford Fosgate, AudioControl LC/epicenter-style units, Kicker, etc.) and 2 budget options, each with: rated input range, rated output voltage, power/remote needs, current price and seller, and any independent review. Cars like mine use a 12 V remote lead. Don't guess specs: NOT FOUND if the listing doesn't print them.
+4. Line output drivers / signal boosters that take a ~1 V RCA signal and output 4 V or more: give 2 name-brand (e.g. AudioControl, Rockford Fosgate, Kicker) and 2 budget options, each with: rated input range, rated output voltage, power/remote needs, current price and seller, and any independent review. My amp turns on from a 12 V remote lead. Don't guess specs: NOT FOUND if the listing doesn't print them.
 
 5. The official HAC1X7A manual at http://i.sbo2.com/page/HAC1X7A_EN.html had no extractable text. Open it in a browser, view it as images if it is image-based, and screenshot every page about: sound/DSP/EQ/crossover (5.1 vs 4.2, center), volume, Bluetooth, and factory settings/password. Transcribe what each screenshot says.
 
