@@ -152,3 +152,17 @@ Good work. Same rules as before (open the page, URL + word-for-word quote + date
 
 Output: one section per question, then the list of URLs opened.
 ```
+
+## Follow-up 2 (2026-12-13)
+
+```text
+Same rules as before. Three last items:
+
+1. Harbor Freight DOYLE digital multimeter, item 59455 (model shown as DM500 on the meter): find the owner's manual (Harbor Freight's site has manuals under each item's page, often as a PDF link like "Manual" or "Product manual"). From it, give word for word with page numbers: how to measure AC voltage (dial position, which jacks the probes go in, whether it auto-ranges or needs a range picked, what any MODE/SELECT/FUNC button does), the AC voltage accuracy and frequency range (I will measure a 1 kHz test tone, so say whether the meter's AC range is rated at 1 kHz), and how to measure DC voltage and resistance (ohms). Screenshot the dial diagram and transcribe it.
+
+2. On Eonon Android units (HAC1X7A first, then UX7A / other RK3562 Android 14 X7-series siblings, then the GPA13/UA13), what "Sound mixing ratio" in Settings → Device → Sound controls: media vs navigation/voice mix, or overall media level? Default value and range. Also any other Sound-page setting that lowers media/RCA level (loudness, volume limit, startup volume, "media volume offset").
+
+3. Eonon firmware/MCU release notes or changelogs for the HAC1X7A or X7 series (eonon.com download pages, eononsupport.com, Eonon forum, XDA): any update that mentions volume, low volume, RCA, preamp, DSP, audio output or Bluetooth volume. Give the version number, date and the exact changelog line. Do not recommend flashing anything; just report.
+
+Output: one section per item, then the URLs opened.
+```
