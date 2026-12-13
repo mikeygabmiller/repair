@@ -360,6 +360,25 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   clean-but-quiet means either the RCA is well under 0.6 V on the sources used, or the LEVEL knobs
   are actually at the **low-gain end** (knobs marked in volts are max gain at the *low* volt mark).
   Next: photo of the HCP 4 LEVEL knob markings and position; then the 1 kHz RCA volts test.
+- **Muse follow-up 1 (2026-12-13; Muse viewed screenshots but none saved, so labels below are
+  Muse-transcribed):** eonon.com HAC1X7A spec table: "RMS power (manufacturer): 25W", "Max amplifier
+  output: 4*45W", "Preamp outputs: 5-channel", "Preamp voltage: 1.0V" (UNVERIFIED until an owner
+  screenshot). HAC1X7A manual (i.sbo2.com/page/HAC1X7A_EN.html, image-based): **factory password
+  [1234]**, Settings → Device → Sound has "Sound mixing ratio"; wiring labels match ours (#17 Center
+  Audio Out exists, unused). No DSP/crossover/5.1 section.
+- Hertz HCP 4 manual (hertz-audio.zendesk.com HCP manual, printed p.6, Muse): LEVELS knobs marked
+  MIN (lower-left) / MAX (lower-right), no volt scale; chart "5 V (Min)", "0.2 V (Max)". So
+  **clockwise = max gain**, no direction mix-up possible. Sensitivity by manual revision: 0.6–5 V
+  (Rev 13.REV.B) vs 0.2–5 V (rev _16.A); which one this amp is: unknown. REAR IN must be ON for a
+  separate sub input on REAR IN L (p.8 and Crutchfield agree).
+- **Claude's reading:** 1.0 V is above the amp's max-gain sensitivity on either revision, so the
+  Eonon's rated output is already enough to drive the HCP 4 to full power. A line driver would not
+  help unless the RCA measures under ~0.2–0.6 V. Clean-but-quiet at max gain means the signal
+  reaching the amp is far below the Eonon's rating (setting: 5.1 mode, sound mixing ratio, source
+  path; or cable/connection), or an amp/config fault. Meter test decides; buy nothing first.
+- Line drivers priced by Muse (2026-12-13, for later only): AudioControl LC1i $74.99 (2 ch, 9.5 V
+  out), AudioControl Matrix Plus $269 (6 ch), Audiopipe SPLIT-3003RCA $34.99 (budget, unequal gain
+  reported). HI-IN spare plug: 4-pin Molex, unbranded eBay $9.10 (Hertz part number NOT FOUND).
 - Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
   built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
