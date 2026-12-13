@@ -172,6 +172,14 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   hard box seen: Jegs $199.99). Plan: budget bare-roof bars ($54–67) + soft bag strapped to
   the bars ($28–110 depending on sale), towels in a dry bag inside it. Used hard box only
   if one turns up cheap with keys.
+- **Louder + quicker 0-60 (asked 2026-12-13).** Louder: exhaust still blocked by RCW
+  46.37.390 (bullet below); the legal reversible route is intake sound (short ram bullet
+  further down), and it waits on the MAF/SULEV check (`owner-checklist.md`) and the open
+  check-engine items (P0685, P1157). 0-60: no real bolt-on gain on a 160 hp automatic;
+  the honest gains are fixing what's down on power or wasting it (P1157 A/F sensor, the
+  "worse on the gas" shake, overdue ATF), A/C off and tires at the placard pressure,
+  and carrying less weight. No tune recommended (support for this automatic not confirmed;
+  hurts resale). Brake-torquing launches: no (wears the transmission, against the 500k goal).
 - **Aftermarket exhaust (asked 2026-11-16): not recommended until 2030.** Washington law
   bans modifying the exhaust to be louder than the original muffler and bans cutouts or
   bypasses; vehicles 25 or more years old are exempt (OFFICIAL RECORD: RCW 46.37.390(1),(3),
