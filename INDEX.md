@@ -39,6 +39,7 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 - `tools/due.py`: what's due now, cost so far and per mile; `roadmap --write` refreshes the
   500k table.
 - `tools/checklists.py`: builds `procedures/checklists.html`, the phone checklists page.
+- `tools/make_test_tones.py`: makes the 400 Hz beep file for the quiet-stereo meter test.
 - `.claude/settings.json` + `.claude/hooks/`: automatic checks (session start, after each
   edit, before Claude finishes). See CLAUDE.md "Automations".
 - `.claude/skills/log-job/`, `.claude/skills/wrap-up/`: `/log-job` (record a finished job),
@@ -70,7 +71,7 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 **Procedures (`procedures/`)**: see `procedures/README.md`.
 
 **Mods (`mods/`)**: `README.md` (ideas and rules), `tools-owned.md` (what the owner has, from receipts), `tools-plan.md`, `wiring-kit-2026-11.md` (crimp-no-heat wiring rule + connector/tool shopping list), `tool-tray-print/README.md` (printed toolbox layer), `dash-pod-print/README.md` (printed phone housing + mounts for the OBD screen),
-`lighting-upgrades.md`, `plan-head-unit-2026-10.md`, `sub-install-hertz-rear.html` (sub on the Hertz install page), `plan-hitch-storage-2026-10.md`,
+`lighting-upgrades.md`, `plan-head-unit-2026-10.md`, `sub-install-hertz-rear.html` (sub on the Hertz install page), `quiet-audio-test-day.html` (picture guide for the quiet-stereo meter test; beep file in `test-tones/`), `plan-hitch-storage-2026-10.md`,
 `switch-slot-ideas/`.
 
 **Sources (`sources/`)**: owner's manual PDF, Chilton pulls, project history (trust it for

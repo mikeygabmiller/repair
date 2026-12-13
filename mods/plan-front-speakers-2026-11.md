@@ -345,9 +345,10 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   issue "Within 3 months: Full refund/ Free exchange"; non-product issue, opened/installed: "Return
   shipping fee + 20% depreciation expense", not accepted after 3 months; "Please contact us before
   returning". Order vs. delivery date as the start: not stated.
-- HAC1X7A **preamp voltage "1.0V"**, "4 RCA" + sub, no center RCA (Muse quote of the eonon.com
-  product page spec table; Claude's fetch could not see the script-loaded table: UNVERIFIED until
-  a screenshot). 1.0 V is low for an amp feed; the Hertz Pre-In range is 0.6–5 V (tech sheet).
+- HAC1X7A **preamp voltage "1.0V"** (VERIFIED: eonon.com spec table, HAC1X7A column, Claude's
+  browser screenshot 2026-12-13, `sources/photos/2026-12-13-eonon-hac1x7a-spec-table.png`);
+  "4 RCA" + sub, no center RCA (Muse quote of the product page; the HAC1X7A wiring sheet does
+  show #17 Center Audio Out). 1.0 V is low for an amp feed; the Hertz Pre-In range is 0.6–5 V (tech sheet).
   If a "quiet" unit meets its own 1.0 V spec, Eonon may call it no product issue (Claude's reading).
 - Hidden "AMP volume" (126/8888) is documented only on older, different-platform Eonons. Closest
   sibling path: GPA13/UA13 manual (fccpdf.com 2BDS8-GPA13), Settings → System → Factory Setting,
@@ -362,8 +363,8 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   Next: photo of the HCP 4 LEVEL knob markings and position; then the 1 kHz RCA volts test.
 - **Muse follow-up 1 (2026-12-13; Muse viewed screenshots but none saved, so labels below are
   Muse-transcribed):** eonon.com HAC1X7A spec table: "RMS power (manufacturer): 25W", "Max amplifier
-  output: 4*45W", "Preamp outputs: 5-channel", "Preamp voltage: 1.0V" (UNVERIFIED until an owner
-  screenshot). HAC1X7A manual (i.sbo2.com/page/HAC1X7A_EN.html, image-based): **factory password
+  output: 4*45W", "Preamp outputs: 5-channel", "Sub preamp outputs: Yes", "Preamp voltage: 1.0V"
+  (VERIFIED 2026-12-13: Claude's own screenshot of the table, file above). HAC1X7A manual (i.sbo2.com/page/HAC1X7A_EN.html, image-based): **factory password
   [1234]**, Settings → Device → Sound has "Sound mixing ratio"; wiring labels match ours (#17 Center
   Audio Out exists, unused). No DSP/crossover/5.1 section.
 - Hertz HCP 4 manual (hertz-audio.zendesk.com HCP manual, printed p.6, Muse): LEVELS knobs marked
@@ -407,3 +408,19 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
 Not yet tried: FM at max vs. Bluetooth, Android Auto (audio over USB, no Bluetooth), Developer
 options → "Disable absolute volume".
+
+**Test-day picture guide (2026-12-13):** `mods/quiet-audio-test-day.html` (one phone page, photos
+built in, tap to zoom) with the beep file `mods/test-tones/400hz-test-tone.mp3` (made by
+`tools/make_test_tones.py`: 400 Hz, 6 s on / 3 s off, 3 min, −0.5 dBFS). Order: 0 gains to ¼
+(safety), A settings (photo every DSP tab, 4.2 not 5.1, 3D off, levels, phone fixes, ear test by
+source), B meter on the pulled front RCA plugs (USB L, USB R, Bluetooth L; the page also plays the
+beeps over Bluetooth), result, C amp DC checks only if green, D gains by Hertz step 17. A comes
+before B because a 5.1 upmix may move a mono test tone to Center Out and read low (Claude's
+reasoning, UNVERIFIED). Verdict on the best USB reading: ≥ 0.6 V green (enough for any Hertz
+revision at max gain), 0.2–0.59 V yellow, < 0.2 V red; flags for L/R under 75 % of each other and
+Bluetooth under 75 % of USB (Claude's thresholds, not sourced). The 50 Hz sub test was left out:
+a low tone at max volume could over-drive the rear speakers on the Eonon's own amp.
+Sub feed: the notes above say the working setup since 2026-11-25 is **REAR IN OFF** (sub copies
+the front RCA); the guide tells the owner not to touch REAR IN. Which way it is now: owner to confirm
+(the Part C panel photo shows it). Muse round 4 emailed 2026-12-13 (DSP tab names, 5.1 behaviour,
+factory-menu path): `prompts/muse-eonon-quiet-audio.md`.
