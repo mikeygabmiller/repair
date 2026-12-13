@@ -384,7 +384,12 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   music"; GPA13 manual says the same). Not an overall media/RCA level; default and range NOT FOUND.
   Sibling Sound page lists only Mixing ratio + "BackCar Volume Reduction". Firmware changelogs
   mentioning volume/RCA/DSP for HAC1X7A or X7: NOT FOUND (OTA via FOTA app exists; no flashing).
-  DM500 meter manual answer (item 1): not received in this chat yet.
+- **Doyle DM500 (HF 59455) meter, VERIFIED: HF manual 59455-193175471451.pdf, read by Claude
+  2026-12-13.** AC volts (p.10): dial to **V**, black lead in **COM**, red in the positive jack
+  (VΩHz°C°F), press **MODE REL** to switch between AC and DC, read. Auto-ranging by default (p.8).
+  "OL" = over range. AC ranges 4/40/400/600 V; frequency response "50Hz - 1kHz (sine)" (p.5), but
+  p.10 says AC is measured "from 40 Hz to 400 Hz". So use a **400 Hz sine** test tone (inside both
+  statements), not 1 kHz. This replaces the UNVERIFIED meter steps in `amp-install-session-2.html`.
 - Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
   built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
