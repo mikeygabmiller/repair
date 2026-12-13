@@ -379,6 +379,12 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
 - Line drivers priced by Muse (2026-12-13, for later only): AudioControl LC1i $74.99 (2 ch, 9.5 V
   out), AudioControl Matrix Plus $269 (6 ch), Audiopipe SPLIT-3003RCA $34.99 (budget, unequal gain
   reported). HI-IN spare plug: 4-pin Molex, unbranded eBay $9.10 (Hertz part number NOT FOUND).
+- **Muse follow-up 2 (2026-12-13):** "Sound mixing ratio" = navigation-voice vs music mix (SIBLING
+  MODEL X7A/UX7A manual on manuals.plus: "Set up volume of the mixing sound for navigation and
+  music"; GPA13 manual says the same). Not an overall media/RCA level; default and range NOT FOUND.
+  Sibling Sound page lists only Mixing ratio + "BackCar Volume Reduction". Firmware changelogs
+  mentioning volume/RCA/DSP for HAC1X7A or X7: NOT FOUND (OTA via FOTA app exists; no flashing).
+  DM500 meter manual answer (item 1): not received in this chat yet.
 - Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
   built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
