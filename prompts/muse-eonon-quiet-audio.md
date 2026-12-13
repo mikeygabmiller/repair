@@ -132,3 +132,23 @@ Eonon's current return/refund/exchange policy page: is the 90 days counted from 
    with what to photograph before changing anything.
 4. **Not found**: what you searched for and where, so I don't repeat it.
 5. **Full list of every URL you actually opened.**
+
+## Follow-up 1 (2026-12-13, after Muse's first answer)
+
+Paste after Muse's first answer, in the same chat. Text in the block below.
+
+```text
+Good work. Same rules as before (open the page, URL + word-for-word quote + date, label the exact model, OFFICIAL / COMMUNITY / NOT FOUND, show disagreements). Five follow-ups:
+
+1. SCREENSHOT the HAC1X7A spec table on eonon.com showing "Preamp voltage 1.0V" (it loads by script, so a text fetch can't see it). If the table has any other audio rows (output power, S/N ratio, output impedance, RCA labels), copy them word for word.
+
+2. Hertz HCP 4 LEVEL (gain) knobs: find a clear product photo, the owner's manual panel drawing, or a Hertz page that shows how the front and rear LEVEL knobs are marked (volts? min/max? numbers?) and WHICH DIRECTION IS MAXIMUM GAIN. Give the manual page number or the photo URL. Also the REAR IN and MONO switch positions as printed on the amp.
+
+3. Hertz HCP 4 speaker-level input (HI-IN): what connector it uses, the Hertz part name/number of the plug/harness that normally comes with the amp, and where it can be bought now as a spare (Hertz, Crutchfield, eBay, Amazon), with prices. Also whether ART auto turn-on works with HI-IN, from the manual.
+
+4. Line output drivers / signal boosters that take a ~1 V RCA signal and output 4 V or more: give 2 name-brand (e.g. AudioControl, Rockford Fosgate, AudioControl LC/epicenter-style units, Kicker, etc.) and 2 budget options, each with: rated input range, rated output voltage, power/remote needs, current price and seller, and any independent review. Cars like mine use a 12 V remote lead. Don't guess specs: NOT FOUND if the listing doesn't print them.
+
+5. The official HAC1X7A manual at http://i.sbo2.com/page/HAC1X7A_EN.html had no extractable text. Open it in a browser, view it as images if it is image-based, and screenshot every page about: sound/DSP/EQ/crossover (5.1 vs 4.2, center), volume, Bluetooth, and factory settings/password. Transcribe what each screenshot says.
+
+Output: one section per question, then the list of URLs opened.
+```
