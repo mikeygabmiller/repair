@@ -348,7 +348,8 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
 - HAC1X7A **preamp voltage "1.0V"** (VERIFIED: eonon.com spec table, HAC1X7A column, Claude's
   browser screenshot 2026-12-13, `sources/photos/2026-12-13-eonon-hac1x7a-spec-table.png`);
   "4 RCA" + sub, no center RCA (Muse quote of the product page; the HAC1X7A wiring sheet does
-  show #17 Center Audio Out). 1.0 V is low for an amp feed; the Hertz Pre-In range is 0.6–5 V (tech sheet).
+  show #17 Center Audio Out). 1.0 V is low for an amp feed, but inside the Hertz Pre-In range
+  (tech sheet 0.6–5 V; 2024 manual 0.3–5 V, knob chart down to 0.2 V: see "Test-day picture guide").
   If a "quiet" unit meets its own 1.0 V spec, Eonon may call it no product issue (Claude's reading).
 - Hidden "AMP volume" (126/8888) is documented only on older, different-platform Eonons. Closest
   sibling path: GPA13/UA13 manual (fccpdf.com 2BDS8-GPA13), Settings → System → Factory Setting,
@@ -411,16 +412,29 @@ options → "Disable absolute volume".
 
 **Test-day picture guide (2026-12-13):** `mods/quiet-audio-test-day.html` (one phone page, photos
 built in, tap to zoom) with the beep file `mods/test-tones/400hz-test-tone.mp3` (made by
-`tools/make_test_tones.py`: 400 Hz, 6 s on / 3 s off, 3 min, −0.5 dBFS). Order: 0 gains to ¼
-(safety), A settings (photo every DSP tab, 4.2 not 5.1, 3D off, levels, phone fixes, ear test by
-source), B meter on the pulled front RCA plugs (USB L, USB R, Bluetooth L; the page also plays the
-beeps over Bluetooth), result, C amp DC checks only if green, D gains by Hertz step 17. A comes
-before B because a 5.1 upmix may move a mono test tone to Center Out and read low (Claude's
-reasoning, UNVERIFIED). Verdict on the best USB reading: ≥ 0.6 V green (enough for any Hertz
-revision at max gain), 0.2–0.59 V yellow, < 0.2 V red; flags for L/R under 75 % of each other and
-Bluetooth under 75 % of USB (Claude's thresholds, not sourced). The 50 Hz sub test was left out:
-a low tone at max volume could over-drive the rear speakers on the Eonon's own amp.
+`tools/make_test_tones.py`: 400 Hz, 6 s on / 3 s off, 3 min, −0.5 dBFS). Order: 0 panel photo
+(records REAR IN, sub plug hole and knob positions) then gains to ¼ (safety), A settings (photo
+every DSP tab, 4.2 not 5.1, 3D off, levels, phone fixes, ear test by source), B meter on the pulled
+front RCA plugs (USB L, USB R, Bluetooth L; the page also plays the beeps over Bluetooth), result,
+C amp DC checks only if green, D gains by Hertz step 17. A comes before B because a 5.1 upmix may
+move a mono test tone to Center Out and read low (Claude's reasoning, UNVERIFIED).
+Hertz Pre-In for full power at max gain, three Hertz figures: tech sheet 0.6 V (VERIFIED above);
+2024 manual install step 7 "between 0.3 VRMS and 5 VRMS" and its knob chart "0.2 V (Max)" (VERIFIED:
+Hertz HCP manual PDF, English steps, read by Claude 2026-12-13). Which revision this amp is:
+unknown, so the guide's green uses the strictest, 0.6 V. Verdict on the best USB reading, with the
+marks moved down 5.6 % because the beep peaks at −0.5 dBFS: ≥ 0.57 V green (= 0.6 V at full scale),
+0.19–0.56 V yellow, < 0.19 V red; flags for L/R under 75 % of each other and Bluetooth under 75 %
+of USB (all Claude's thresholds, not sourced). Green means "enough for the amp", not "radio OK";
+yellow/red say "radio or front RCA cable" (the reading is at the amp end, and the 2026-11-26
+cut-out symptom points at the front path). Whether Eonon's 1.0 V is RMS or peak: not stated
+(if peak, a perfect unit reads ~0.67 V on this test; still green). Handling, per the source
+audit 2026-12-13: plugs are pulled and pushed only in the 3 s quiet gaps (Hertz step 1 "turn off
+the source"); black lead on first and off last (DM500 manual p.3, rule 8); MODE is tapped, since
+holding it turns on relative mode (p.8). How long the rear speakers can take the beeps at full
+volume: untested; the guide says keep it short. The 50 Hz sub test was left out: a low tone at
+max volume could over-drive the rear speakers on the Eonon's own amp.
 Sub feed: the notes above say the working setup since 2026-11-25 is **REAR IN OFF** (sub copies
-the front RCA); the guide tells the owner not to touch REAR IN. Which way it is now: owner to confirm
-(the Part C panel photo shows it). Muse round 4 emailed 2026-12-13 (DSP tab names, 5.1 behaviour,
-factory-menu path): `prompts/muse-eonon-quiet-audio.md`.
+the front RCA), and the sub RCA may sit in REAR IN L or R (2026-12-01). The guide tells the owner
+not to touch REAR IN or the sub plug; Part 0 asks which way the switch is and which hole the sub
+plug is in, and the copied results carry both. Muse round 4 emailed 2026-12-13 (DSP tab names,
+5.1 behaviour, factory-menu path): `prompts/muse-eonon-quiet-audio.md`.
