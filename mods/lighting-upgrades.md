@@ -133,6 +133,17 @@ Don't: used JDM Inspire/Saber HID headlights (eBay listing exists). Fit to US wi
 confirmed, and Japan drives on the left, so the beam cutoff steps up on the wrong side
 (UNVERIFIED principle: check the lens/projector for an LHT marking).
 
+**Budget $100, aftermarket OK, must be a big light difference (owner, 2026-12-13).** No
+projector setup fits $100. The only real gain at this price is a **new clear pair**, and only
+if the current lenses/reflectors are hazed, yellowed or peeling: the SilverStar Ultra swap
+(2026-10-27) made little difference, which points at lens/reflector/aim/voltage, not the bulb.
+Prices seen (search results, 2026-12-13, recheck): no-name 2003–07 Accord pairs ~$63–70
+(eBay, e.g. a $67.15 "amber reflector" pair); a Walmart "Set of 2" halogen pair $118.98, CAPA
+not shown in the listing. CAPA pairs run ~$154–282 (per-side prices above). Order: (1) free
+checks first: haze/reflector look, voltage-drop test (item 2), aim; (2) if the lenses are bad,
+buy the cheapest pair whose listing photos show **DOT + SAE marks on the lens** and say
+**sedan**, reuse the SilverStar Ultra bulbs, keep the OEM pair, get aimed (OM p.226).
+
 ## Option B: interior LEDs (fine, legal, reversible)
 Name-brand only (Sylvania ZEVO, Philips Ultinon), size read off the old bulb (`parts.md`).
 Dome bulb is a **31 mm festoon, 8 W** (owner, 2026-10-26). The middle courtesy light dims
