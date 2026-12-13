@@ -404,6 +404,37 @@ product page says 90 days; counted from the 2026-10-26 order date that ends **20
   with a 50 Hz tone (low-pass filtered).
   Not kept: factory speaker wire colors from a 2003 example (irrelevant: the Eonon-side wires are
   already identified and cut) and the rear speaker location/size claims (sources disagree).
+- **Muse round 4 (2026-12-13), new items only** (Muse quotes with URLs, no screenshots saved, so
+  maker quotes are Tier 3-ish text, not VERIFIED by Claude):
+  - Muse flagged "eonon.com says 10.1 inch, you said 7 inch". No conflict: this unit **is** the
+    10.1" (prompt and `plan-head-unit-2026-10.md`); the "7" is part of the model name.
+  - eonon.com HAC1X7A "Built-in DSP" image shows the same defaults as the owner's screen:
+    "Distance between left and right spk 1.40m", "front and rear spk 1.10m". So those values are
+    most likely Eonon's defaults, not measured on this car (Claude's reading). Bottom bar: 5
+    icon-only buttons (EQ, listening position, waveform, speaker, a fifth). Which one holds
+    per-channel levels: NOT FOUND. Open all five on test day.
+  - HAC1X7A manual (i.sbo2.com): Settings → System → Factory Setting → password, with Eonon's
+    warning not to change it. Item list inside: NOT FOUND. eononsupport.com FAQ for HAC1X7A has
+    "Sound Problem" and "Canbus Setting" categories that would not open.
+  - Preamp "1.0V": RMS or peak, and test conditions, NOT FOUND. If peak, RMS ≈ 0.71 V (1.0/√2,
+    arithmetic). Still above the Hertz max-gain sensitivity on either revision (0.6 V or 0.2 V).
+  - Hertz document revisions: tech sheet footer **"_12.A"** = Pre-In 0.6–5 V, Speaker-In
+    1.5–12 V; guide footer **"_16.A" / "FFL043_REV.F"** = Pre-In 0.2–5 V, Speaker-In 0.8–20 V
+    (47 Ω), and its install step says RCA "between 0.3 VRMS and 5 VRMS". How to tell which one
+    this amp is from its label: NOT FOUND.
+  - **Eonon speaker-output pins, connector F** (HAC1X7A manual, Muse transcription; check against
+    the harness label before tapping): F15 FL+, F13 FL−, F11 FR+, F9 FR−, F12 RL+, F10 RL−,
+    F14 RR+, F16 RR−. These are the taps for the Hertz HI-IN route.
+  - Quiet-RCA reports: Eonon UX6K Pro Max manual (sibling, different amp chip) troubleshooting
+    line "Low RCA Output Voltage: Ensure proper grounding and check all audio connections";
+    Dasaita HCT-PX30 owner (different brand) measured RCA "~300mV", no fix (COMMUNITY). HAC1X7A /
+    X7 reports with a fix: NOT FOUND.
+  - Line drivers: AudioControl LC1i (audiocontrol.com): 9.5 V RMS out, 7 kΩ line input, accepts
+    up to 40 V RMS speaker level, ±12 dB, turn-on by remote, GTO signal sense or audio sense,
+    $74.99. Crux ASB-1 $60.75, PAC LD-10 $64 (out of stock), JL CL-RLC $89.99: no output volts
+    published (retailer listings, 2026-12-13, recheck).
+  - Muse's bottom line ("1.0 V is too weak for the Hertz") **does not follow from its own
+    numbers**: 1.0 V (or 0.71 V if peak) is above 0.6 V and 0.2 V. Kept as INFERENCE, rejected.
 - Fallbacks if the RCA really is weak: feed the Hertz Speaker-In (HI-IN) from the Eonon's
   built-in-amp speaker outputs (amp came without the HI-IN plug), or a line output driver.
 Owner 2026-12-12: phone is Android; phone and Spotify volume settings checked, nothing to fix.
