@@ -166,3 +166,17 @@ Same rules as before. Three last items:
 
 Output: one section per item, then the URLs opened.
 ```
+
+## Round 4 (emailed by Claude to Muse, 2026-12-13)
+
+Sent from the owner's Gmail to Muse's address, subject "Car audio round 4: Eonon HAC1X7A
+DSP tabs, 5.1 mode, factory menu". Asked for, with quotes and direct links (image URLs or
+YouTube timestamps), NOT FOUND instead of guesses:
+1. What each of the 5 bottom buttons of the HAC1X7A/X7 DSP app is called and shows; which one
+   has per-speaker levels; where balance/fader live.
+2. Whether 5.1 mode moves centred (mono) sound to Center Out and out of the front L/R outputs.
+3. The factory-settings menu path on the HAC1X7A (password 1234) and its items, especially
+   anything about AMP, gain, RCA, preamp, output level or volume curve.
+4. Music player repeat-one, MP3 from a USB stick's top folder, built-in web browser.
+5. Anything new on HAC1X7A/X7 owners with quiet RCA outputs and the fix.
+Told Muse what is already covered so it doesn't repeat it.

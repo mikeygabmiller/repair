@@ -91,6 +91,10 @@ Answers → `parts.md` "Confirmed" table.
       clear the TENTATIVE brake values and most DRAFT labels in `procedures/`.
 - [ ] Later: `prompts/muse-chilton-maintenance.md` Part 2, one session at a time.
 
+## 5b. Quiet-stereo test day (~45–60 min, Doyle meter, USB stick with the beep file)
+- [ ] Follow `mods/quiet-audio-test-day.html` on the phone; paste the copied results into a chat
+  with the odometer reading and a photo of the amp panel (it shows the REAR IN switch position).
+
 ## 6. Paperwork to photograph (→ `receipts/`)
 - [ ] Ben's Auto Care invoice, 2026-10-27 (ABS sensor brand/number, which ball joint, mileage)
 - [ ] Les Schwab inspection sheet and quote, 2026-10-21 (bearing quote valid to **2026-11-20**)

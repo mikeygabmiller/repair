@@ -38,6 +38,10 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   steps, cold-weather note. Not bought yet.
 
 ## Ideas noted
+- **Quiet stereo test day (2026-12-13):** [`quiet-audio-test-day.html`](quiet-audio-test-day.html),
+  a one-page picture guide (marked-up photos, drawings, beep player, readings → green/yellow/red)
+  for the "clean but quiet" problem; beep file `test-tones/400hz-test-tone.mp3`. Background and
+  reasoning: `plan-front-speakers-2026-11.md`, "Test-day picture guide".
 - **Front speakers + door deadening (2026-11-16):** `plan-front-speakers-2026-11.md`.
   6-1/2" doors + dash tweeters. DIY ~$105–130 budget coaxial, ~$175–205 with Kilmat,
   ~$240–285 Alpine component + Kilmat; shop labor $100–150 extra. Pick by sensitivity, not watts.
