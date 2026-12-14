@@ -484,6 +484,10 @@ plug is in, and the copied results carry both. Muse round 4 emailed 2026-12-13 (
   order: settings + meter test first, then the update through Eonon's own OTA app, then measure
   again (one change at a time). Whether an MCU update resets CAN/climate or DSP settings: UNVERIFIED;
   photograph every settings screen before updating.
+- **Owner 2026-12-14 (odometer not given):** both Eonon gain items, Device → Sound → Gain Adjustment
+  and Factory Settings → Gain Setting → Amplifier RCA Power, were **already at max**. So neither is
+  the cause. Left to test: 5.1 → 4.2, 3D off, per-speaker levels (Part A), then the meter test.
+  A low meter reading now points at the radio's hardware or the front RCA path, not a gain setting.
 - Returns: "Yes", with a link to the returns page (already read 2026-12-13). Order vs. delivery date
   as the start of the 3 months: still not answered. Plan on **2027-01-24**.
 Added to the test-day page, Part A step 5 (photo each value first, raise, change nothing else in
