@@ -148,7 +148,10 @@ Owner looked at (2026-12-14, Amazon screenshot): **ADCARLIGHTS** 2003–07 Accor
 ~$80, "OE 33151/33101" (matches the OEM housing numbers in `parts.md`), chrome housing, amber
 side reflector, clear lens, no bulbs, Amazon's Choice, 4.4★ (567). Not CAPA; the screenshot
 shows no DOT/SAE mark and doesn't say sedan or coupe. Fits the $100 rule above only once those
-two are confirmed and the old lenses are confirmed bad.
+two are confirmed and the old lenses are confirmed bad. Owner then found them on sale for
+**~$50 new** (2026-12-14, same day; listing not seen). Cheaper than the yard pair ($70–90 used
+OEM), but the yard pair is Honda's own beam and the $50 pair's isn't checked: price doesn't
+change the checks.
 
 **High-beam bulbs (owner asked 2026-12-13, aux hood spots already on the high-beam
 trigger): skip.** A performance 9005 halogen in the same housing gives a small gain at best.
