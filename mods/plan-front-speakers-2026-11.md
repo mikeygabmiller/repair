@@ -488,6 +488,12 @@ plug is in, and the copied results carry both. Muse round 4 emailed 2026-12-13 (
   and Factory Settings → Gain Setting → Amplifier RCA Power, were **already at max**. So neither is
   the cause. Left to test: 5.1 → 4.2, 3D off, per-speaker levels (Part A), then the meter test.
   A low meter reading now points at the radio's hardware or the front RCA path, not a gain setting.
+- **Owner 2026-12-14, later:** set Cross-over to **4.2** and switched 3D to another option: **no
+  change**, still quiet. Settings left untested: per-speaker levels. With the owner's 2026-12-12
+  report to Eonon that it "was already quiet before I added an external amplifier" (rear speakers
+  on the Eonon's own amp too), the radio itself is now the lead suspect (Claude's reading).
+  Next: meter test (Part B) for numbers → Eonon software update via its OTA app → re-measure →
+  if still low, return/exchange request with the numbers before **2027-01-24**.
 - Returns: "Yes", with a link to the returns page (already read 2026-12-13). Order vs. delivery date
   as the start of the 3 months: still not answered. Plan on **2027-01-24**.
 Added to the test-day page, Part A step 5 (photo each value first, raise, change nothing else in
