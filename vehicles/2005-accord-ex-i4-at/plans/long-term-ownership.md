@@ -90,6 +90,50 @@ The owner decides; the worksheet just puts the numbers side by side.
 - **Rubber and cooling parts age out.** Look at hoses, mounts, bushings and the radiator's
   plastic tanks once a year; coolant on schedule (Honda Type 2).
 
+## Lessons from the 1,000,000-mile 2003 Accord (added 2026-12-14)
+
+Justin Kilmer's 2003 Accord **coupe, 3.0 L V6, manual transmission**: same generation,
+different engine and gearbox. Medical courier, about 100,000–125,000 mi a year, mostly
+highway (the two articles disagree on the yearly figure). All facts COMMUNITY: The Drive,
+2023-01-25 ("Here's how to keep a 2003 Honda Accord running for nearly 1M miles") and
+2023-03-14 ("2003 Honda Accord hits 1,000,000 miles on original engine").
+
+What failed on his car, as a preview of what to budget for here:
+- **Engine at ~1M: cylinder 1's exhaust valve stopped sealing** (compression test), with a
+  misfire. Original engine got to 1M but needed replacing after. → Supports keeping the
+  **valve clearance** check on a real cycle here (tight exhaust valves burn; settle the
+  exhaust spec in `specs.md` first).
+- Transmission replaced once (a manual, which is the tougher gearbox), plus clutches at
+  intervals. → Ours is the automatic, this generation's weak point: the transmission fund
+  matters even more.
+- Catalytic converter at 500,000; CV axles at 440,000; 3 radiators; 3 power steering
+  pumps; wheel bearings, steering rack, all engine/transmission mounts, control arms, ball
+  joints and tie rod ends many times, struts, door lock actuators, driver's seat adjuster,
+  oil pan (stripped drain plug threads), valve cover gasket.
+- Water pump done with every other timing belt. **Doesn't apply here: the K24 uses a
+  timing chain, no belt interval.** Listen for chain/VTC rattle instead (above).
+
+What to copy:
+- Fluids on the factory schedule, chase every new noise or leak early.
+- OEM for the parts he found aftermarket didn't last: front lower ball joints, wheel
+  bearings, engine mounts, coil packs (and clutch hydraulics, n/a here). Matches the
+  standing OEM/name-brand rule.
+- A trusted independent shop for what can't be done at home.
+- Gentle driving: he keeps it under 3,000 rpm now.
+- Track oil added: his used about 1 qt per 5,000 mi near the end (COMMUNITY, The Drive; oil top-up log, above).
+- Torque the oil drain plug to spec with a new washer every time (his pan threads stripped).
+
+What **not** to copy:
+- His 15,000-mi oil changes and 100,000-mi gearbox fluid changes. He drove all highway,
+  which is the easiest service; this car is on the **severe** schedule (short trips,
+  winter). Stay at 5,000 mi / 6 months oil and 30,000 mi / 2 yr ATF (OM p.203).
+- Redline gearbox fluid: his was a manual. The automatic here takes Honda ATF only.
+
+Biggest difference: **he did 1M in about 20 years; at ~10,000 mi a year, 500k here is
+around 2062.** His car never had time to rust; this one will. Age (rust, rubber, wiring,
+plastic) is the main threat, so the rust and rubber habits above matter as much as the
+fluids.
+
 ## Interior: keep it from wearing out (added 2026-11-15)
 
 Over decades the interior dies from **water, sun and wear points**, in that order of
