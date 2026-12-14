@@ -469,3 +469,22 @@ the front RCA), and the sub RCA may sit in REAR IN L or R (2026-12-01). The guid
 not to touch REAR IN or the sub plug; Part 0 asks which way the switch is and which hole the sub
 plug is in, and the copied results carry both. Muse round 4 emailed 2026-12-13 (DSP tab names,
 5.1 behaviour, factory-menu path): `prompts/muse-eonon-quiet-audio.md`.
+
+**Eonon replied 2026-12-14** (Penny, customer service, order thread; maker's written answer, Tier 3-ish):
+- Factory menu: **Settings → System → Factory Settings → password 1234 → Confirm → Gain Setting →
+  Amplifier RCA Power.** Password matches the HAC1X7A manual (Muse transcription above): two sources agree.
+- Value: "There is no standard recommended value… adjust it based on your listening experience."
+  Default not given.
+- "The head unit does not support adjusting the RCA output voltage" (said twice). Whether
+  Amplifier RCA Power changes the RCA outputs or only the built-in amp: **not answered**, and the
+  name contradicts the statement. Meter test decides (before/after on Part B).
+- Second gain item: **Settings → Device → Sound → Gain Adjustment** (new; the sibling manual's Sound
+  page listed only Mixing ratio + BackCar Volume Reduction).
+- "We also recommend updating the head unit software and MCU to the latest versions." Claude's
+  order: settings + meter test first, then the update through Eonon's own OTA app, then measure
+  again (one change at a time). Whether an MCU update resets CAN/climate or DSP settings: UNVERIFIED;
+  photograph every settings screen before updating.
+- Returns: "Yes", with a link to the returns page (already read 2026-12-13). Order vs. delivery date
+  as the start of the 3 months: still not answered. Plan on **2027-01-24**.
+Added to the test-day page, Part A step 5 (photo each value first, raise, change nothing else in
+the factory menu); yellow/red next step now = software update, re-measure, then email numbers.
