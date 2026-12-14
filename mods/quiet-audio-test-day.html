@@ -385,6 +385,11 @@ footer{color:var(--soft);font-size:14px}
    <div class="sb">
     <h3>Any screen with speaker levels, balance or fader: nothing turned down</h3>
     <p>Every speaker level the same. If the levels have a 0 mark (or "0 dB"), set them all to 0. No 0 mark: all at the top. Balance and fader in the middle. If you can't find these, skip it.</p>
+    <p><b>Two gain settings Eonon named (email, Dec 14).</b> Photo each one before you touch it, so you know the starting number.</p>
+    <div class="path"><span>Settings</span><b>→</b><span>Device</span><b>→</b><span>Sound</span><b>→</b><span class="hit">Gain Adjustment: turn up</span></div>
+    <div class="path"><span>Settings</span><b>→</b><span>System</span><b>→</b><span>Factory Settings</span><b>→</b><span>1234</span><b>→</b><span>Confirm</span><b>→</b><span>Gain Setting</span><b>→</b><span class="hit">Amplifier RCA Power: turn up</span></div>
+    <p>In the factory menu change <b>only</b> Amplifier RCA Power. Never car type, CAN, climate or steering. If it asks to apply or reboot, do it.</p>
+    <p class="why">Why: Eonon gave no "right" value ("adjust by listening") and says the RCA voltage itself can't be adjusted, yet the setting is called "Amplifier RCA Power". Which outputs it really changes is unknown, so photo the old number, raise it, and Part B's meter shows if the RCA went up. If it gets distorted, back it off. Amp knobs stay at ¼ until Part D.</p>
    </div>
    <label class="done"><input type="checkbox" id="sa5"> Done</label>
   </article>
@@ -592,7 +597,7 @@ footer{color:var(--soft);font-size:14px}
   <div class="verdict" id="verdict" data-state="wait" aria-live="polite">
    <div class="vs" data-s="wait"><p class="vt">No numbers yet</p><p>Type your meter numbers in Part B. The result shows up here.</p></div>
    <div class="vs" data-s="green"><p class="vt">Green: enough signal for the amp</p><p>The amp gets enough to reach full power. So the quiet happens on the amp side. Do Part C, then send Claude your results.</p></div>
-   <div class="vs" data-s="yellow"><p class="vt">Yellow: weak signal</p><p>Some versions of this amp need more than this for full power, and it's well under the radio's 1.0 V rating. The radio or the front RCA cable is holding it back. Send Claude your results. Next: a look-only visit to the radio's factory menu, then an email to Eonon with these numbers before Jan 24.</p></div>
+   <div class="vs" data-s="yellow"><p class="vt">Yellow: weak signal</p><p>Some versions of this amp need more than this for full power, and it's well under the radio's 1.0 V rating. The radio or the front RCA cable is holding it back. Send Claude your results. Next: update the radio's software through Eonon's own update app, measure again, then email Eonon these numbers before Jan 24.</p></div>
    <div class="vs" data-s="red"><p class="vt">Red: very weak signal</p><p>The radio or the front RCA cable is holding it back. Send Claude your results today. Eonon's returns page: "Within 3 months: Full refund/ Free exchange" for a product problem; contact Eonon before sending anything back. Their product page says 90 days, which ends Jan 24 (from the Oct 26 order). Go by Jan 24.</p></div>
    <div class="vs" data-s="zero"><p class="vt">Reading 0, or close to it?</p><p>Check: dial on V≂ with ~ on the screen, black wire in the middle hole, red in the right hole, beeps playing, red tip on the pin, black tip on the ring. Then try again.</p></div>
    <div class="vs" data-s="high"><p class="vt">That number is too high for this test</p><p>Check the dial is on V≂ with ~ showing, and that you typed volts, like 0.85.</p></div>
@@ -750,7 +755,7 @@ footer{color:var(--soft);font-size:14px}
    <li>How long the back speakers can take the beeps at full volume: Claude's caution, not tested. Keep it short.</li>
    <li>"Within 0.5 V of the battery" for the amp's power is a rule of thumb, not from Hertz.</li>
    <li>Starting at ¼ on the knobs, and backing off a little in Part D, are common practice, not Hertz numbers.</li>
-   <li>The factory-menu path on this radio: not found yet. Its manual gives the password, 1234. Look only; never change car type, CAN, climate or steering settings.</li>
+   <li>Whether "Amplifier RCA Power" or "Gain Adjustment" raises the RCA outputs or only the radio's own speaker amp. Eonon gave the paths (email, Dec 14) but says the RCA voltage itself is not adjustable. The meter in Part B shows it. In the factory menu change only Amplifier RCA Power; never car type, CAN, climate or steering.</li>
   </ol>
   <h3>Where the facts come from (read by Claude)</h3>
   <ol>
