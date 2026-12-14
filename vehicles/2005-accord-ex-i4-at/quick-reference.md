@@ -27,7 +27,7 @@ box lids and the door-jamb label on the car outrank the manual (Tier 1).
 | Brake fluid | Honda Heavy Duty Brake Fluid DOT 3; DOT 3 or DOT 4 from a sealed container only as a temporary replacement; **never DOT 5** | — | Monthly; between MIN and MAX on the reservoir side. At or below MIN = leak or worn pads: have it inspected | VERIFIED: OM p.223 |
 | Power steering | Honda Power Steering Fluid; other brands only in an emergency, then flush; never ATF | Reservoir 0.4 L (Chilton, `specs.md`) | Engine **cold**; between UPPER LEVEL and LOWER LEVEL on the reservoir. Low = leak. Don't hold the wheel at full lock: it can damage the pump | VERIFIED: OM pp.224–225 |
 | Washer | Commercial washer fluid only; no antifreeze, no vinegar/water (damages paint, pump) | 2.6 US qt | Monthly; gauge on the cap | VERIFIED: OM pp.216, 274 |
-| Fuel | Unleaded, 86 octane or higher | ~17.1 US gal | — | VERIFIED: OM Service Information Summary, p.274 (`specs.md`) |
+| Fuel | Unleaded, 86 octane or higher. Honda recommends gasoline with detergent additives, and avoiding gas with manganese-based additives (MMT) where possible | ~17.1 US gal | — | VERIFIED: OM Service Information Summary, p.274 (`specs.md`); detergent/MMT: OM p.159 |
 
 ## Tires and wheels
 
