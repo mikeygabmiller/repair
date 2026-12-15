@@ -195,6 +195,15 @@ because the screen is viewed off-angle from the driver's seat and TN washes out.
 **Owner's pick (2026-12-15): Basic 7.0 from Amazon** (2-day delivery; owner couldn't find a
 good source for the Advance: Elecrow ships direct, RobotShop backorder). To offset TN:
 tilt the pod toward the driver, high-contrast theme. Speaker is phase 2.
+Case and mount without 3D printing (owner asked, 2026-12-15): Elecrow's own case option or
+an acrylic sandwich; PVC foam board (Sintra) box wrapped in vinyl; a universal tablet clamp
+holding the panel on a backing plate; or have the pod printed by a library or print service.
+Mount lead: **ProClip Angled Dash Mount High, part 853200, $44.99, listed for 2003–2007
+Accord** (ProClip product listing via search, 2026-12-15): clips into dash seams, no drilling,
+angled toward the driver (helps the TN screen). ProClip also lists a center mount, 853581
+(Winparts listing). Fit next to the Eonon and weight limit for a 7" panel: UNVERIFIED, ask
+ProClip. Seat-bolt bases ruled out for now (seat bolts are safety-critical fasteners and the
+SRS light is open).
 How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
 pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
 the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
