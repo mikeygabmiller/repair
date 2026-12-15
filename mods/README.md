@@ -38,6 +38,10 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   steps, cold-weather note. Not bought yet.
 
 ## Ideas noted
+- **Kicker KISLOC2 install (2026-12-15, ordered):** [`kisloc2-install.html`](kisloc2-install.html),
+  a 19-step picture guide (measure first, 4 crimps, ground, RCA move, amp switches, gains by ear).
+  Fix A from `quiet-audio-deep-research-2026-12-15.md`. Needs a crimper, stripper, red butt
+  connectors and one #6 ring terminal.
 - **Quiet stereo test day (2026-12-13):** [`quiet-audio-test-day.html`](quiet-audio-test-day.html),
   a one-page picture guide (marked-up photos, drawings, beep player, readings → green/yellow/red)
   for the "clean but quiet" problem; beep file `test-tones/400hz-test-tone.mp3`. Background and
