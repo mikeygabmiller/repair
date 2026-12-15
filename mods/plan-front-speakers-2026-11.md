@@ -272,6 +272,7 @@ both doors on the JBLs. Install not done yet; log + ledger mod row when it is.
   Buzz only → thin E6000 on both sides of the crack (COMMUNITY), cure 24 h, retest. Fails 1–3 → junk.
 
 ## "Not loud enough" (owner, 2026-12-09; odometer not given)
+**Deep research 2026-12-15:** every cause with its free test in order, and a ranked fix list: `quiet-audio-deep-research-2026-12-15.md`.
 Speakers and sub all play and the Eonon EQ is tuned, but max volume is nowhere near too loud.
 Which front speakers and sub are in now: not recorded yet (ask; log + ledger still owed).
 Likely causes, cheapest check first (reasoning, not a sourced diagnosis):
