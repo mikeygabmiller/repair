@@ -245,3 +245,46 @@ OUTPUT
   for a quiet system".
 - End with the full list of URLs you opened.
 ```
+
+## Update-steps research prompt (2026-12-15)
+
+Eonon support (2026-12-14) said to update the system software and MCU but gave no steps.
+Claude's web search found none for Eonon. Paste the block below into a research AI.
+
+```
+You are a careful research assistant. Open real pages and videos; don't answer from memory.
+
+UNIT: Eonon HAC1X7A (also sold as HAC1X7A-C), a 7" Android head unit for the 2003-2007 Honda
+Accord. It also runs the car's climate controls over CAN through a decoder box. Sibling models
+that may share the same platform: Eonon X7A, UX7A, X7 (label any sibling as SIBLING MODEL).
+
+FIND THE EXACT, OFFICIAL WAY TO UPDATE IT:
+1. Eonon's own update method for this unit or its platform: an over-the-air app (its name, its
+   icon, where it is in the app list or Settings, and whether it needs Wi-Fi), or a USB update
+   (file names, the folder on the stick, the menu path to start it). Quote the exact menu path.
+2. How to see the current versions: the menu path to "System version" / "MCU version" / build
+   number, and what the version strings look like for this model.
+3. MCU update specifically: is it separate from the system update? Where do Eonon's official MCU
+   files for the HAC1X7A come from (Eonon download page, support email only)? Any warnings,
+   e.g. a wrong MCU file breaking the climate controls, steering-wheel controls or CANBUS.
+4. Does an update reset settings (DSP / sound settings, factory settings, car type, CANBUS,
+   climate)? What should be written down or photographed first?
+5. Power and safety rules during an update: engine running or not, how long it takes, what not
+   to touch, and what to do if it freezes or boot-loops (Eonon's recovery steps).
+6. Changelogs or release notes for HAC1X7A / X7 updates that mention volume, audio level, RCA
+   output, DSP or amplifier. Quote them.
+7. Eonon's official download/firmware page or support article for the HAC1X7A, if one exists:
+   give the URL.
+
+RULES
+- For every step: the exact URL, plus a short exact quote or a video timestamp.
+- Mark each source as EONON OFFICIAL, RETAILER, FORUM or VIDEO.
+- If something can't be found, write NOT FOUND. Never fill gaps with generic Android head unit
+  steps from other brands (KSW, ZXW, MTCD, etc.), unless the step is clearly labeled OTHER BRAND,
+  NOT CONFIRMED FOR EONON.
+- Don't link unofficial firmware downloads.
+
+OUTPUT: a numbered step-by-step update procedure built only from EONON OFFICIAL sources (or
+"NOT FOUND"), then one section per question above with links and quotes, then all the URLs you
+opened.
+```
