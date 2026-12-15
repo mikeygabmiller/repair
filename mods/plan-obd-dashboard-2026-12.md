@@ -204,6 +204,16 @@ angled toward the driver (helps the TN screen). ProClip also lists a center moun
 (Winparts listing). Fit next to the Eonon and weight limit for a 7" panel: UNVERIFIED, ask
 ProClip. Seat-bolt bases ruled out for now (seat bolts are safety-critical fasteners and the
 SRS light is open).
+**Owner, 2026-12-15 (later): wants tablet-easy setup (runs the existing web app), turns on
+with the car, dash only.** Asked about a DIGITHINK 7" Android 14 tablet ("8GB" = 3 GB real
+RAM + 5 GB virtual; brand unknown). Claude's options: (A) cheap Android tablet as a kiosk:
+dashboard installed from Chrome as a home-screen app, Android app pinning, MacroDroid
+"power connected → screen on + open dash / power removed → screen off" (UNVERIFIED on
+Android 14); kiosk browsers like Fully Kiosk use WebView, which has no Web Bluetooth, so the
+app must run in Chrome. Lithium battery in summer heat is the catch. (B) Raspberry Pi kiosk:
+no battery, boots with the key, Chromium full screen, nothing else on it; Claude writes the
+setup. Recommended B for the car long term, A if the owner accepts bringing the tablet in on
+hot days.
 How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
 pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
 the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
