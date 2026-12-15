@@ -173,8 +173,30 @@ SRS/ABS warning lights on an unproven screen). Options laid out, owner to pick:
 - Power: accessory socket so it is off when parked (battery drain is open); whether the
   sockets switch off with the key is still to test.
 
+## Lead candidate: Elecrow CrowPanel Advance 7.0 (owner asked how it would work, 2026-12-15)
+Owner noted $40 9" CarPlay screens; Claude explained they run locked firmware and need no
+separate computer, so the nearest programmable equal is a 7" ESP32-S3 panel. Specs from
+Elecrow's product page and RobotShop, read 2026-12-15:
+- Price: "As low as $36.90" (Elecrow, no case); RobotShop $63.00, backorder.
+- ESP32-S3, 8 MB PSRAM, 16 MB flash (enough for LVGL at 800x480). 2.4 GHz Wi-Fi, "Bluetooth
+  5.0 and BLE". IPS capacitive touch, 800x480, 178° viewing angle.
+- Speaker port + amplifier, microphone, SD card slot (RobotShop), RTC, battery charge
+  management, swappable wireless module (not needed). Arduino IDE / ESP-IDF / PlatformIO, LVGL.
+- "The version currently on sale is V1.4"; Elecrow says some V1.4 code "is not universal
+  and is still being updated".
+- **Not listed:** brightness, power input (voltage/connector/current), operating
+  temperature, dimensions, mounting holes, case options. Check before buying.
+How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
+pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
+the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
+small speaker; drive log on SD, downloaded over Wi-Fi; first flash by USB from a computer,
+later updates over Wi-Fi. Power from the accessory socket (USB). Mount spot and size
+template still needed (7" is big).
+
 ## Open
-- Owner's pick for the no-phone screen (above).
+- Owner's pick for the no-phone screen (above). Whether the owner has a computer for the
+  first USB flash.
+- Vgate's BLE service UUID (nRF Connect screenshot) before the ESP32 code can connect.
 - Meaning of "notifications?".
 - Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
 - Whether Car Scanner + Vgate reads Honda SRS/ABS (decides the MADDOX return by 2027-01-16).
