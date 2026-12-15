@@ -186,6 +186,12 @@ Elecrow's product page and RobotShop, read 2026-12-15:
   and is still being updated".
 - **Not listed:** brightness, power input (voltage/connector/current), operating
   temperature, dimensions, mounting holes, case options. Check before buying.
+**Basic 7.0 (owner asked, 2026-12-15)**, Elecrow page DIS08070H-1, read 2026-12-15: "As
+low as $24.90"; ESP32-S3-WROOM-1-N4R8 (4 MB flash, 8 MB PSRAM); "Display Type: TN Panel";
+capacitive touch; speaker connector (8 Ω 2 W speaker recommended, sold separately); TF card
+slot; "External power supply: DC5V-2A"; "Working Temperature: -20℃～70℃". Brightness and
+viewing angle not listed. Works for the project; Claude still recommends the Advance (IPS)
+because the screen is viewed off-angle from the driver's seat and TN washes out.
 How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
 pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
 the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
