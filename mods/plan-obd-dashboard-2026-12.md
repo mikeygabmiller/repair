@@ -192,6 +192,9 @@ capacitive touch; speaker connector (8 Ω 2 W speaker recommended, sold separate
 slot; "External power supply: DC5V-2A"; "Working Temperature: -20℃～70℃". Brightness and
 viewing angle not listed. Works for the project; Claude still recommends the Advance (IPS)
 because the screen is viewed off-angle from the driver's seat and TN washes out.
+**Owner's pick (2026-12-15): Basic 7.0 from Amazon** (2-day delivery; owner couldn't find a
+good source for the Advance: Elecrow ships direct, RobotShop backorder). To offset TN:
+tilt the pod toward the driver, high-contrast theme. Speaker is phase 2.
 How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
 pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
 the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
