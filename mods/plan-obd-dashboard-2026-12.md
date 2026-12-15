@@ -214,6 +214,11 @@ app must run in Chrome. Lithium battery in summer heat is the catch. (B) Raspber
 no battery, boots with the key, Chromium full screen, nothing else on it; Claude writes the
 setup. Recommended B for the car long term, A if the owner accepts bringing the tablet in on
 hot days.
+**Owner, 2026-12-15: tablet route, vent-clip mount.** Vent clip: hook-style clamp with a
+support leg resting on the dash, rated above the tablet + case weight; center or driver
+vent only; slat size/direction still unmeasured (`dash-pod-print/` page 3). Wi-Fi: only for
+setup, app updates and moving drive logs off; before leaving Wi-Fi, download the offline
+text-to-speech voice and turn off auto-updates. OBD runs over Bluetooth with no internet.
 How it would work: Vgate (BLE) → CrowPanel firmware (Claude writes, LVGL) with the same
 pages/themes/sections idea; edits on screen (locked while moving) or from a settings page
 the panel serves over Wi-Fi at home; voice warnings from clips on the SD card through a
