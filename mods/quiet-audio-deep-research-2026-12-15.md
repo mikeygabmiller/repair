@@ -185,6 +185,7 @@ louder, roughly "twice as loud" to the ear (arithmetic). If the RCA already read
 this fix adds little: look at the amp side instead.
 
 ### Fix A (my pick): Kicker KISLOC2 line output converter, fronts → Hertz RCA in
+- **Ordered 2026-12-15** ($21.57 with tax). Install guide: `kisloc2-install.html`.
 - **Part:** Kicker KISLOC2 (46KISLOC2), 2-channel speaker-to-RCA converter. **$19.99**, in stock
   (sonicelectronix.com item 173259, read 2026-12-15). Seller's specs: takes "as much as 55 watts of
   input", "deliver up to 8 volts of output", DC-offset turn-on with "100 milli-amp" remote output.
