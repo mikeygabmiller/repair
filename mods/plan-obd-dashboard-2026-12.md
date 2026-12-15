@@ -150,7 +150,31 @@ Corrections Claude made against the repo:
 - Still needed: owner's call on whether this replaces or adds to the Eonon (already
   connects to the Vgate), dash-corner measurement, nRF Connect UUID screenshot.
 
+## No phone or tablet (owner, 2026-12-15)
+Owner wants a dedicated screen, not a phone or tablet, with the same customizable pages,
+themes and sections. Owner also asked about replacing the factory cluster with a digital
+one; Claude advised against it (odometer likely stored in the cluster, a resale problem;
+SRS/ABS warning lights on an unproven screen). Options laid out, owner to pick:
+- **Raspberry Pi 5 2GB + official Touch Display 2** runs the same Accord Dash web app in
+  Chromium full-screen, so it is the only route with *identical* customization. Prices
+  (2026-12-15 search): Pi 5 2GB $77.50 (Phoronix, Oct 2026 increase); Touch Display 2
+  $40 (5") or $60 (7") (raspberrypi.com product page). Plus microSD, USB-C car power,
+  printed case: about $150–175 total (UNVERIFIED until listings are checked). Downsides:
+  20–40 s boot (UNVERIFIED), power cut at key-off can corrupt the SD card unless the
+  system is read-only (overlay file system) or a UPS board shuts it down cleanly. Web
+  Bluetooth on Linux Chromium may need a flag (UNVERIFIED); fallback is a small local
+  bridge program.
+- **ESP32-S3 5" screen** (the 2026-12-04 handoff, ~$30–50): instant on, no shutdown
+  issue, cheapest. Same pages/themes/sections idea, rebuilt in LVGL; layout edited from a
+  settings page the ESP32 serves over its own Wi-Fi (at home, phone as a remote only).
+  Weaker on voice warnings and drive-log export.
+- **Eonon head unit** (free, already connects to the Vgate): not a phone or tablet, but
+  shares the screen with maps and music.
+- Power: accessory socket so it is off when parked (battery drain is open); whether the
+  sockets switch off with the key is still to test.
+
 ## Open
+- Owner's pick for the no-phone screen (above).
 - Meaning of "notifications?".
 - Estimated MPG accuracy on this engine (UNVERIFIED; test once connected).
 - Whether Car Scanner + Vgate reads Honda SRS/ABS (decides the MADDOX return by 2027-01-16).
