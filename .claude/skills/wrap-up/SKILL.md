@@ -49,7 +49,7 @@ If any of `procedures/*.md`, `procedures/README.md` or `V/schedule.csv` changed:
 file `procedures/checklists.html`, url `https://claude.ai/artifact/4aED2sm2MyWmr8QqBR8YgL`.
 
 ## 5b. Rebuild guides (only if guides changed)
-If any of `guides/*.md` or `guides/diagrams/*` changed: `python3 tools/guides.py`.
+If any of `guides/*.md` or `guides/images/*` changed: `python3 tools/guides.py`.
 `python3 tools/guides.py --check` must pass before merging. **Never publish a guide as an
 artifact** (owner's rule, 2026-12-16); the .html on `main` is the deliverable.
 

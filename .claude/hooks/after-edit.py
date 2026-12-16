@@ -5,7 +5,7 @@ After an Edit/Write to a repo notes file:
   - runs tools/check.py and shows Claude every ERROR, plus any WARN on the edited file;
   - procedure, procedures/README.md or schedule.csv edited: regenerates
     procedures/checklists.html (tools/checklists.py) and reminds Claude to republish it;
-  - a guide (guides/*.md or a diagram .svg) edited: rebuilds the guide pages (tools/guides.py)
+  - a guide (guides/*.md) edited: rebuilds the guide pages (tools/guides.py)
     and shows its plain-language warnings;
   - ledger.csv or schedule.csv edited: rewrites the 500k roadmap table
     (tools/due.py roadmap --write).
