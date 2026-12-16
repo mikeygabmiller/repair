@@ -34,7 +34,9 @@ drivable during the job.
   general ideas only, no text in the image, looked at before use, saved in
   `guides/images/`, `kind: ai` (rules: `guides/README.md`, "Pictures"). Look at the built
   page at 400 px wide.
-- Owner photos in `sources/photos/` that show this job → `photo` blocks. Missing shots →
+- Owner photos in `sources/photos/` that show this job → `photo` blocks. Next best: real
+  photos of the same model and engine from iFixit (`kind: community`, credited; how-to in
+  `guides/README.md`, "Pictures"). Missing shots →
   `photo-wanted` blocks (and the shot list goes in `V/owner-checklist.md`).
 - Videos: search YouTube for 2003–07 Accord 2.4 videos of the job, confirm each with
   the oEmbed curl in `guides/README.md`, copy title and channel exactly. No start times

@@ -122,6 +122,11 @@ def photo(f, warn):
     elif f.get("kind", "").lower() == "honda":
         badge = ('<span class="ai">Honda factory drawing (service manual): this engine. '
                  'Marks and labels in color added by Claude.</span> ')
+    elif f.get("kind", "").lower() == "community":
+        if not f.get("credit"):
+            warn(f"photo {f.get('file')}: kind: community needs a credit: line (who, license, link)")
+        badge = ('<span class="cr">Same model and engine, not your car (COMMUNITY). Photo: '
+                 f'{inline(f.get("credit", "credit missing"))}.</span> ')
     elif f.get("kind", "").lower() != "real":
         warn(f"photo {f.get('file')}: add 'kind: real' (owner's photo), 'kind: ai' or "
              "'kind: honda' (factory service manual drawing)")
@@ -304,6 +309,7 @@ figure{margin:14px 0}
 figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .dnote{opacity:.8;font-style:italic}
 .photo img{width:100%;border-radius:10px;display:block}
+.cr{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
 .ai{display:inline-block;background:var(--tipbg);color:var(--ink);font-weight:600;border-radius:6px;padding:2px 6px;margin-bottom:4px}
 .wanted{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center}
 .wanted>div:first-child{font-weight:700;color:var(--mute)}

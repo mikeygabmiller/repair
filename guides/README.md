@@ -85,9 +85,25 @@ Blocks (fenced with three backticks and the block name):
 
 Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.**
 
+0. **Order to fill a picture spot:** the owner's photo of this car → a real photo of the
+   same model and engine from a source whose license allows reuse (below) → a Honda
+   service-manual drawing → a realistic AI image.
 1. **Real photos win.** The owner's own photos of this car (`sources/photos/`) are the
    only pictures that can show where a part really is. Every guide lists the shots it
    still needs in `photo-wanted` boxes.
+1b. **Real photos of the same model and engine** (`kind: community`, with a `credit:`
+   line naming who, the license and a link). Best source so far: **iFixit**, licensed
+   CC BY-NC-SA 3.0 (non-commercial reuse with credit; anything built on it shares the same
+   license; VERIFIED: ifixit.com/Info/Licensing, 2026-12-16). Find a guide with
+   `curl -s "https://www.ifixit.com/api/2.0/search/<words>?filter=guide"`, read its steps
+   and photos from `https://www.ifixit.com/api/2.0/guides/<id>`, save the photos as
+   `guides/images/ifixit-<id>-<step>.jpg`. Check the photo shows the **2.4 engine** (the
+   cover reads "i-VTEC 2.4 DOHC"), not the V6, and skip photos showing a license plate or
+   a person's face. Their text is COMMUNITY: where it differs from Honda, say so and
+   Honda wins.
+   **YouTube can't be used this way:** this server is blocked from downloading videos
+   ("confirm you're not a bot", tested 2026-12-16), and the only stills it serves are 3
+   random low-resolution frames per video.
 2. **Realistic AI images** fill in until then, and for things a phone can't show (inside
    an engine, a cutaway). Saved in `guides/images/`, used with `kind: ai`. Rules, because
    AI image generators make things up (extra bolts, wrong shapes, garbled text):
