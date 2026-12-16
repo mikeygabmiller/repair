@@ -37,6 +37,10 @@ Current procedures (by job):
 | Wheel alignment (string method) | `accord-2005-wheel-alignment-diy.md` | DRAFT |
 | Front toe only: one-step-at-a-time phone page with toe calculator | `accord-2005-front-toe-stepper.html` | Copy of the alignment procedure above (front toe); the .md wins if they differ |
 
+**Picture-and-video guides:** the beginner version of a procedure (how it works, why each
+step, drawings, photos, videos) lives in `guides/`; see `guides/README.md`. The procedure
+here stays the record.
+
 **Phone checklists:** `checklists.html` is generated from every procedure here by
 `python3 tools/checklists.py` (never edit it by hand). It's published as the private
 "Accord Garage Checklists" artifact (<https://claude.ai/artifact/4aED2sm2MyWmr8QqBR8YgL>). The hand-made ATF page above stays as it is.

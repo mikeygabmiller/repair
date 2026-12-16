@@ -6,8 +6,8 @@
 
 Checks (each finding is ERROR or WARN):
   links     ERROR  a `path.md` (or .py/.txt/.json/.pdf) named in backticks that doesn't exist
-  torque    WARN   an lbf·ft value in procedures/ or plans/ that specs.md doesn't contain
-  labels    WARN   a line in procedures/ with a torque, pressure or capacity number but no
+  torque    WARN   an lbf·ft value in procedures/, guides/ or plans/ that specs.md doesn't contain
+  labels    WARN   a line in procedures/ or guides/ with a torque, pressure or capacity number but no
                    source label (VERIFIED, OM p., Chilton, COMMUNITY, UNVERIFIED, TENTATIVE,
                    specs.md, NOT FOUND, estimate)
   partnos   WARN   a Honda part number (12345-ABC-A01 form) outside parts.md that parts.md
@@ -57,7 +57,7 @@ def resolve(ref, src):
     if "<" in ref or "*" in ref or ref.startswith("YYYY"):
         return True  # template placeholder
     bases = [src.parent, ROOT, CAR, ROOT / "procedures", ROOT / "mods", ROOT / "sources",
-             ROOT / "tools", ROOT / "prompts", CAR / "plans",
+             ROOT / "tools", ROOT / "prompts", CAR / "plans", ROOT / "guides",
              ROOT / "mods" / "switch-slot-ideas"]
     return any((b / ref).exists() for b in bases)
 
@@ -77,7 +77,7 @@ def main():
         text = f.read_text(errors="replace")
         lines = text.splitlines()
         generated = f.name in SKIP_FILES
-        in_proc = rel.parts[0] == "procedures" or "plans" in rel.parts
+        in_proc = rel.parts[0] in ("procedures", "guides") or "plans" in rel.parts
         for n, line in enumerate(lines, 1):
             where = f"{rel}:{n}"
             if not generated:

@@ -1,0 +1,132 @@
+# Guides: picture-by-picture how-tos
+
+A guide is the friendly version of a procedure: it explains **how the part works and why
+each step matters**, shows it with realistic pictures and videos, and breaks the job into
+one-action steps a first-timer can follow. Anyone with this car should be able to pick it
+up cold.
+
+- Source: `guides/<job>.md` (written by hand, format below).
+- Page: `guides/<job>.html`, built by `python3 tools/guides.py`. Never edit the .html.
+- The matching `procedures/accord-2005-<job>.md` stays the **record**. A guide may only use
+  facts that are in the procedure, `specs.md` or a cited source; if they differ, the
+  procedure wins and the guide gets fixed.
+- New guide: run `/make-guide <job>`; it walks these steps.
+
+| Guide | Page | Procedure it follows |
+|---|---|---|
+| Oil and filter | `oil-change.html` | `accord-2005-oil-change.md` |
+
+## Writing rules
+
+The goal is "easy enough for a 5-year-old to follow" in **how it reads**. Kids still
+don't do car work: safety steps, torque specs and source labels never get simplified away.
+
+1. **One action per step.** If a step has "and then", split it.
+2. **Short sentences.** Under 25 words; the builder warns past that. Everyday words:
+   "loosen" not "break torque"; name a part the first time with what it does ("the drain
+   bolt, the plug at the bottom of the oil pan").
+3. **Every step gets a `Why:`.** The reason teaches the principle, so the reader can
+   handle the version of the job the guide didn't cover.
+4. **Show, don't describe.** Each tricky step gets a picture or a video moment.
+   **No hand-drawn diagrams, ever** (owner's rule, 2026-12-16): pictures are real photos
+   or realistic AI images (see "Pictures" below).
+5. **Same sourcing rules as everything else** (CLAUDE.md): every number labeled
+   VERIFIED / COMMUNITY / UNVERIFIED with its source. `tools/check.py` checks guides the
+   same way it checks procedures.
+6. **Shop method first.** A backyard trick goes in a `Tip (COMMUNITY):` box and says why
+   it works. No tricks on torque or safety-critical fasteners.
+7. Open with **How it works** (what the part does, one picture, a short quiz), then
+   **Before you start** (parts, tools, videos), **The steps**, **After the job** (log it), and **What I couldn't verify** (each
+   unverified item and the free place to check it).
+
+## Format
+
+Front matter, then Markdown. `## Heading` makes a section (and a jump link at the top);
+`### Step: <title>` makes a numbered step card with a tick box (ticks are saved on that
+phone only).
+
+```
+---
+title: Change the oil and filter
+car: 2005 Accord EX, 2.4 L 4-cylinder (K24A4), automatic
+procedure: procedures/accord-2005-oil-change.md
+time: About 1 hour (estimate)
+level: Easy
+drivable: Yes, once the new oil is in
+---
+```
+
+A paragraph starting with one of these words becomes a coloured box:
+
+| Start with | Box | Use for |
+|---|---|---|
+| `Why:` | blue | The reason for the step (every step) |
+| `Stop:` | red | Danger, or a mistake that breaks something |
+| `Check:` | green | How to tell it worked |
+| `Tip (COMMUNITY):` | yellow | Backyard trick, with why it works |
+| `Source:` | small grey | Where a step came from, when not inline |
+
+Blocks (fenced with three backticks and the block name):
+
+- **`photo`**: `file:` path from the repo root, `kind: real` or `kind: ai`, `caption:`.
+  The builder shrinks it to 1200 px and embeds it; `kind: ai` adds the "AI image: not your
+  car" badge. A `diagram` block is refused (no hand-drawn diagrams).
+- **`photo-wanted`**: `what:` the shot to take next time. Shows a dashed box, so the guide
+  gets better each time the job is done.
+- **`video`**: `id:` (the 11 characters after `v=`), `title:`, `channel:`, `watch:` what to
+  look for, optional `start:` / `end:` (`m:ss`), `note:` with the COMMUNITY label.
+- **`quiz`**: `Q:` / `A:` lines. Tap to reveal. Checks the reader understood the "how it
+  works" part.
+
+## Pictures
+
+Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.**
+
+1. **Real photos win.** The owner's own photos of this car (`sources/photos/`) are the
+   only pictures that can show where a part really is. Every guide lists the shots it
+   still needs in `photo-wanted` boxes.
+2. **Realistic AI images** fill in until then, and for things a phone can't show (inside
+   an engine, a cutaway). Saved in `guides/images/`, used with `kind: ai`. Rules, because
+   AI image generators make things up (extra bolts, wrong shapes, garbled text):
+   - Only for **general ideas** (a squashed washer, a filter's rubber ring, oil flowing),
+     never for where a part sits on this car, how many bolts there are, or any number.
+   - Ask for **no text in the image**; labels go in the caption, where they can be checked.
+   - Claude **looks at every image before using it** and rejects any that shows something
+     wrong (a washer on the wrong side, a V6 when the job is the 4-cylinder).
+   - The page marks each one "AI image: shows the idea, not your car".
+   - **How they get made (2026-12-16):** each `photo-wanted` box can carry an
+     `ai-prompt:` line; the page shows it with a Copy button. The owner pastes it into
+     any free AI image app on their phone and sends the picture to Claude, who checks it
+     and adds it (`guides/images/<job>-<thing>.jpg`, `kind: ai`). Prompts end with "No
+     text, no labels, no logos". Canva's `generate-image` (connected) failed with an
+     error three times on 2026-12-16; try it again in later chats. An image API key
+     (OpenAI, Google Gemini, Replicate) would let Claude make them directly; the owner
+     hasn't chosen one.
+   - **Claude Design route:** `prompts/claude-design-guide-polish.md` is a one-paste prompt
+     that has Claude Design make the AI images and polish the wording without touching
+     facts. Refresh its guide text at the bottom before reusing it; import rules at its top.
+
+## Videos
+
+- **They are COMMUNITY sources**: good for seeing where a part is and how it moves,
+  **never for numbers**. Prefer videos of the same generation (2003–07) and engine
+  (2.4 K24); say in `note:` when it's a V6 or a different year.
+- **Confirm the video exists** before adding it:
+  `curl -s "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json"`
+  returns its real title and channel. Copy those exactly.
+- **Claude can't watch videos.** Add `start:`/`end:` only when the owner (or a transcript)
+  gave the time; otherwise leave them out and say "Not watched by Claude" in `note:`.
+- **Videos are tap-to-open cards** that start YouTube (the app, on a phone) at `start:`
+  when given. In-page players only work when the page is served from a web address;
+  a downloaded .html file gets YouTube's "Error 153" instead (tested 2026-12-16). For a
+  copy served from a web address, `python3 tools/guides.py --players` builds the page with
+  players (don't commit that build; the cards version is the one on `main`).
+
+## Publishing: never as an artifact
+
+**Owner's rule (2026-12-16): guides are never made into claude.ai artifacts.** Don't
+publish, republish or offer to. The guide is the `guides/<job>.html` file on `main`: the
+owner opens it from the repo (download the file from GitHub and open it in a phone or
+computer browser; GitHub's own viewer shows the code, not the page). Pages hold no VIN or
+personal details, but keep them private like the rest of the repo until the "before
+going public" list in CLAUDE.md is done.

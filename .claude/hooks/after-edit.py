@@ -5,6 +5,8 @@ After an Edit/Write to a repo notes file:
   - runs tools/check.py and shows Claude every ERROR, plus any WARN on the edited file;
   - procedure, procedures/README.md or schedule.csv edited: regenerates
     procedures/checklists.html (tools/checklists.py) and reminds Claude to republish it;
+  - a guide (guides/*.md) edited: rebuilds the guide pages (tools/guides.py)
+    and shows its plain-language warnings;
   - ledger.csv or schedule.csv edited: rewrites the 500k roadmap table
     (tools/due.py roadmap --write).
 Edits made through Bash (sed, heredocs) don't trigger this; the Stop hook still runs
@@ -16,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WATCHED = ("vehicles/", "procedures/", "mods/", "INDEX.md", "CLAUDE.md", "README.md")
+WATCHED = ("vehicles/", "procedures/", "guides/", "mods/", "INDEX.md", "CLAUDE.md", "README.md")
 
 
 def run(*args):
@@ -56,6 +58,15 @@ def main():
         elif page.read_bytes() != before:
             notes.append("procedures/checklists.html regenerated (tools/checklists.py). Republish "
                          "the 'Accord Garage Checklists' artifact before the chat ends (/wrap-up step 5).")
+
+    if rel.startswith("guides/") and (rel.endswith(".md") or rel.endswith(".svg")) \
+            and not rel.endswith("README.md"):
+        code, out = run("tools/guides.py")
+        if code != 0:
+            notes.append(f"tools/guides.py FAILED:\n{out}")
+        else:
+            notes.append(f"tools/guides.py rebuilt the guide pages:\n{out}\nGuides are never "
+                         "published as artifacts (owner's rule); the .html file is the page.")
 
     if rel.endswith(("ledger.csv", "schedule.csv")):
         roadmap = ROOT / "vehicles" / "2005-accord-ex-i4-at" / "plans" / "roadmap-500k.md"

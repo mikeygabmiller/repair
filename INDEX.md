@@ -10,7 +10,7 @@ Car: 2005 Honda Accord EX-L sedan, 2.4 L K24A4, 5-speed automatic.
 | Something new is wrong (noise, light, leak, shake, smell) | `V/symptom-index.md` | `V/diagnostics.md`, `V/tsb-guide.md` |
 | An open problem (SRS, P0685, shake, ABS, ditch, USB, camera) | `V/open-issues.md` (status) | `V/diagnostics.md` (the tree) |
 | What's due / what to do next | `python3 tools/due.py` (due list + cost per mile) | `V/next-steps.md`, `V/maintenance.md` |
-| How to do a job | `procedures/README.md` (table of every procedure) | `procedures/checklists.html` (phone version), `V/specs.md` |
+| How to do a job | `procedures/README.md` (table of every procedure) | `guides/README.md` (picture-and-video guides), `procedures/checklists.html` (phone version), `V/specs.md` |
 | A torque, capacity, pressure, gap | `V/specs.md` | `V/quick-reference.md` |
 | Which fluid, fuse, bulb, tire pressure | `V/quick-reference.md` | owner's manual `sources/2005-accord-owners-manual.pdf` |
 | A part number or which brand to buy | `V/parts.md` (confirmed table, then "Catalog by system") | `mods/tools-owned.md` (what the owner has) and `mods/tools-plan.md` (what to buy) for tools |
@@ -39,11 +39,15 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 - `tools/due.py`: what's due now, cost so far and per mile; `roadmap --write` refreshes the
   500k table.
 - `tools/checklists.py`: builds `procedures/checklists.html`, the phone checklists page.
+- `tools/guides.py`: builds the picture-and-video guides (`guides/*.md` → `.html`).
 - `tools/make_test_tones.py`: makes the 400 Hz beep file for the quiet-stereo meter test.
 - `.claude/settings.json` + `.claude/hooks/`: automatic checks (session start, after each
   edit, before Claude finishes). See CLAUDE.md "Automations".
-- `.claude/skills/log-job/`, `.claude/skills/wrap-up/`: `/log-job` (record a finished job),
-  `/wrap-up` (check, commit, merge at end of chat).
+- `.claude/skills/log-job/`, `.claude/skills/wrap-up/`, `.claude/skills/make-guide/`:
+  `/log-job` (record a finished job), `/wrap-up` (check, commit, merge at end of chat),
+  `/make-guide` (build a picture-and-video how-to guide).
+- `guides/README.md`: rules and format for the how-to guides (realistic pictures only;
+  AI images in `guides/images/`).
 - `.claude/agents/source-auditor.md`: read-only reviewer for sourcing rules.
 
 **Vehicle folder (`V/`)**
