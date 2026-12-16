@@ -186,5 +186,6 @@ Aftermarket part fitment: confirm by cross-referencing the OEM part number, not 
 The long-term goal is a reliable repair assistant others could use. Before any public
 release: remove the VIN, remove copyrighted files in `sources/` (keep only the page
 citations) and the Honda factory drawings in `guides/images/*-honda-*` and the guide pages built from them, remove or scrub `sources/project-history-*.md`, remove `receipts/` and
-`sources/photos/`, remove the library link in `sources/README.md`, check `log.md` and
+`sources/photos/`, keep the credit on every `guides/images/ifixit-*` photo and publish
+the guides under CC BY-NC-SA (iFixit's license) or remove those photos, remove the library link in `sources/README.md`, check `log.md` and
 `mods/` for personal details, and rewrite git history (an early commit carries the owner's email). Until then **the repo stays private**.

@@ -66,6 +66,15 @@ note: COMMUNITY. Not watched by Claude. Search results say it uses an 18 mm wren
 
 ## The steps
 
+Source (photos): real photos from iFixit's 2003–07 Accord oil change guide, on a car with
+the same 2.4 engine (its SULEV emissions version, so your engine cover may look a little
+different) (COMMUNITY, credited under each photo). They show where things are;
+the numbers still come from Honda. Where that guide differs from Honda's manual, the
+manual wins: it pours 5 quarts (the manual says **4.4 US qt** with the filter, OM p.274),
+lets the engine cool an hour (the manual warms it up first, OM p.214), and says hand-tight
+plus 1/4 turn for the filter (the manual says follow the filter box, OM p.215). It also
+uses a 17 mm wrench on the drain bolt, which backs up the 17 mm lead above.
+
 ### Step 1: Warm it up, then park it safe
 Drive or idle the car until the engine is at normal temperature. Shut it off. Park on
 flat ground and set the parking brake.
@@ -90,11 +99,34 @@ ai-prompt: Photorealistic photo of a mid-2000s silver four-door sedan in a home 
 ```
 
 ### Step 3: Open the oil cap on top
+
+```photo
+file: guides/images/ifixit-10885-s10-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: The oil fill hole (circled, cap removed) on top of the 2.4 engine.
+```
+
 Open the hood. Twist off the oil fill cap on top of the engine.
 
 Why: Air has to get in for oil to pour out, like the second hole in a juice can.
 
 ### Step 4: Drain the old oil
+
+```photo
+file: guides/images/ifixit-10885-s11-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: Under the car: the drain bolt (circled) at the bottom of the oil pan.
+```
+
+```photo
+file: guides/images/ifixit-10885-s13-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: Drain pan under the bolt, turning it out by hand.
+```
+
 Slide the pan under the drain bolt. Loosen it with the socket, then turn it out by hand.
 Let it drain until it only drips.
 
@@ -110,6 +142,21 @@ what: The drain bolt from underneath, circled, with the socket size written on i
 ```
 
 ### Step 5: Take off the old filter
+
+```photo
+file: guides/images/ifixit-10885-s15-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: The oil filter (boxed; red in this photo), seen from under the car.
+```
+
+```photo
+file: guides/images/ifixit-10885-s16-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: The filter in place, before removal.
+```
+
 Unscrew the filter with the filter wrench (turn it left). Tip it open-end up quickly. Let
 the engine drip into the pan.
 
@@ -126,6 +173,14 @@ Why: Two rings stacked up can't seal. Forums call this the most common oil-chang
 mistake (COMMUNITY).
 
 ### Step 6: Put on the new filter
+
+```photo
+file: guides/images/ifixit-10885-s18-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: The new filter's rubber ring. The brand shown is iFixit's, not a recommendation (see Before you start).
+```
+
 Wipe the engine's filter spot clean. Smear a little clean oil on the new filter's rubber
 ring with your finger (COMMUNITY, and most filter boxes say so). Screw it on by hand.
 Tighten it the way the filter box says.
@@ -136,6 +191,14 @@ turn after the ring touches (COMMUNITY): read yours.
 Why: Oil lets the ring slide into place instead of twisting and tearing.
 
 ### Step 7: Put the drain bolt back with a new washer
+
+```photo
+file: guides/images/ifixit-10885-s17-2.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: The drain bolt going back in by hand first.
+```
+
 Put the new washer on the bolt. Turn it in by hand first. Tighten it with the torque
 wrench to **33 lbf·ft (45 N·m)** (VERIFIED: OM p.215 and Chilton, `specs.md`).
 
@@ -151,6 +214,14 @@ Why: By hand first so the threads can't cross. The torque wrench so it seals wit
 stripping the soft pan threads.
 
 ### Step 8: Pour in the new oil
+
+```photo
+file: guides/images/ifixit-10885-s20-1.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: Pouring through a funnel into the fill hole.
+```
+
 Use the funnel. Pour in **4.4 US qt** slowly (VERIFIED: OM p.274, `specs.md`). Put the
 cap back on.
 
@@ -167,6 +238,14 @@ Why: The new filter starts empty. The light goes out once the pump has filled it
 pushed oil through the engine.
 
 ### Step 10: Check the dipstick
+
+```photo
+file: guides/images/ifixit-10885-s08-2.jpg
+kind: community
+credit: iFixit guide 10885 by Shaun MacDonald, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003+2004+2005+2006+2007+Honda+Accord+Oil+and+Oil+Filter+Change/10885)
+caption: Pulling the dipstick (orange handle).
+```
+
 Shut the engine off and wait a few minutes. Pull the dipstick with the orange handle,
 wipe it, push it all the way in, pull it again. The oil should end between the upper and
 lower marks (VERIFIED: OM p.165). Never fill above the upper mark (OM p.212).
