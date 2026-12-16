@@ -126,8 +126,13 @@ def photo(f, warn):
 
 
 def photo_wanted(f):
-    return (f'<figure class="wanted"><div>Photo wanted</div>'
-            f'<figcaption>{inline(f.get("what", ""))}</figcaption></figure>')
+    prompt = ""
+    if f.get("ai-prompt"):
+        prompt = (f'<div class="aip"><b>AI image prompt</b> (paste into a free AI image app, '
+                  f'then send Claude the picture to check):<p>{html.escape(f["ai-prompt"])}</p>'
+                  f'<button type="button" class="copy">Copy prompt</button></div>')
+    return (f'<figure class="wanted"><div>Picture wanted</div>'
+            f'<figcaption>{inline(f.get("what", ""))}</figcaption>{prompt}</figure>')
 
 
 def quiz(body):
@@ -297,7 +302,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .photo img{width:100%;border-radius:10px;display:block}
 .ai{display:inline-block;background:var(--tipbg);color:var(--ink);font-weight:600;border-radius:6px;padding:2px 6px;margin-bottom:4px}
 .wanted{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center}
-.wanted div{font-weight:700;color:var(--mute)}
+.wanted>div:first-child{font-weight:700;color:var(--mute)}
+.aip{text-align:left;background:var(--card);border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+.aip p{margin:6px 0;font-style:italic}
+.copy{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);font:600 15px Barlow,system-ui,sans-serif}
 .video{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
 .vcard{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
 .play{flex:none;width:64px;height:44px;border-radius:10px;background:#d22;position:relative}
@@ -325,6 +333,11 @@ function paint(){let n=0;for(const b of boxes){b.closest('.step').classList.togg
 for(const b of boxes){b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;
  try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}paint()})}
 paint();
+for(const c of document.querySelectorAll('.copy'))c.addEventListener('click',async()=>{
+ const t=c.previousElementSibling.textContent;
+ try{await navigator.clipboard.writeText(t);c.textContent='Copied'}
+ catch(e){const r=document.createRange();r.selectNodeContents(c.previousElementSibling);
+  const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selected: copy it'}});
 }"""
 
 

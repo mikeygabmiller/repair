@@ -14,7 +14,8 @@ slippery layer that keeps metal from rubbing on metal. Without it, the parts get
 scrape, and the engine dies.
 
 ```photo-wanted
-what: AI image: cutaway of a 4-cylinder engine showing oil in the pan, the pump, the filter and the oil reaching the crankshaft. Caption: the oil goes round and round.
+what: AI image: cutaway of an engine showing the oil loop (pan, pump, filter, moving parts).
+ai-prompt: Photorealistic cutaway illustration of an inline 4-cylinder car engine, the oil pan at the bottom filled with amber motor oil, an oil pump lifting oil up through a canister oil filter on the side, and glistening oil coating the spinning crankshaft and camshaft. Clean technical studio render, white background. No text, no labels, no logos, no hands.
 ```
 
 Over time oil gets dirty and wears out, like old cooking oil. The filter holds the dirt,
@@ -82,7 +83,8 @@ from Chilton's jacking page (free with a library card) before using stands.
 Why: Ramps can't sink or tip the way a jack can, and they leave the drain bolt easy to reach.
 
 ```photo-wanted
-what: The car on ramps with chocks behind the rear wheels.
+what: Real photo of your car on ramps with chocks behind the rear wheels (AI image until then).
+ai-prompt: Photorealistic photo of a mid-2000s silver four-door sedan in a home garage with its front wheels driven up onto a pair of black plastic car ramps, yellow wheel chocks behind both rear tires, level concrete floor. No text, no labels, no logos, no hands.
 ```
 
 ### Step 3: Open the oil cap on top
@@ -112,7 +114,8 @@ Check: Look at the round spot on the engine where the filter sat. The old rubber
 not be stuck there.
 
 ```photo-wanted
-what: Real photo, next oil change: the engine's filter spot after the old filter comes off, clean, with no old rubber ring left on it.
+what: Real photo, next oil change: the engine's filter spot after the old filter comes off, with no old rubber ring left on it (AI image of a new filter until then).
+ai-prompt: Photorealistic close-up of a new car engine oil filter held upside down showing its black rubber gasket ring, with a thin film of clean amber oil wiped on the gasket. Gray workbench, soft light. No text, no labels, no logos.
 ```
 
 Why: Two rings stacked up can't seal. Forums call this the most common oil-change
@@ -135,7 +138,8 @@ wrench to **33 lbf·ft (45 N·m)** (VERIFIED: OM p.215 and Chilton, `specs.md`).
 Stop: The manual also prints 29 lbf·ft. That's the V6 number (OM p.215). Use 33 on this engine.
 
 ```photo-wanted
-what: Real photo, next oil change: the old washer (squashed) beside the new one. AI image until then: a drain bolt with a new and a squashed washer.
+what: Real photo, next oil change: the old squashed washer beside the new one (AI image until then).
+ai-prompt: Photorealistic macro photo of a car oil drain plug bolt lying on a gray workbench, a shiny new flat aluminum sealing washer next to it, and beside that a used washer that is squashed thinner and dull. Soft even light, sharp focus. No text, no labels, no logos, no hands.
 ```
 
 Why: By hand first so the threads can't cross. The torque wrench so it seals without

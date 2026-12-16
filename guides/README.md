@@ -94,8 +94,14 @@ Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.
    - Claude **looks at every image before using it** and rejects any that shows something
      wrong (a washer on the wrong side, a V6 when the job is the 4-cylinder).
    - The page marks each one "AI image: shows the idea, not your car".
-   - Generator: Canva's `generate-image` (connected). It failed with an error on
-     2026-12-16; retry in a later chat.
+   - **How they get made (2026-12-16):** each `photo-wanted` box can carry an
+     `ai-prompt:` line; the page shows it with a Copy button. The owner pastes it into
+     any free AI image app on their phone and sends the picture to Claude, who checks it
+     and adds it (`guides/images/<job>-<thing>.jpg`, `kind: ai`). Prompts end with "No
+     text, no labels, no logos". Canva's `generate-image` (connected) failed with an
+     error three times on 2026-12-16; try it again in later chats. An image API key
+     (OpenAI, Google Gemini, Replicate) would let Claude make them directly; the owner
+     hasn't chosen one.
 
 ## Videos
 
