@@ -25,7 +25,7 @@ Current procedures (by job):
 | Tire rotation | `accord-2005-tire-rotation.md` | Sourced (OM p.239, p.250) |
 | Routine checks, 10k/20k inspection, wipers, hinge lube | `accord-2005-routine-checks.md` | Sourced (OM pp.201–203, 233–235) |
 | Front brake pads and rotors | `accord-2005-front-brakes.md` | Sourced (Chilton F03 + spec table; two TENTATIVE values flagged) |
-| Drive belt inspect / replace | `accord-2005-drive-belt.md`; phone guide with pictures `accord-2005-drive-belt-guide.html` | Sourced (Honda service manual via charm.li, 2026-12-16) |
+| Drive belt inspect / replace | `accord-2005-drive-belt.md`; picture guide `../guides/drive-belt.html` | Sourced (Honda service manual via charm.li, 2026-12-16) |
 | Battery, charging, parasitic draw tests | `accord-2005-battery-charging-tests.md` | Partly sourced (charging limits from a TSX article, labeled) |
 | Front axle, wheel bearing, lower ball joint (order and check the shop job) | `accord-2005-front-axle-bearing-balljoint.md` | Shop-first; Chilton summaries; axle nut torque NOT FOUND |
 | Valve clearance | `accord-2005-valve-clearance.md` | DRAFT; exhaust spec in conflict, shop recommended |

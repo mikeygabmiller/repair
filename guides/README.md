@@ -15,6 +15,7 @@ up cold.
 | Guide | Page | Procedure it follows |
 |---|---|---|
 | Oil and filter | `oil-change.html` | `accord-2005-oil-change.md` |
+| Serpentine (drive) belt | `drive-belt.html` | `accord-2005-drive-belt.md` |
 
 ## Writing rules
 
@@ -69,7 +70,9 @@ A paragraph starting with one of these words becomes a coloured box:
 Blocks (fenced with three backticks and the block name):
 
 - **`photo`**: `file:` path from the repo root, `kind: real` or `kind: ai`, `caption:`.
-  The builder shrinks it to 1200 px and embeds it; `kind: ai` adds the "AI image: not your
+  `kind: honda` = a Honda factory service-manual drawing (added 2026-12-16 for the belt
+  guide; owner hasn't ruled yet whether factory drawings fit the "no hand-drawn diagrams"
+  rule; remove them if not). The builder shrinks it to 1200 px and embeds it; `kind: ai` adds the "AI image: not your
   car" badge. A `diagram` block is refused (no hand-drawn diagrams).
 - **`photo-wanted`**: `what:` the shot to take next time. Shows a dashed box, so the guide
   gets better each time the job is done.

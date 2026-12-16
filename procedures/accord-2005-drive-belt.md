@@ -3,7 +3,7 @@
 **Sourced from Honda's service manual (charm.li, 2026-12-16).** Factory text and drawing
 labels: `../sources/charm-2005-accord-l4-drive-belt-2026-12-16.md`. Numbers: `specs.md`
 ("From the factory service manual via Operation CHARM").
-**Phone version with pictures and checkboxes:** `accord-2005-drive-belt-guide.html`. If the
+**Picture guide with checkboxes:** `../guides/drive-belt.html` (source `../guides/drive-belt.md`). If the
 two ever disagree, this file wins.
 
 Interval: **inspect** every 30,000 mi or 2 yr (VERIFIED: OM pp.202–203). No replacement
@@ -38,8 +38,8 @@ AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 2. Battery negative off (CarParts does this, COMMUNITY; why: the alternator's output wire
    is live and a wrench can short it). Radio code is on hand.
 3. **Photograph the belt path** from above and below (COMMUNITY: CarParts). No flat
-   routing chart exists on charm.li; Claude's drawing in the HTML guide is a reading of
-   Honda's location drawing: UNVERIFIED as a routing chart. Rule from Honda's drawings:
+   routing chart exists on charm.li; the guide's pulley numbers are Claude's reading of
+   Honda's location drawing: UNVERIFIED. Rule from Honda's drawings:
    grooved pulleys (P/S, alternator, crank, A/C) ride on the ribs; smooth ones (tensioner,
    water pump) on the belt's back.
 4. Wrench on the **tensioner pulley's center bolt**, push the handle **clockwise** (Honda's
@@ -52,7 +52,7 @@ AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 5. While it's off (VERIFIED: charm.li unless marked): water pump pulley turns freely
    counterclockwise (bleed-hole weeping is normal); tensioner swings smoothly, no noise;
    tensioner pulley spins quiet; P/S and alternator pulleys don't wobble or grind
-   (COMMUNITY). Bad part found → stop, plan that job first.
+   (UNVERIFIED: common shop check). Bad part found → stop, plan that job first.
 6. Wipe oil off pulley faces: Honda says keep P/S fluid and grease off the tensioner,
    alternator, A/C, belt and pulley faces (VERIFIED: charm.li P/S pump page).
 7. New belt on in reverse order (VERIFIED: charm.li). Backyard order (COMMUNITY): bottom
