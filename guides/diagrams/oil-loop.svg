@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 430" role="img" aria-label="Oil goes in a loop: pump lifts it from the pan, through the filter, onto the moving parts, and it drips back to the pan" font-family="Barlow, system-ui, sans-serif" font-size="17" fill="currentColor">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d99a1e"/></marker></defs>
+<text x="130" y="22" text-anchor="middle" font-weight="700">Engine</text>
+<rect x="20" y="32" width="220" height="190" rx="14" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="85" cy="95" r="30" fill="none" stroke="#9aa6ac" stroke-width="9"/>
+<circle cx="175" cy="95" r="30" fill="none" stroke="#9aa6ac" stroke-width="9"/>
+<text x="130" y="152" text-anchor="middle" font-size="15">spinning metal parts</text>
+<path d="M130 160 V262" fill="none" stroke="#d99a1e" stroke-width="4" stroke-dasharray="6 7" marker-end="url(#ah)"/>
+<text x="138" y="200" font-size="15" font-weight="700">4</text><text x="152" y="200" font-size="14">drips down</text>
+<path d="M10 272 H250 L232 350 H28 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M18 300 H242 L232 350 H28 Z" fill="#d99a1e"/>
+<text x="130" y="332" text-anchor="middle" font-weight="700" fill="#2a1d00">oil pan</text>
+<rect x="44" y="280" width="50" height="18" rx="4" fill="var(--bg,#fff)" stroke="currentColor" stroke-width="2"/>
+<text x="69" y="294" text-anchor="middle" font-size="13">pump</text>
+<rect x="285" y="70" width="70" height="96" rx="12" fill="#0e6b7c"/>
+<text x="320" y="124" text-anchor="middle" fill="#fff" font-weight="700">filter</text>
+<path d="M69 280 V262 H330 V178" fill="none" stroke="#d99a1e" stroke-width="5" marker-end="url(#ah)"/>
+<path d="M285 95 H215" fill="none" stroke="#d99a1e" stroke-width="5" marker-end="url(#ah)"/>
+<text x="180" y="254" font-size="15" font-weight="700">1</text><text x="194" y="254" font-size="14">pump lifts</text>
+<text x="342" y="210" font-size="15" font-weight="700">2</text>
+<text x="250" y="86" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<text x="190" y="384" text-anchor="middle" font-size="15">1 pump lifts oil · 2 filter catches dirt</text>
+<text x="190" y="406" text-anchor="middle" font-size="15">3 oil coats the parts · 4 drips back</text>
+</svg>
