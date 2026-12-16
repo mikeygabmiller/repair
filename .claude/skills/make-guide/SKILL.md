@@ -1,6 +1,6 @@
 ---
 name: make-guide
-description: Make or update a picture-and-video how-to guide for a job on the Accord (guides/<job>.md -> guides/<job>.html artifact) - explains how the part works and why each step matters, with drawings, owner photos and vetted YouTube links, in plain words a first-timer can follow. Use when the owner asks for a guide, walkthrough, explainer or "easy instructions" for a job.
+description: Make or update a picture-and-video how-to guide for a job on the Accord (guides/<job>.md -> guides/<job>.html, never an artifact) - explains how the part works and why each step matters, with drawings, owner photos and vetted YouTube links, in plain words a first-timer can follow. Use when the owner asks for a guide, walkthrough, explainer or "easy instructions" for a job.
 argument-hint: "[job, e.g. spark plugs]"
 ---
 
@@ -45,5 +45,6 @@ python3 tools/check.py
 ```
 Fix every builder WARN (long sentence, missing Why, no pictures). Run the
 `source-auditor` agent on the guide if it has torque specs, capacities, part numbers or
-safety steps. Publish `guides/<job>.html` as a private artifact (new) or republish it
-(existing); put the link in the table in `guides/README.md`. Then `/wrap-up`.
+safety steps. Add the guide to the table in `guides/README.md`. **Never publish it as an
+artifact** (owner's rule, 2026-12-16): the .html on `main` is the deliverable. Then
+`/wrap-up`.

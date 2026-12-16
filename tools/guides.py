@@ -3,16 +3,16 @@
 
   python3 tools/guides.py                 # build every guides/*.md into guides/<name>.html
   python3 tools/guides.py oil-change      # build one
-  python3 tools/guides.py --embed         # real YouTube players (for hosting OUTSIDE claude.ai)
+  python3 tools/guides.py --players       # in-page YouTube players (only for a copy served from a web address)
   python3 tools/guides.py --check         # exit 1 if a built page is out of date
 
 The .md file is the source; the .html is generated, never edited by hand. The format and
 the writing rules are in guides/README.md.
 
-Why two video modes: a claude.ai artifact page blocks iframes from other sites, so a
-YouTube player there shows an empty box. The default build draws a video card instead:
-one tap opens the video at the right second (in the YouTube app on a phone). --embed
-writes youtube-nocookie players, for a copy hosted anywhere that allows iframes.
+Guides are never published as claude.ai artifacts (owner's rule, 2026-12-16): the page
+is the .html file in the repo. Videos are tap-to-open cards that start YouTube at the
+right second. In-page players (--players) only work when the page is served from a web
+address: opened as a file, YouTube refuses with "Error 153" (tested 2026-12-16).
 
 It also prints plain-language warnings (long sentences, steps with no "Why:", no
 pictures, videos with nothing to watch for). It can't tell whether a fact is right;
@@ -383,13 +383,13 @@ tips only, never specs; UNVERIFIED = not checked yet.</footer>
 def build(path, embed):
     warnings = []
     meta, sections = parse(path.read_text(), embed, warnings.append)
-    out = path.with_suffix(".embed.html" if embed else ".html")
+    out = path.with_suffix(".html")
     return out, page(path.stem, meta, sections, embed), warnings
 
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    embed, check = "--embed" in sys.argv, "--check" in sys.argv
+    embed, check = "--players" in sys.argv, "--check" in sys.argv
     files = sorted(p for p in GUIDES.glob("*.md") if p.name != "README.md")
     if args:
         files = [p for p in files if p.stem in args]
