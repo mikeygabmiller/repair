@@ -102,6 +102,9 @@ Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.
      error three times on 2026-12-16; try it again in later chats. An image API key
      (OpenAI, Google Gemini, Replicate) would let Claude make them directly; the owner
      hasn't chosen one.
+   - **Claude Design route:** `prompts/claude-design-guide-polish.md` is a one-paste prompt
+     that has Claude Design make the AI images and polish the wording without touching
+     facts. Refresh its guide text at the bottom before reusing it; import rules at its top.
 
 ## Videos
 
