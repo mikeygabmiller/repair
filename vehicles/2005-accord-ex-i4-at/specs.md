@@ -79,6 +79,7 @@ copied here.
 | Full fuse charts | Both boxes, every position | VERIFIED: OM pp.268–269, copied in `quick-reference.md` | 2026-11-10 |
 | Jump start ground point (4-cyl) | Booster negative to the engine grounding strap shown in the picture, not the battery negative | VERIFIED: OM p.254 | 2026-11-10 |
 | Oil pressure light after restart | Must go out within 10 s, else tow | VERIFIED: OM p.258 | 2026-11-10 |
+| Oil pressure light after an oil change | Must go out within 5 s of starting; if not, shut off and check the work (not the same case as the 10 s restart row above) | VERIFIED: OM p.215, Changing the Oil and Filter, step 7 | 2026-12-16 |
 | Towing, front wheels down | Max 50 miles, under 35 mph; engine running, D then N, engine off | VERIFIED: OM p.264 | 2026-11-10 |
 | Readiness codes after battery disconnect | At least 3 days of mixed driving; MIL on 20 s at key-on = set, 5 blinks = not set | VERIFIED: OM p.260 | 2026-11-10 |
 

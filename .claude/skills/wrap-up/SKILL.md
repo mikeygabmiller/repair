@@ -13,6 +13,7 @@ into `main` automatically. Don't ask first. Repo: `mikeygabmiller/repair`.
 python3 tools/check.py
 python3 tools/checklists.py --check
 python3 tools/due.py roadmap --check
+python3 tools/guides.py --check
 ```
 - Fix every **ERROR** (broken link, unknown complaint number).
 - Read every **WARN**: fix it, or be ready to say in one line why it's fine.
@@ -46,6 +47,11 @@ facts (CLAUDE.md: conflicting sources, show both).
 If any of `procedures/*.md`, `procedures/README.md` or `V/schedule.csv` changed:
 `python3 tools/checklists.py`, then republish with the Artifact tool:
 file `procedures/checklists.html`, url `https://claude.ai/artifact/4aED2sm2MyWmr8QqBR8YgL`.
+
+## 5b. Rebuild and republish guides (only if guides changed)
+If any of `guides/*.md` or `guides/diagrams/*` changed: `python3 tools/guides.py`, then
+republish each changed `guides/<job>.html` to its artifact (links in `guides/README.md`).
+`python3 tools/guides.py --check` must pass before merging.
 
 ## 6. Tell the owner
 One line: what merged, with the PR link (`[mikeygabmiller/repair#N](url)`).

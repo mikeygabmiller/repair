@@ -49,7 +49,8 @@ stale notes. To stop that:
 → `unmerged.py`; after Claude edits a notes file → `check.py` (plus `checklists.py` or
 `due.py roadmap --write` when procedures, `schedule.csv` or `ledger.csv` change); before
 Claude finishes → no check.py ERRORs and changes merged. Skills: `/log-job` (record a
-finished job) and `/wrap-up` (end of chat). Subagent `source-auditor`: run it on any answer
+finished job), `/wrap-up` (end of chat) and `/make-guide` (picture-and-video how-to guide,
+added 2026-12-16; rules in `guides/README.md`). Subagent `source-auditor`: run it on any answer
 or diff with torque specs, capacities, part numbers or safety-critical steps before the
 owner sees it. Edits made through Bash skip the after-edit hook, so prefer Edit/Write for
 notes files.
