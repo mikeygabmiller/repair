@@ -46,8 +46,8 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 - `.claude/skills/log-job/`, `.claude/skills/wrap-up/`, `.claude/skills/make-guide/`:
   `/log-job` (record a finished job), `/wrap-up` (check, commit, merge at end of chat),
   `/make-guide` (build a picture-and-video how-to guide).
-- `guides/README.md`: rules and format for the how-to guides; `guides/diagrams/` holds
-  their drawings.
+- `guides/README.md`: rules and format for the how-to guides (realistic pictures only;
+  AI images in `guides/images/`).
 - `.claude/agents/source-auditor.md`: read-only reviewer for sourcing rules.
 
 **Vehicle folder (`V/`)**

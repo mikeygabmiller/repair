@@ -13,9 +13,8 @@ Your engine is full of metal parts that spin thousands of times a minute. Oil is
 slippery layer that keeps metal from rubbing on metal. Without it, the parts get hot,
 scrape, and the engine dies.
 
-```diagram
-file: oil-loop.svg
-caption: The oil goes round and round. A pump lifts it from the pan, pushes it through the filter, sprays it on the moving parts, and it drips back down.
+```photo-wanted
+what: AI image: cutaway of a 4-cylinder engine showing oil in the pan, the pump, the filter and the oil reaching the crankshaft. Caption: the oil goes round and round.
 ```
 
 Over time oil gets dirty and wears out, like old cooking oil. The filter holds the dirt,
@@ -112,9 +111,8 @@ the engine drip into the pan.
 Check: Look at the round spot on the engine where the filter sat. The old rubber ring must
 not be stuck there.
 
-```diagram
-file: filter-gasket.svg
-caption: An old ring left on the engine plus the new ring means a big leak at start-up.
+```photo-wanted
+what: Real photo, next oil change: the engine's filter spot after the old filter comes off, clean, with no old rubber ring left on it.
 ```
 
 Why: Two rings stacked up can't seal. Forums call this the most common oil-change
@@ -136,9 +134,8 @@ wrench to **33 lbf·ft (45 N·m)** (VERIFIED: OM p.215 and Chilton, `specs.md`).
 
 Stop: The manual also prints 29 lbf·ft. That's the V6 number (OM p.215). Use 33 on this engine.
 
-```diagram
-file: drain-bolt.svg
-caption: The washer seals by getting squashed flat. That's why it's new every time.
+```photo-wanted
+what: Real photo, next oil change: the old washer (squashed) beside the new one. AI image until then: a drain bolt with a new and a squashed washer.
 ```
 
 Why: By hand first so the threads can't cross. The torque wrench so it seals without
@@ -165,9 +162,8 @@ Shut the engine off and wait a few minutes. Pull the dipstick with the orange ha
 wipe it, push it all the way in, pull it again. The oil should end between the upper and
 lower marks (VERIFIED: OM p.165). Never fill above the upper mark (OM p.212).
 
-```diagram
-file: dipstick.svg
-caption: Read where the wet oil stops. Between the two marks is right.
+```photo-wanted
+what: Real photo: the orange-handle dipstick tip with oil between the upper and lower marks.
 ```
 
 Why: Waiting lets the oil drain back to the pan so the stick reads true.

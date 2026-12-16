@@ -1,7 +1,7 @@
 # Guides: picture-by-picture how-tos
 
 A guide is the friendly version of a procedure: it explains **how the part works and why
-each step matters**, shows it with drawings, photos and videos, and breaks the job into
+each step matters**, shows it with realistic pictures and videos, and breaks the job into
 one-action steps a first-timer can follow. Anyone with this car should be able to pick it
 up cold.
 
@@ -27,13 +27,15 @@ don't do car work: safety steps, torque specs and source labels never get simpli
    bolt, the plug at the bottom of the oil pan").
 3. **Every step gets a `Why:`.** The reason teaches the principle, so the reader can
    handle the version of the job the guide didn't cover.
-4. **Show, don't describe.** Each tricky step gets a drawing, a photo or a video moment.
+4. **Show, don't describe.** Each tricky step gets a picture or a video moment.
+   **No hand-drawn diagrams, ever** (owner's rule, 2026-12-16): pictures are real photos
+   or realistic AI images (see "Pictures" below).
 5. **Same sourcing rules as everything else** (CLAUDE.md): every number labeled
    VERIFIED / COMMUNITY / UNVERIFIED with its source. `tools/check.py` checks guides the
    same way it checks procedures.
 6. **Shop method first.** A backyard trick goes in a `Tip (COMMUNITY):` box and says why
    it works. No tricks on torque or safety-critical fasteners.
-7. Open with **How it works** (what the part does, one diagram, a short quiz), then
+7. Open with **How it works** (what the part does, one picture, a short quiz), then
    **Before you start** (parts, tools, videos), **The steps**, **After the job** (log it), and **What I couldn't verify** (each
    unverified item and the free place to check it).
 
@@ -66,19 +68,34 @@ A paragraph starting with one of these words becomes a coloured box:
 
 Blocks (fenced with three backticks and the block name):
 
-- **`diagram`**: `file:` an SVG in `guides/diagrams/`, `caption:`. Drawn by Claude as a
-  *schematic* ("how it works"), marked "Drawing, not to scale." on the page. A diagram
-  never claims where a part sits on this car unless a source or an owner photo shows it.
-  Draw phone-first: viewBox about 380 wide, stacked panels, text 14 px or more, colours
-  that read on light and dark (fixed fills, `currentColor` for lines and text).
-- **`photo`**: `file:` path from the repo root (owner's photos live in
-  `sources/photos/`), `caption:`. The builder shrinks it to 1200 px and embeds it.
+- **`photo`**: `file:` path from the repo root, `kind: real` or `kind: ai`, `caption:`.
+  The builder shrinks it to 1200 px and embeds it; `kind: ai` adds the "AI image: not your
+  car" badge. A `diagram` block is refused (no hand-drawn diagrams).
 - **`photo-wanted`**: `what:` the shot to take next time. Shows a dashed box, so the guide
   gets better each time the job is done.
 - **`video`**: `id:` (the 11 characters after `v=`), `title:`, `channel:`, `watch:` what to
   look for, optional `start:` / `end:` (`m:ss`), `note:` with the COMMUNITY label.
 - **`quiz`**: `Q:` / `A:` lines. Tap to reveal. Checks the reader understood the "how it
   works" part.
+
+## Pictures
+
+Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.**
+
+1. **Real photos win.** The owner's own photos of this car (`sources/photos/`) are the
+   only pictures that can show where a part really is. Every guide lists the shots it
+   still needs in `photo-wanted` boxes.
+2. **Realistic AI images** fill in until then, and for things a phone can't show (inside
+   an engine, a cutaway). Saved in `guides/images/`, used with `kind: ai`. Rules, because
+   AI image generators make things up (extra bolts, wrong shapes, garbled text):
+   - Only for **general ideas** (a squashed washer, a filter's rubber ring, oil flowing),
+     never for where a part sits on this car, how many bolts there are, or any number.
+   - Ask for **no text in the image**; labels go in the caption, where they can be checked.
+   - Claude **looks at every image before using it** and rejects any that shows something
+     wrong (a washer on the wrong side, a V6 when the job is the 4-cylinder).
+   - The page marks each one "AI image: shows the idea, not your car".
+   - Generator: Canva's `generate-image` (connected). It failed with an error on
+     2026-12-16; retry in a later chat.
 
 ## Videos
 

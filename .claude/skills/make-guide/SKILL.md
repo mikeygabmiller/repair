@@ -1,6 +1,6 @@
 ---
 name: make-guide
-description: Make or update a picture-and-video how-to guide for a job on the Accord (guides/<job>.md -> guides/<job>.html, never an artifact) - explains how the part works and why each step matters, with drawings, owner photos and vetted YouTube links, in plain words a first-timer can follow. Use when the owner asks for a guide, walkthrough, explainer or "easy instructions" for a job.
+description: Make or update a picture-and-video how-to guide for a job on the Accord (guides/<job>.md -> guides/<job>.html, never an artifact) - explains how the part works and why each step matters, with real photos, realistic AI images (never hand-drawn diagrams) and vetted YouTube links, in plain words a first-timer can follow. Use when the owner asks for a guide, walkthrough, explainer or "easy instructions" for a job.
 argument-hint: "[job, e.g. spark plugs]"
 ---
 
@@ -20,7 +20,7 @@ Job: $ARGUMENTS. Rules and format: `guides/README.md` (read it first). Worked ex
 
 ## 2. Teach the "how it works"
 One short section: what the part does, what wears out, what goes wrong if it's skipped.
-One diagram and a 2–4 question quiz. General principles only; no claim about where a
+One picture and a 2–4 question quiz. General principles only; no claim about where a
 part sits on this car unless a source or owner photo shows it.
 
 ## 3. Steps
@@ -30,8 +30,10 @@ work (none on torque or safety-critical fasteners). Say how long and whether the
 drivable during the job.
 
 ## 4. Pictures
-- Diagrams: SVG in `guides/diagrams/`, phone-first (viewBox ~380 wide, text >= 14 px,
-  works in light and dark). Look at the built page at 400 px wide in both themes.
+- **Never hand-drawn diagrams** (owner's rule, 2026-12-16). Realistic AI images for
+  general ideas only, no text in the image, looked at before use, saved in
+  `guides/images/`, `kind: ai` (rules: `guides/README.md`, "Pictures"). Look at the built
+  page at 400 px wide.
 - Owner photos in `sources/photos/` that show this job → `photo` blocks. Missing shots →
   `photo-wanted` blocks (and the shot list goes in `V/owner-checklist.md`).
 - Videos: search YouTube for 2003–07 Accord 2.4 videos of the job, confirm each with

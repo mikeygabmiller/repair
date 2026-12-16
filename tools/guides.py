@@ -27,7 +27,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GUIDES = ROOT / "guides"
-DIAGRAMS = GUIDES / "diagrams"
 LONG_SENTENCE = 25  # words; a first-timer reads one action per short sentence
 
 TAGS = [("OFFICIAL RECORD", "v"), ("UNVERIFIED", "u"), ("VERIFIED", "v"), ("COMMUNITY", "c"),
@@ -100,17 +99,6 @@ def video(f, embed, warn):
             f'<span class="play" aria-hidden="true"></span>{meta}</a>{lines}</figure>')
 
 
-def diagram(f, warn):
-    path = DIAGRAMS / f.get("file", "")
-    if not path.is_file():
-        warn(f"diagram {f.get('file')} not found in guides/diagrams/")
-        return ""
-    svg = path.read_text()
-    svg = re.sub(r"<\?xml.*?\?>", "", svg).strip()
-    cap = f.get("caption", "")
-    return (f'<figure class="diagram">{svg}<figcaption>{inline(cap)}'
-            f' <span class="dnote">Drawing, not to scale.</span></figcaption></figure>')
-
 
 def photo(f, warn):
     path = ROOT / f.get("file", "")
@@ -127,8 +115,14 @@ def photo(f, warn):
     except ImportError:
         data = path.read_bytes()
     uri = "data:image/jpeg;base64," + base64.b64encode(data).decode()
+    badge = ""
+    if f.get("kind", "").lower() == "ai":
+        badge = ('<span class="ai">AI image: shows the idea, not your car. Never a source for '
+                 'where a part is or any number.</span> ')
+    elif f.get("kind", "").lower() != "real":
+        warn(f"photo {f.get('file')}: add 'kind: real' (owner's photo) or 'kind: ai'")
     return (f'<figure class="photo"><img src="{uri}" alt="{html.escape(f.get("caption", ""))}">'
-            f'<figcaption>{inline(f.get("caption", ""))}</figcaption></figure>')
+            f'<figcaption>{badge}{inline(f.get("caption", ""))}</figcaption></figure>')
 
 
 def photo_wanted(f):
@@ -210,8 +204,8 @@ def parse(md, embed, warn):
                 cur["html"] += video(f, embed, warn)
                 stats["pictures"] += 1
             elif typ == "diagram":
-                cur["html"] += diagram(f, warn)
-                stats["pictures"] += 1
+                warn("hand-drawn diagrams are not used (owner's rule, 2026-12-16): "
+                     "use a real photo or an AI image (photo block, kind: ai)")
             elif typ == "photo":
                 cur["html"] += photo(f, warn)
                 stats["pictures"] += 1
@@ -254,7 +248,7 @@ def parse(md, embed, warn):
         i += 1
     flush()
     if stats["pictures"] == 0:
-        warn("no diagram, photo or video at all")
+        warn("no photo or video at all")
     if stats["steps"] and stats["why"] < stats["steps"] // 2:
         warn(f"only {stats['why']} 'Why:' boxes for {stats['steps']} steps; explain the reason")
     return meta, sections
@@ -298,10 +292,10 @@ h3{font:700 21px/1.2 Barlow,system-ui,sans-serif;margin:24px 0 8px}
 .co.tip{background:var(--tipbg)}
 .co.src{color:var(--mute);font-size:14px;padding:2px 0;background:none}
 figure{margin:14px 0}
-.diagram svg{width:100%;height:auto;display:block;color:var(--ink)}
 figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .dnote{opacity:.8;font-style:italic}
 .photo img{width:100%;border-radius:10px;display:block}
+.ai{display:inline-block;background:var(--tipbg);color:var(--ink);font-weight:600;border-radius:6px;padding:2px 6px;margin-bottom:4px}
 .wanted{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center}
 .wanted div{font-weight:700;color:var(--mute)}
 .video{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
@@ -353,7 +347,7 @@ def page(slug, meta, sections, embed):
         else:
             body += s["html"]
     search = (f"A picture-by-picture how-to guide: {title}. Numbered step cards you tick off, "
-              f"drawings that show how the parts work, and links to how-to videos with the "
+              f"pictures that show how the parts work, and links to how-to videos with the "
               f"part to watch. Like a repair manual written for a first-timer.")
     proc = meta.get("procedure", "")
     foot = (f"Built by tools/guides.py from guides/{slug}.md. The full procedure "
