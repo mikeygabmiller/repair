@@ -286,7 +286,9 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
 - **Next:** (1) engine off: is the strand attached to the belt (not twine caught in it)?
   Check every rib seated on every pulley, tensioner indicator, wobble in the PS pulley and
   idler/tensioner pulleys. (2) Wipe the pump clean, check PS fluid level, look again in a
-  week. (3) Replace the belt (part number still a lead: confirm by VIN, `parts.md`).
+  week. (3) Replace the belt: Honda 38920-RAA-A03 (confirm by VIN, `parts.md`). Step-by-step
+  phone guide with Honda's own checks for steps (1) and the pulleys:
+  `../../procedures/accord-2005-drive-belt-guide.html` (2026-12-16).
 
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,

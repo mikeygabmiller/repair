@@ -73,7 +73,7 @@ the library card → 2005 Honda Accord, **2.4L 4-cyl** (not the V6) → automati
 - [ ] 36. Throttle body cleaning procedure and any idle relearn afterward
 - [ ] 37. Idle relearn after a battery disconnect
 - [ ] 38. Engine trouble code chart (P0507 and others)
-- [ ] 39. (Pack F: replacement article is V6-only for 2005) Drive belt: auto-tensioner indicator range, belt routing diagram
+- [ ] 39. (Pack F: replacement article is V6-only for 2005) Drive belt: auto-tensioner indicator range, belt routing diagram. **Partly found 2026-12-16 on charm.li** (`../../sources/charm-2005-accord-l4-drive-belt-2026-12-16.md`): indicator range drawing, location drawing, steps and torques. Still missing: a flat routing chart and the third auto-tensioner bolt's torque.
 - [ ] 40. Coolant bleeding procedure, radiator cap pressure, thermostat opening temperature
 - [ ] 41. PCV valve location and test
 

@@ -67,7 +67,7 @@ Ask for the part number **for this VIN** and the price of each:
       washer number (90471-PX4-000?)
 - [ ] Front brake pad set number; which front rotor (45251-TA0-A02 or 45251-TA5-A00)
 - [ ] Front hub bearing (44300-TR4-A51?) and front hub (44600-SDA-A00?)
-- [ ] Serpentine belt (31110-RAA-A02?)
+- [ ] Serpentine belt by VIN: 38920-RAA-A03? (not 31110-RAA-A02: that's the DX belt)
 - [ ] Type 2 coolant premixed (OL999-9001?) and M-77 paste (08798-9010?)
 - [ ] **Trim by VIN: EX or EX-L?** (`profile.md` conflict)
 Answers → `parts.md` "Confirmed" table.
