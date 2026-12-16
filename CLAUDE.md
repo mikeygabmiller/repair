@@ -50,7 +50,8 @@ stale notes. To stop that:
 `due.py roadmap --write` when procedures, `schedule.csv` or `ledger.csv` change); before
 Claude finishes → no check.py ERRORs and changes merged. Skills: `/log-job` (record a
 finished job), `/wrap-up` (end of chat) and `/make-guide` (picture-and-video how-to guide,
-added 2026-12-16; rules in `guides/README.md`). Subagent `source-auditor`: run it on any answer
+added 2026-12-16; rules in `guides/README.md`; **never make a guide an artifact**, owner
+2026-12-16: the .html file on `main` is the page). Subagent `source-auditor`: run it on any answer
 or diff with torque specs, capacities, part numbers or safety-critical steps before the
 owner sees it. Edits made through Bash skip the after-edit hook, so prefer Edit/Write for
 notes files.

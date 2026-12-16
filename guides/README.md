@@ -12,9 +12,9 @@ up cold.
   procedure wins and the guide gets fixed.
 - New guide: run `/make-guide <job>`; it walks these steps.
 
-| Guide | Page | Procedure it follows | Artifact |
-|---|---|---|---|
-| Oil and filter | `oil-change.html` | `accord-2005-oil-change.md` | <https://claude.ai/artifact/BU33zhSj4hejHk2X5K9W6w> |
+| Guide | Page | Procedure it follows |
+|---|---|---|
+| Oil and filter | `oil-change.html` | `accord-2005-oil-change.md` |
 
 ## Writing rules
 
@@ -90,15 +90,17 @@ Blocks (fenced with three backticks and the block name):
   returns its real title and channel. Copy those exactly.
 - **Claude can't watch videos.** Add `start:`/`end:` only when the owner (or a transcript)
   gave the time; otherwise leave them out and say "Not watched by Claude" in `note:`.
-- **Why the page shows a card, not a player:** claude.ai artifact pages block players
-  from other sites, so an embedded YouTube player would be a blank box. The card opens
-  the video at the right second (the YouTube app on a phone). For a copy hosted somewhere
-  that allows players, `python3 tools/guides.py --embed` writes `<job>.embed.html` with
-  real in-page players.
+- **Videos are tap-to-open cards** that start YouTube (the app, on a phone) at `start:`
+  when given. In-page players only work when the page is served from a web address;
+  a downloaded .html file gets YouTube's "Error 153" instead (tested 2026-12-16). For a
+  copy served from a web address, `python3 tools/guides.py --players` builds the page with
+  players (don't commit that build; the cards version is the one on `main`).
 
-## Publishing
+## Publishing: never as an artifact
 
-Each guide is published as its own private artifact from `guides/<job>.html` and its
-link goes in the table above. Republish when the guide changes. Pages hold no VIN or
-personal details, but keep them private like the rest of the repo until the
-"before going public" list in CLAUDE.md is done.
+**Owner's rule (2026-12-16): guides are never made into claude.ai artifacts.** Don't
+publish, republish or offer to. The guide is the `guides/<job>.html` file on `main`: the
+owner opens it from the repo (download the file from GitHub and open it in a phone or
+computer browser; GitHub's own viewer shows the code, not the page). Pages hold no VIN or
+personal details, but keep them private like the rest of the repo until the "before
+going public" list in CLAUDE.md is done.

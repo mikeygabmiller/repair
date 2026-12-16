@@ -65,8 +65,8 @@ def main():
         if code != 0:
             notes.append(f"tools/guides.py FAILED:\n{out}")
         else:
-            notes.append(f"tools/guides.py rebuilt the guide pages:\n{out}\nRepublish any guide "
-                         "artifact that changed before the chat ends (/wrap-up).")
+            notes.append(f"tools/guides.py rebuilt the guide pages:\n{out}\nGuides are never "
+                         "published as artifacts (owner's rule); the .html file is the page.")
 
     if rel.endswith(("ledger.csv", "schedule.csv")):
         roadmap = ROOT / "vehicles" / "2005-accord-ex-i4-at" / "plans" / "roadmap-500k.md"
