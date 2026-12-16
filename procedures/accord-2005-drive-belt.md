@@ -1,41 +1,79 @@
-# Drive (serpentine) belt: inspect, and replace if needed. 2005 Accord EX-L 2.4 L
+# Drive (serpentine) belt: inspect and replace. 2005 Accord EX-L 2.4 L
 
-**Inspection is sourced; replacement is DRAFT.** Chilton's 2005 belt replacement article is
-V6-only (pack F07); no 2.4 L routing diagram or tensioner range has been pulled yet.
+**Sourced from Honda's service manual (charm.li, 2026-12-16).** Factory text and drawing
+labels: `../sources/charm-2005-accord-l4-drive-belt-2026-12-16.md`. Numbers: `specs.md`
+("From the factory service manual via Operation CHARM").
+**Picture guide with checkboxes:** `../guides/drive-belt.html` (source `../guides/drive-belt.md`). If the
+two ever disagree, this file wins.
 
-Interval: **inspect** every 30,000 mi or 2 yr (VERIFIED: OM p.203). Status: no record →
-inspect now (`maintenance.md`). No replacement interval is listed: replace on condition.
-Time: inspect 10 min; replace ~30–45 min (estimate). Car undrivable only during a
-replacement.
+Interval: **inspect** every 30,000 mi or 2 yr (VERIFIED: OM pp.202–203). No replacement
+interval: replace when Honda's checks fail (VERIFIED: charm.li). Status: owner's belt is
+fraying at the P/S pulley → replace (`open-issues.md` item 13).
+Time: ~1 h, allow 2 the first time (estimate; iFixit 30 min–1 h, CarParts 80 min,
+COMMUNITY). Car is undrivable only while the belt is off, but a bad pulley found on the way
+can park it: do it on a day off.
 
-## Inspect (engine OFF, key out)
-1. Find the belt at the end of the engine with the pulleys (alternator, A/C, power steering).
-2. Look at the ribbed side with a flashlight, turning nothing by hand near the fan:
-   - cracks across the ribs (several per inch = replace: COMMUNITY rule of thumb),
-   - chunks missing, fraying edges, shiny/glazed sides, oil or coolant on it.
-3. Auto-tensioner: there are usually wear-indicator marks on the tensioner (COMMUNITY:
-   common on Honda K-series); the arrow outside the marked range = belt stretched, replace.
-   The 2.4 L range itself: **not found** (Chilton checklist 39).
-4. Engine running: squeal at start-up or when turning the wheel = slipping belt or a weak
-   tensioner. A chirp that a quick spray of water silences for a moment = belt alignment/condition
-   (COMMUNITY test).
+## Part
+**Honda 38920-RAA-A03** "Belt, Compressor" (supersedes -A01, -A02, -505), listed for the
+2005 Accord 4-door EX-L KA 5AT (Tier 3: HondaPartsNow catalog, 2026-12-16). Alternative:
+Gates K070701 (COMMUNITY listing cross-ref). **Not** 31110-RAA-A02/-A03: listed only for
+the 2003–05 4-door DX (and 2003–04 Element). See `parts.md`.
 
-## Replace (DRAFT, UNVERIFIED for the 2.4 L)
-- Part: Gates **K070701** (7-rib, ~70.1 in) is the current lead; see `parts.md`. Gates K060475
-  from past chats is likely wrong. **UNVERIFIED**: confirm by VIN and rib count, `parts.md`.
-- **Photograph the belt routing before removing it** (no 2.4 L diagram in the repo; there
-  is usually a routing sticker under the hood, Tier 1).
-- Relieve tension by turning the auto-tensioner with a long-handle wrench/breaker bar on its
-  bolt (Chilton's V6 article names a belt tension release tool, Snap-on YA9317 or
-  equivalent); slip the belt off a smooth pulley; release slowly.
-- New belt around all pulleys per the photo, tensioner back, belt last onto a smooth
-  pulley. Check every rib sits in its groove.
-- Run and listen.
+## Tools
+Long wrench on the tensioner pulley bolt: free parts-store loaner belt tool kit
+(COMMUNITY, call first), or a 14 mm socket on a breaker bar. Bolt size 14 mm (COMMUNITY:
+CarParts, iFixit; one 1A Auto video used 15 mm, so bring both). Honda's tool page lists
+AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 
-**Backyard tool (COMMUNITY):** a serpentine belt tool set (long thin bar + sockets) is a
-common parts-store loaner. Why: space at the tensioner is tight and a normal ratchet won't
-swing.
+## Inspect (Honda's checks, engine off unless stated)
+1. Belt cracked or damaged → replace (VERIFIED: charm.li).
+2. Auto-tensioner indicator outside the standard range B → replace the belt (VERIFIED:
+   charm.li drawing; the range is drawn, no mm value).
+3. Indicator moves between engine-off and engine-running → replace the auto-tensioner
+   (VERIFIED: charm.li). Hands clear of the belt while running.
+4. Abnormal noise from the tensioner pulley → replace the pulley (VERIFIED: charm.li).
 
-## Still needed from Chilton (library)
-2.4 L belt routing diagram, tensioner indicator range, replacement steps (2006–07 Accord
-2.4 L article, labeled as such).
+## Replace
+1. Park, P, brake, engine cold, key out. Do Inspect 3–4 first (they need the old belt on).
+2. Battery negative off (CarParts does this, COMMUNITY; why: the alternator's output wire
+   is live and a wrench can short it). Radio code is on hand.
+3. **Photograph the belt path** from above and below (COMMUNITY: CarParts). No flat
+   routing chart exists on charm.li; the guide's pulley numbers are Claude's reading of
+   Honda's location drawing: UNVERIFIED. Rule from Honda's drawings:
+   grooved pulleys (P/S, alternator, crank, A/C) ride on the ribs; smooth ones (tensioner,
+   water pump) on the belt's back.
+4. Wrench on the **tensioner pulley's center bolt**, push the handle **clockwise** (Honda's
+   arrow, VERIFIED: charm.li drawing; CarParts agrees). Slip the belt off, let the
+   tensioner back slowly. Clockwise tightens that bolt, so the push can't unscrew it.
+   Optional, to see the bottom pulleys: passenger front wheel off. Loosen lugs 1/2 turn on
+   the ground, raise at the jacking point nearest the tire (OM p.248), **jack stand** under a
+   solid point (stand points UNVERIFIED; never under a car on the jack alone, OM p.247).
+   Refit: lugs **80 lbf·ft (108 N·m)** crisscross, wheel on the ground (VERIFIED: OM p.250).
+5. While it's off (VERIFIED: charm.li unless marked): water pump pulley turns freely
+   counterclockwise (bleed-hole weeping is normal); tensioner swings smoothly, no noise;
+   tensioner pulley spins quiet; P/S and alternator pulleys don't wobble or grind
+   (UNVERIFIED: common shop check). Bad part found → stop, plan that job first.
+6. Wipe oil off pulley faces: Honda says keep P/S fluid and grease off the tensioner,
+   alternator, A/C, belt and pulley faces (VERIFIED: charm.li P/S pump page).
+7. New belt on in reverse order (VERIFIED: charm.li). Backyard order (COMMUNITY): bottom
+   pulleys first, an easy top pulley last while pushing the tensioner.
+8. Every rib in every groove (VERIFIED: charm.li "properly positioned"). Indicator inside
+   range B with the new belt.
+9. Battery on, start, watch: indicator steady, no squeal, battery light off.
+10. Resets: radio code; driver's window AUTO (VERIFIED: OM p.96, steps in `specs.md`).
+11. Log it: `log.md` + `ledger.csv` with the odometer.
+
+## Related jobs (only if a check fails)
+- **Tensioner pulley:** bolt **56 N·m (41 lbf·ft)** (VERIFIED: charm.li drawing 746221782).
+  Part number not looked up.
+- **Auto-tensioner:** Honda removes the P/S pump first, hoses still connected. P/S pump
+  bolts **22 N·m (16 lbf·ft)**; tensioner: two of three bolts **22 N·m (16 lbf·ft)**, the
+  third has no value on the page (VERIFIED: charm.li drawings). 1A Auto video: 33 ft-lb top
+  bolt, 16 bottom (COMMUNITY): the 33 is unverified; get it from the library Chilton/ALLDATA.
+- **Water pump:** bolts **12 N·m (8.7 lbf·ft)** (VERIFIED: charm.li drawing, label on one
+  bolt). Coolant job (Honda Type 2): plan separately.
+
+## Still unverified
+- Routing as a flat chart (use your own photos); tensioner bolt size (14 vs 15 mm); third
+  auto-tensioner bolt torque; jack stand points if the wheel comes off; battery clamp nut
+  size; aftermarket belt fitment (confirm the cross-reference to 38920-RAA-A03 at the counter).

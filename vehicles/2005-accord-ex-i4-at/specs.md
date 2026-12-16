@@ -259,6 +259,25 @@ source agrees.
 | Valve clearance | Labeled "cold" in the K24A4 tune-up row | Same row, "no cold label printed" | Unsettled (see the valve clearance conflict above) |
 | ATF total (dry) | Chilton overhaul figure 7.0 L (7.4 US qt), article mixes engines | — | **OM p.274: 6.9 US qt (6.5 L)** for the 4-cylinder. Only matters for a rebuild |
 
+## From the factory service manual via Operation CHARM (drive belt, 2026-12-16)
+
+Source: Honda service manual text and drawings for "2005 Accord L4-2.4L" on charm.li
+(Operation CHARM), read by Claude 2026-12-16. Page list and quotes:
+`sources/charm-2005-accord-l4-drive-belt-2026-12-16.md`. Claude read the drawings'
+labels directly; the drawing number is given for each.
+
+| Item | Value | Source | Checked |
+|---|---|---|---|
+| Drive belt replace rule | Cracked or damaged, or auto-tensioner indicator outside its standard range: replace. No mileage interval | VERIFIED: charm.li Drive Belt › Testing and Inspection | 2026-12-16 |
+| Auto-tensioner spring torque (bench test, indicator at center mark) | 32.5–39.7 N·m (23.9–29.3 lbf·ft) | VERIFIED: charm.li Drive Belt Tensioner › Testing and Inspection | 2026-12-16 |
+| Tensioner pulley bolt | 56 N·m (41 lbf·ft) | VERIFIED: charm.li Tensioner Pulley Replacement, drawing 746221782 | 2026-12-16 |
+| Auto-tensioner mounting bolts, 8 × 1.25 mm (2 of 3) | 22 N·m (16 lbf·ft) | VERIFIED: charm.li Auto-Tensioner Replacement, drawing 746149613 (label arrows point at 2 bolts; the 3rd bolt has no value on the page) | 2026-12-16 |
+| Power steering pump mounting bolts (2) | 22 N·m (16 lbf·ft) | VERIFIED: charm.li P/S Pump Removal and Installation, drawing 1050214199 | 2026-12-16 |
+| Power steering outlet fitting bolts, 6 × 1.0 mm | 11 N·m (8 lbf·ft) | VERIFIED: same drawing 1050214199 | 2026-12-16 |
+| Water pump bolts, 6 × 1.0 mm | 12 N·m (8.7 lbf·ft) | VERIFIED: charm.li Water Pump, drawing 765075152 (label arrow points at 1 of the bolts drawn; confirm the rest in the library manual) | 2026-12-16 |
+| Water pump check | Belt off, turn pulley counterclockwise, must turn freely; slight weeping from bleed holes is normal | VERIFIED: charm.li Water Pump › Testing and Inspection | 2026-12-16 |
+| Driver's window AUTO reset after battery disconnect | Engine on; hold switch down until fully open, pull and hold until closed, then 1–2 s more | VERIFIED: OM p.96 (read from the PDF) | 2026-12-16 |
+
 ## Not in the owner's manual, still unverified
 
 | Item | Free source |

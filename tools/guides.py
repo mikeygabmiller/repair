@@ -119,8 +119,12 @@ def photo(f, warn):
     if f.get("kind", "").lower() == "ai":
         badge = ('<span class="ai">AI image: shows the idea, not your car. Never a source for '
                  'where a part is or any number.</span> ')
+    elif f.get("kind", "").lower() == "honda":
+        badge = ('<span class="ai">Honda factory drawing (service manual): this engine. '
+                 'Marks and labels in color added by Claude.</span> ')
     elif f.get("kind", "").lower() != "real":
-        warn(f"photo {f.get('file')}: add 'kind: real' (owner's photo) or 'kind: ai'")
+        warn(f"photo {f.get('file')}: add 'kind: real' (owner's photo), 'kind: ai' or "
+             "'kind: honda' (factory service manual drawing)")
     return (f'<figure class="photo"><img src="{uri}" alt="{html.escape(f.get("caption", ""))}">'
             f'<figcaption>{badge}{inline(f.get("caption", ""))}</figcaption></figure>')
 
