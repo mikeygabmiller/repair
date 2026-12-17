@@ -246,6 +246,7 @@ fast-poll only throttle/vacuum/speed; expected 4–8 updates/s for those (UNVERI
 will show a live updates-per-second readout). Next: owner picks a style, then it goes into the app.
 Owner passed on all 6 v3 styles; brief for round 2: black, mph in the middle, glanceable,
 modern-retro dials + digital. Round 2: `obd-designs-v4/README.md`.
+Owner liked v4 #5 Drum and #6 Nixie and asked for more versions: `obd-designs-v5/README.md`.
 
 ## Open
 - Tablet model, Android version, price (ledger row). Whether the power socket goes off with the key
