@@ -57,6 +57,12 @@ drivable: Yes, once the new oil is in
 ---
 ```
 
+Long jobs: group the steps under `## Part N: <what>` headings (step numbers keep counting)
+and open with a short "at a glance" list linking each part. A jump link inside the page is
+`[text](#heading-id)`: the id is the heading in lower case with every run of other
+characters turned into `-` (`## Part 2: Take the old belt off` → `#part-2-take-the-old-belt-off`).
+Example: `drive-belt.md`.
+
 A paragraph starting with one of these words becomes a coloured box:
 
 | Start with | Box | Use for |
@@ -100,7 +106,11 @@ Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.
    `guides/images/ifixit-<id>-<step>.jpg`. Check the photo shows the **2.4 engine** (the
    cover reads "i-VTEC 2.4 DOHC"), not the V6, and skip photos showing a license plate or
    a person's face. Their text is COMMUNITY: where it differs from Honda, say so and
-   Honda wins.
+   Honda wins. Guides by **eCuration** for this car (belt 95160, tensioner 94433, power
+   steering pump 94512, water pump 94517) are video-only: no step photos, and the cover is
+   a still from NutzAboutBolts' YouTube video. Credit both if one is used (2026-12-17).
+   Other 2003–07 Accord guides with real step photos: battery 50436 (engine bay overview,
+   battery clamps), oil change 10885.
    **YouTube can't be used this way:** this server is blocked from downloading videos
    ("confirm you're not a bot", tested 2026-12-16), and the only stills it serves are 3
    random low-resolution frames per video.
