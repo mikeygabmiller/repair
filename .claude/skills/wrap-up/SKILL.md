@@ -1,6 +1,6 @@
 ---
 name: wrap-up
-description: End-of-chat routine for the repair repo - check, commit, push, open PR, mark ready, merge into main with a merge commit, republish the checklists artifact if needed. Use at the end of any chat that changed repo files (owner's standing rule, no need to ask).
+description: End-of-chat routine for the repair repo - check, commit, push, open PR, mark ready, merge into main with a merge commit, rebuild the checklists page if needed (never an artifact). Use at the end of any chat that changed repo files (owner's standing rule, no need to ask).
 ---
 
 # Wrap up the chat
@@ -45,8 +45,8 @@ facts (CLAUDE.md: conflicting sources, show both).
 
 ## 5. Republish the checklists page (only if procedures changed)
 If any of `procedures/*.md`, `procedures/README.md` or `V/schedule.csv` changed:
-`python3 tools/checklists.py`, then republish with the Artifact tool:
-file `procedures/checklists.html`, url `https://claude.ai/artifact/4aED2sm2MyWmr8QqBR8YgL`.
+`python3 tools/checklists.py`. Don't republish it as an artifact: the owner can't view
+artifacts (owner's rule, 2026-12-17); `procedures/checklists.html` on `main` is the page.
 
 ## 5b. Rebuild guides (only if guides changed)
 If any of `guides/*.md` or `guides/images/*` changed: `python3 tools/guides.py`.

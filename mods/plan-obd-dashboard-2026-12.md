@@ -237,6 +237,14 @@ updates are manual, and the signing key must never be lost.
 First-day checks on the tablet: install, pick the Vgate, engine codes vs MADDOX, whether the
 screen wakes when the car powers the tablet, whether the power socket goes off with the key.
 
+## Main screen contents and designs v3 (owner, 2026-12-17)
+Light row: generic OBD on this K-Line car gives only the check-engine status; high beams,
+signals, doors, belts, oil pressure etc. are not reachable without tapping cluster wires
+(possible later add-on). Owner approved Claude's pick plus a big digital speed; details and the
+6 style mockups in `obd-designs-v3/README.md`. Update speed: K-Line, one reading at a time;
+fast-poll only throttle/vacuum/speed; expected 4–8 updates/s for those (UNVERIFIED: the app
+will show a live updates-per-second readout). Next: owner picks a style, then it goes into the app.
+
 ## Open
 - Tablet model, Android version, price (ledger row). Whether the power socket goes off with the key
   (the app's car-on/car-off logic depends on it).
