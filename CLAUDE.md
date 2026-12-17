@@ -57,6 +57,10 @@ or diff with torque specs, capacities, part numbers or safety-critical steps bef
 owner sees it. Edits made through Bash skip the after-edit hook, so prefer Edit/Write for
 notes files.
 
+**No artifacts, ever (owner, 2026-12-17: "NEVER MAKE ARTIFACTS I CANT VIEW THEM").** The owner
+can't view Claude artifacts. Mockups and visual work: render PNGs (Playwright) and send them
+with SendUserFile; the source .html lives in the repo. Applies to everything, not just guides.
+
 ## Answering a question
 
 1. **Pin the vehicle.** Use the vehicle folder. If the question could differ by engine,
@@ -155,8 +159,8 @@ Aftermarket part fitment: confirm by cross-referencing the OEM part number, not 
 - "What's due?" or "what has the car cost?": run `python3 tools/due.py` (add `--odo N` with
   the owner's reading). It only does arithmetic on `schedule.csv` and `ledger.csv`.
 - After changing any procedure, `schedule.csv` or `procedures/README.md`, run
-  `python3 tools/checklists.py` and republish the "Accord Garage Checklists" artifact
-  (Artifact tool, file `procedures/checklists.html`, `url` https://claude.ai/artifact/4aED2sm2MyWmr8QqBR8YgL; private).
+  `python3 tools/checklists.py`; `procedures/checklists.html` on `main` is the page. Don't
+  republish the old "Accord Garage Checklists" artifact (no artifacts rule, below).
 - **Mileage:** when the owner reports a job, inspection or symptom without the odometer
   reading, ask for it (a dash photo is fine). Write "not recorded" only if they don't know.
 - `open-issues.md` holds **current items only**: status, what's known, next steps. When
