@@ -28,3 +28,17 @@ for f in (here / "fonts").iterdir():
     (www / "fonts" / f.name).write_bytes(f.read_bytes())
 (www / "icon.svg").write_bytes((here / "icon.svg").read_bytes())
 print("built android/app/src/main/assets/www")
+
+# Designer page: one standalone file with the fonts inlined, so it opens offline from anywhere.
+import base64
+# one @font-face per font file (they are variable fonts), covering every weight fonts.css lists
+faces = {}
+for fam, w, fn in re.findall(r"font-family: '([^']+)';.*?font-weight: (\d+);.*?url\(([^)]+)\)", (here / "fonts/fonts.css").read_text(), re.S):
+    faces.setdefault((fam, fn), []).append(int(w))
+css = "".join(f"@font-face{{font-family:'{fam}';font-weight:{min(ws)} {max(ws)};font-display:swap;src:url(data:font/woff2;base64,"
+              + base64.b64encode((here / "fonts" / fn).read_bytes()).decode() + ")}\n" for (fam, fn), ws in faces.items())
+d = (here / "designer.src.html").read_text()
+assert "/*__FONTS__*/" in d
+(here / "designer.html").write_text(d.replace("/*__FONTS__*/", css))
+(www / "designer.html").write_text(d.replace("/*__FONTS__*/", css))
+print("built designer.html")

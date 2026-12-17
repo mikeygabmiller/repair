@@ -30,6 +30,15 @@ the whole repo: it's private.)
 - Unknowns to test: the Vgate's BLE service UUID (app scans a list of common ones), K-Line
   update speed, Web Bluetooth on the owner's phone, offline voice.
 
+## Screen designer (owner's request, 2026-12-17)
+
+`designer.html` is a standalone page (fonts built in, works offline) for building the main
+screen yourself: 14 starting styles, every gauge movable and resizable, 9 gauge styles
+(plain, 7-segment, odometer drums, nixie tubes, needle dial, glow ring, half sweep, bar,
+glow tube), colors, glow, bezels, fonts, backgrounds, demo values, undo, saved designs, and
+a design file / code to send back. Edit `designer.src.html`, then `python3 build.py`.
+The car app does **not** read designer files yet; the plan is to build the chosen design in.
+
 ## Android app (native, 2026-12-17)
 Owner chose a native app for the 7" Android tablet (ordered 2026-12-17) over Chrome, because
 Chrome needs a tap and a device list every start. Same page, inside a small Android shell
