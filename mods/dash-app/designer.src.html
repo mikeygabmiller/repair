@@ -67,6 +67,7 @@ body.preview .w.sel{outline:none}body.preview .h{display:none!important}
       </select>
       <button class="btn" id="bLit" title="Light up the warning lights">Lights on</button>
       <button class="btn" id="bSnap" title="Snap to a grid while moving">Snap</button>
+      <button class="btn" id="bOri" title="Switch between the sideways and upright layout">▭ Horizontal</button>
       <span class="sp"></span>
       <button class="btn" id="bPrev">▶ Full screen preview</button>
     </div>
@@ -96,15 +97,25 @@ const LIGHTS=[
   {k:'hot',  t:'ENGINE HOT •', c:'#ff3b30'},
   {k:'oil',  t:'OIL DUE',      c:'#ffb000'}
 ];
+/* Warning-light icons (24×24), drawn after the standard dash symbols */
+const ICONS={
+  cel:`<path d="M3 10h2V8h3V6.5H6V5h7v1.5h-2V8h4l2 2h1.5V8.5H21v7h-2.5V14H17l-2.5 3h-7l-2-2H4v2H2.5v-7z" fill="currentColor"/>`,
+  chg:`<rect x="2.5" y="8" width="19" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="5.2" width="4" height="2.8" fill="currentColor"/><rect x="15" y="5.2" width="4" height="2.8" fill="currentColor"/><path d="M5.3 13.7h4.2M14.6 13.7h4.2M16.7 11.6v4.2" stroke="currentColor" stroke-width="1.9" fill="none"/>`,
+  hot:`<path d="M12 3.2v10.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="12" cy="15.6" r="2.7" fill="currentColor"/><path d="M14 5.2h3M14 8.2h3M14 11.2h3" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 21.3c1.6-1.3 3.1-1.3 4.7 0s3.1 1.3 4.7 0 3.1-1.3 4.7 0 3.1 1.3 4.7 0" stroke="currentColor" stroke-width="1.6" fill="none"/>`,
+  oil:`<path d="M1.8 10.2l2.6 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="6.6" y="8.6" width="4.2" height="2.6" fill="currentColor"/><path d="M4 11.4h9.6l2 1.6 5.6-3.1.9 1.1-6.4 6.3H4z" fill="currentColor"/><path d="M20.6 14.3c1 1.4 1.2 2.3.1 2.9-1-.6-.8-1.5-.1-2.9z" fill="currentColor"/>`
+};
 const STYLES={
   text:'Plain number', seg7:'7-segment', drum:'Odometer drums', nixie:'Nixie tubes',
-  dial:'Needle dial', ring:'Glow ring', half:'Half sweep', bar:'Bar', vbar:'Glow tube'
+  dial:'Needle dial', ring:'Glow ring', half:'Half sweep', tick:'Arc + needle', mini:'Mini cream dial',
+  blocks:'LED arc', plate:'Cream plate', linear:'Linear scale', bar:'Bar', vbar:'Glow tube'
 };
-const LSTYLES={pills:'Pills',dots:'Dots + text',text:'Text only',boxes:'Square tiles'};
+const MINIS=['half','tick','mini','blocks','plate','linear'];
+const LSTYLES={icons:'Icons',iconsText:'Icons + words',pills:'Pills',dots:'Dots + text',text:'Text only',boxes:'Square tiles'};
 const FRAMES={none:'None',box:'Thin box',round:'Rounded panel',chrome:'Chrome',brass:'Brass',copper:'Copper',black:'Black bezel',glow:'Glow outline'};
 const FONTS={'Orbitron':'Orbitron (techy)','Exo 2':'Exo 2 (modern)','Figtree':'Figtree (clean)','monospace':'Mono (retro computer)','system-ui':'Tablet default'};
 const BGS={solid:'Solid',grad:'Fade top to bottom',vignette:'Spotlight',carbon:'Carbon fiber',grid:'Grid lines',scan:'Scan lines',brushed:'Brushed metal'};
-const W0=1024,H0=600;
+let W0=1024,H0=600;
+const dims=o=>o==='port'?[600,1024]:[1024,600];
 
 /* ================= presets ================= */
 const LAYOUTS={
@@ -138,6 +149,9 @@ const LAYOUTS={
 };
 const T=(o)=>o;
 const PRESETS={
+  'Your pick (Dec 17)':T({layout:'center',bg:{type:'carbon',c1:'#141414',c2:'#070707'},font:'Figtree',
+    speed:{style:'text',c:'#ffffff',glow:.3},dial:{style:'dial',c:'#1a1a1a',face:'#ece4cc',needle:'#c0262d',frame:'chrome'},
+    read:{style:'mini',c:'#ffffff',face:'#ece4cc',needle:'#c0262d',frame:'none',glow:.3},lights:{style:'icons'},small:{style:'text',c:'#777777'}}),
   'Ivory odometer':T({layout:'center',bg:{type:'vignette',c1:'#1a1712',c2:'#000000'},font:'Exo 2',
     speed:{style:'drum',c:'#111111',face:'#ece4cc',needle:'#c0262d'},dial:{style:'dial',c:'#1a1a1a',face:'#ece4cc',needle:'#c0262d',frame:'chrome'},
     read:{style:'drum',c:'#111111',face:'#ece4cc',needle:'#c0262d',frame:'none'},lights:{style:'pills'},small:{style:'text',c:'#9b9480'}}),
@@ -193,9 +207,43 @@ function fromPreset(name){
     if(it.role==='bar'&&!th.style) w.style='vbar';
     if(it.role==='ring'&&!p.ring&&!p.dial) w.style='ring';
     if(!w.style) w.style='text';
-    delete w.role; return w;
+    return w;
   });
-  return {name, preset:name, bg:Object.assign({},p.bg), font:p.font, widgets:ws};
+  if(name==='Your pick (Dec 17)')ws.find(w=>w.id==='vacuum').inner='drum';
+  return normalize({name, preset:name, bg:Object.assign({},p.bg), font:p.font, widgets:ws});
+}
+
+/* ================= vertical / horizontal ================= */
+const GK=['x','y','w','h','show'];
+const guessRole=w=>w.role||(w.metric==='lights'?'lights':w.metric==='speed'?'speed':w.metric==='ups'?'small':w.style==='ring'?'ring':['dial'].includes(w.style)?'dial':w.style==='vbar'?'bar':'read');
+function snapGeo(ws){const g={};ws.forEach(w=>{g[w.id]={};GK.forEach(k=>g[w.id][k]=w[k])});return g}
+function autoPortrait(ws){
+  const P={},of=r=>ws.filter(w=>guessRole(w)===r),W=600,Hh=1024;let y=16;
+  of('lights').forEach(w=>{P[w.id]={x:20,y,w:560,h:68,show:w.show}});if(of('lights').length)y+=84;
+  const ring=of('ring')[0],sp=of('speed')[0];
+  if(ring){P[ring.id]={x:110,y,w:380,h:380,show:ring.show};if(sp)P[sp.id]={x:190,y:y+115,w:220,h:150,show:sp.show};y+=392}
+  else if(sp){P[sp.id]={x:60,y,w:480,h:270,show:sp.show};y+=284}
+  of('ring').slice(1).concat(of('speed').slice(1)).forEach(w=>{P[w.id]={x:20,y,w:270,h:270,show:w.show}});
+  const row=[...of('dial'),...of('bar')];
+  if(row.length){const n=row.length,gap=16,sz=Math.floor(Math.min(270,(560-gap*(n-1))/n)),x0=20+(560-(sz*n+gap*(n-1)))/2;
+    row.forEach((w,i)=>P[w.id]={x:Math.round(x0+i*(sz+gap)),y,w:sz,h:sz,show:w.show});y+=sz+16}
+  const rd=of('read'),cols=3,rows=Math.ceil(rd.length/cols),rh=Math.floor(Math.min(140,(Hh-y-62-(rows-1)*12)/Math.max(1,rows)));
+  rd.forEach((w,i)=>{const inRow=Math.min(cols,rd.length-Math.floor(i/cols)*cols),cw=Math.floor((560-(inRow-1)*12)/inRow);
+    P[w.id]={x:20+(i%cols)*(cw+12),y:y+Math.floor(i/cols)*(rh+12),w:cw,h:rh,show:w.show}});
+  y+=rows*(rh+12);
+  of('small').forEach(w=>{P[w.id]={x:220,y:Math.min(y,Hh-52),w:160,h:44,show:w.show}});
+  return P;
+}
+function normalize(d){
+  d.orient=d.orient||'land';d.geo=d.geo||{};
+  d.geo[d.orient]=snapGeo(d.widgets);
+  if(!d.geo.port)d.geo.port=autoPortrait(d.widgets);
+  if(!d.geo.land)d.geo.land=snapGeo(d.widgets);
+  return d;
+}
+function setOrient(o){
+  if(D.orient===o)return;D.geo[D.orient]=snapGeo(D.widgets);D.orient=o;[W0,H0]=dims(o);
+  const g=D.geo[o]||{};D.widgets.forEach(w=>{if(g[w.id])Object.assign(w,g[w.id]);else{w.x=Math.min(w.x,W0-w.w);w.y=Math.min(w.y,H0-w.h)}});
 }
 
 /* ================= drawing helpers ================= */
@@ -296,11 +344,12 @@ function render(w,D,V){
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${defs(id,w)}`;
   if(w.metric==='lights'){s+=lights(w,id,V);return s+'</svg>'}
   const v=V[w.metric],str=padTo(fmt(v,m),m);const roll=w.metric==='oil'?0:(v*Math.pow(10,m.dec))%1;
+  if(MINIS.includes(w.style)){s+=mini(w,id,m,v,W,H);return s+'</svg>'}
   const isDialish=['dial','ring','half'].includes(w.style);
   if(!isDialish)s+=frameSvg(id,w,W,H);
   const pad=(w.frame&&w.frame!=='none')?Math.min(W,H)*.08:0;
   const L=w.label?Math.max(10,Math.min(H*.16,W*.09)):0;
-  if(w.style==='dial'||w.style==='ring'||w.style==='half'){s+=dialish(w,id,m,v,str,W,H);return s+'</svg>'}
+  if(w.style==='dial'||w.style==='ring'){s+=dialish(w,id,m,v,str,W,H);return s+'</svg>'}
   if(w.style==='bar'){
     const bh=H-pad*2-L*1.3;const num=digits(Object.assign({},w,{style:'text'}),id,fmt(v,m),pad,pad+L*1.2,W-pad*2,bh*.55,'r');
     s+=w.label?labelTxt(w,m,pad,pad+L*.9,L,'start'):'';s+=num;
@@ -328,16 +377,65 @@ function render(w,D,V){
   s+=digits(w,id,str,pad+4,top,W-pad*2-8,H-top-pad-4,'c',roll);
   return s+'</svg>';
 }
+function mini(w,id,m,v,W,H){
+  let s='';const f=frac(v,m),c=warnCol(v,m,w.c),F=w._f,cx=W/2,st=w.style;
+  const labTxt=esc(w.labelText||m.label)+(w.unit&&!(w.labelText||m.label).includes(m.unit.toUpperCase())?' · '+esc(m.unit):'');
+  const labH=w.label?Math.max(9,Math.min(H*.12,W*.07)):0;
+  const T=(x,y,fs,txt,fill,wt=600,anc='middle')=>`<text x="${R(x)}" y="${R(y)}" font-family="${F}" font-weight="${wt}" font-size="${R(fs)}" letter-spacing="${R(fs*.1)}" text-anchor="${anc}" fill="${fill}">${txt}</text>`;
+  const num=(bx,by,bw,bh,col=c,al='c')=>digits(Object.assign({},w,{style:'text',c:col}),id,fmt(v,m),bx,by,bw,bh,al);
+  const lab=(x,y,col=hexA(w.c,.6),anc='middle')=>w.label?T(x,y,labH,labTxt,col,600,anc):'';
+  if(st==='half'||st==='blocks'){
+    const r=Math.min(W/2-4,(H-labH-8)/1.08),cy=4+r,sw=r*(st==='blocks'?.2:.15),rc=r-sw/2;
+    if(st==='half'){
+      s+=`<path d="${arcPath(cx,cy,rc,180,360)}" stroke="${hexA(w.c,.16)}" stroke-width="${R(sw)}" fill="none" stroke-linecap="round"/>`;
+      if(f>0)s+=`<path d="${arcPath(cx,cy,rc,180,180+180*f)}" stroke="${c}" stroke-width="${R(sw)}" fill="none" stroke-linecap="round"${glowAttr(id,w)}/>`;
+    }else{const n=14,sp=180/n;
+      for(let i=0;i<n;i++){const on=(i+.5)/n<=f;s+=`<path d="${arcPath(cx,cy,rc,180+i*sp+1.6,180+(i+1)*sp-1.6)}" stroke="${on?c:hexA(w.c,.1)}" stroke-width="${R(sw)}" fill="none"${on?glowAttr(id,w):''}/>`}}
+    s+=num(cx-rc*.7,cy-rc*.66,rc*1.4,rc*.62);
+    if(w.label)s+=lab(cx,cy+labH*1.05+2);
+    if(W>150){const fs=Math.max(8,labH*.8);s+=T(cx-rc,cy+fs+3,fs,m.min,hexA(w.c,.4))+T(cx+rc,cy+fs+3,fs,m.max>=1000?m.max/1000+'k':m.max,hexA(w.c,.4))}
+    return s}
+  if(st==='tick'||st==='mini'){
+    const numH=H*.24,lh=w.label?labH*1.15:0,face=st==='mini',lip=face?.14:0;
+    const r=Math.min(W/2-(face?5:6),(H-numH-lh-8)/(1+lip)),cy=(face?6:5)+r;
+    const ink=face?(lum(w.face)>.5?'#1a1a1a':'#eeeeee'):w.c, ang=x=>180+frac(x,m)*180;
+    if(face){s+=`<path d="M${R(cx-r)} ${R(cy+r*lip)}L${R(cx-r)} ${R(cy)}A${R(r)} ${R(r)} 0 0 1 ${R(cx+r)} ${R(cy)}L${R(cx+r)} ${R(cy+r*lip)}Z" fill="${w.face}" stroke="url(#mchrome${id})" stroke-width="${R(Math.max(2.5,r*.07))}" stroke-linejoin="round"/>`;
+      if(m.hi!=null)s+=`<path d="${arcPath(cx,cy,r*.86,ang(m.hi),360)}" stroke="#d8262d" stroke-width="${R(r*.07)}" fill="none"/>`;
+      if(m.lo!=null)s+=`<path d="${arcPath(cx,cy,r*.86,180,ang(m.lo))}" stroke="#d8262d" stroke-width="${R(r*.07)}" fill="none"/>`}
+    else{s+=`<path d="${arcPath(cx,cy,r*.97,180,360)}" stroke="${hexA(w.c,.25)}" stroke-width="${R(Math.max(1.5,r*.03))}" fill="none"/>`;
+      if(f>0)s+=`<path d="${arcPath(cx,cy,r*.97,180,ang(v))}" stroke="${c}" stroke-width="${R(Math.max(2.5,r*.05))}" fill="none"${glowAttr(id,w)}/>`}
+    for(let i=0;i<=20;i++){const a=180+9*i,maj=i%5===0,[x0,y0]=pt(cx,cy,r*(face?.92:.9),a),[x1,y1]=pt(cx,cy,r*(face?(maj?.72:.82):(maj?.7:.8)),a);
+      s+=`<line x1="${R(x0)}" y1="${R(y0)}" x2="${R(x1)}" y2="${R(y1)}" stroke="${maj?ink:hexA(ink,.55)}" stroke-width="${R(maj?Math.max(1.6,r*.035):Math.max(1,r*.018))}"/>`}
+    const a=ang(v),[nx,ny]=pt(cx,cy,r*.84,a),[bx1,by1]=pt(cx,cy,r*.04,a+90),[bx2,by2]=pt(cx,cy,r*.04,a-90),[tx,ty]=pt(cx,cy,r*.14,a+180);
+    s+=`<polygon points="${R(nx)},${R(ny)} ${R(bx1)},${R(by1)} ${R(tx)},${R(ty)} ${R(bx2)},${R(by2)}" fill="${w.needle||'#ff3b30'}"/>`;
+    s+=`<circle cx="${R(cx)}" cy="${R(cy)}" r="${R(Math.max(3,r*.09))}" fill="${face?'#2a2a2a':'#555'}" stroke="${hexA(ink,.5)}"/>`;
+    s+=num(cx-W*.42,cy+r*lip+3,W*.84,numH-2,w.c);
+    if(w.label)s+=lab(cx,cy+r*lip+3+numH+labH*.95);
+    return s}
+  if(st==='plate'){
+    const ink=lum(w.face)>.5?'#141414':'#f0f0f0';
+    s+=`<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="${R(Math.min(14,H*.14))}" fill="${w.face}" stroke="url(#mchrome${id})" stroke-width="3"/>`;
+    s+=`<rect x="5" y="5" width="${W-10}" height="${R(H*.22)}" rx="${R(Math.min(11,H*.11))}" fill="#000" opacity=".06"/>`;
+    if(w.label)s+=T(cx,8+labH,labH,labTxt,hexA(ink,.62));
+    const bh=Math.max(4,H*.06),by=H-10-bh,top=10+labH*1.3;
+    s+=digits(Object.assign({},w,{style:'text',c:(c!==w.c?c:ink),glow:0}),id,fmt(v,m),12,top,W-24,by-top-6,'c');
+    s+=`<rect x="12" y="${R(by)}" width="${W-24}" height="${R(bh)}" rx="${R(bh/2)}" fill="${hexA(ink,.12)}"/><rect x="12" y="${R(by)}" width="${R(Math.max(bh,(W-24)*f))}" height="${R(bh)}" rx="${R(bh/2)}" fill="${c!==w.c?c:(w.needle||'#c0262d')}"/>`;
+    return s}
+  // linear scale
+  const x0=8,x1=W-8,ly=H*.74,numB=w.label?labH*1.4:4;
+  if(w.label)s+=lab(x0,labH,hexA(w.c,.6),'start');
+  s+=num(x0,numB,x1-x0,ly-numB-H*.16,c,'c');
+  s+=`<line x1="${x0}" y1="${R(ly)}" x2="${x1}" y2="${R(ly)}" stroke="${hexA(w.c,.5)}" stroke-width="1.5"/>`;
+  for(let i=0;i<=20;i++){const x=x0+(x1-x0)*i/20,maj=i%5===0;s+=`<line x1="${R(x)}" y1="${R(ly)}" x2="${R(x)}" y2="${R(ly+(maj?H*.12:H*.06))}" stroke="${maj?hexA(w.c,.8):hexA(w.c,.4)}" stroke-width="${maj?2:1}"/>`}
+  if(m.hi!=null)s+=`<rect x="${R(x0+(x1-x0)*frac(m.hi,m))}" y="${R(ly+1)}" width="${R((x1-x0)*(1-frac(m.hi,m)))}" height="3" fill="#d8262d"/>`;
+  if(m.lo!=null)s+=`<rect x="${x0}" y="${R(ly+1)}" width="${R((x1-x0)*frac(m.lo,m))}" height="3" fill="#d8262d"/>`;
+  const px=x0+(x1-x0)*f,ps=Math.max(6,H*.09);
+  s+=`<rect x="${x0}" y="${R(ly-2)}" width="${R(px-x0)}" height="3" fill="${c}"${glowAttr(id,w)}/>`;
+  s+=`<polygon points="${R(px)},${R(ly-1)} ${R(px-ps*.7)},${R(ly-ps*1.4)} ${R(px+ps*.7)},${R(ly-ps*1.4)}" fill="${w.needle||'#ff3b30'}"/>`;
+  return s;
+}
 function dialish(w,id,m,v,str,W,H){
   let s='';const f=frac(v,m);
-  if(w.style==='half'){
-    const r=Math.min(W/2-6,H*.78),cx=W/2,cy=Math.min(H-6,r+12+ (w.label?H*.02:0));const sw=r*.13;
-    s+=`<path d="${arcPath(cx,cy,r-sw/2,180,360)}" stroke="${hexA(w.c,.12)}" stroke-width="${R(sw)}" fill="none" stroke-linecap="round"/>`;
-    s+=`<path d="${arcPath(cx,cy,r-sw/2,180,180+180*f)}" stroke="${warnCol(v,m,w.c)}" stroke-width="${R(sw)}" fill="none" stroke-linecap="round"${glowAttr(id,w)}/>`;
-    for(let i=0;i<=10;i++){const a=180+18*i,[x0,y0]=pt(cx,cy,r-sw-4,a),[x1,y1]=pt(cx,cy,r-sw-(i%5?10:18),a);s+=`<line x1="${R(x0)}" y1="${R(y0)}" x2="${R(x1)}" y2="${R(y1)}" stroke="${hexA(w.c,.45)}" stroke-width="2"/>`}
-    s+=digits(Object.assign({},w,{style:'text'}),id,fmt(v,m),cx-r*.5,cy-r*.52,r,r*.38,'c');
-    if(w.label)s+=labelTxt(w,m,cx,cy-r*.02,Math.max(10,r*.11));
-    return s}
   const S=Math.min(W,H),cx=W/2,cy=H/2,r=S*.47,a0=135,a1=405,ang=x=>a0+frac(x,m)*(a1-a0);
   const fr=w.frame||'none';
   if(w.style==='ring'){
@@ -377,6 +475,12 @@ function dialish(w,id,m,v,str,W,H){
 }
 function lights(w,id,V){
   const W=w.w,H=w.h,n=LIGHTS.length,gap=W*.015,cw=(W-gap*(n-1))/n;let s='';
+  if(w.style==='icons'||w.style==='iconsText'){
+    LIGHTS.forEach((L,i)=>{const on=V.lit&&(i===0||i===3),x=i*(cw+gap),col=on?L.c:hexA('#ffffff',.16);
+      const txt=w.style==='iconsText',sz=Math.min(H*(txt?.62:.86),cw*.5),ix=x+cw/2-sz/2,iy=txt?H*.04:(H-sz)/2;
+      s+=`<g color="${col}" transform="translate(${R(ix)} ${R(iy)}) scale(${R(sz/24*100)/100})"${on?` filter="url(#g${id})"`:''}>${ICONS[L.k]}</g>`;
+      if(txt){const fs=Math.min(H*.2,cw/(L.t.length*.75+1));s+=`<text x="${R(x+cw/2)}" y="${R(H-2)}" font-family="${w._f}" font-weight="600" font-size="${R(fs)}" letter-spacing="${R(fs*.06)}" text-anchor="middle" fill="${on?L.c:hexA('#ffffff',.22)}">${L.t}</text>`}});
+    return s}
   LIGHTS.forEach((L,i)=>{const on=V.lit&&(i===0||i===3),x=i*(cw+gap),col=on?L.c:'#ffffff',a=on?1:.18;
     const fs=Math.min(H*.36,cw/(L.t.length*.9+1));
     if(w.style==='pills'){s+=`<rect x="${R(x+1)}" y="${R(H*.12)}" width="${R(cw-2)}" height="${R(H*.76)}" rx="${R(H*.38)}" fill="${on?hexA(L.c,.18):'none'}" stroke="${hexA(col,on?.9:.18)}" stroke-width="1.5"/>`}
@@ -406,12 +510,13 @@ function values(){
 const KEY='accordDashDesign',SLOTS='accordDashSlots';
 let D=null,sel=null,snap=true,hist=[],fut=[];
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!D||!D.widgets)D=fromPreset('Ivory odometer');
+if(!D||!D.widgets)D=fromPreset('Your pick (Dec 17)');
+normalize(D);[W0,H0]=dims(D.orient);
 const clone=o=>JSON.parse(JSON.stringify(o));
 function commit(){hist.push(JSON.stringify(D));if(hist.length>80)hist.shift();fut=[]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function undo(){if(!hist.length)return;fut.push(JSON.stringify(D));D=JSON.parse(hist.pop());build();panel();save()}
-function redo(){if(!fut.length)return;hist.push(JSON.stringify(D));D=JSON.parse(fut.pop());build();panel();save()}
+function save(){D.geo[D.orient]=snapGeo(D.widgets);try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function undo(){if(!hist.length)return;fut.push(JSON.stringify(D));D=JSON.parse(hist.pop());[W0,H0]=dims(D.orient);build();panel();save()}
+function redo(){if(!fut.length)return;hist.push(JSON.stringify(D));D=JSON.parse(fut.pop());[W0,H0]=dims(D.orient);build();panel();save()}
 
 /* ================= canvas ================= */
 const cv=document.getElementById('canvas'),wrap=document.getElementById('wrap');let scale=1;
@@ -434,6 +539,7 @@ function fit(){
 }
 const els={};
 function build(){
+  [W0,H0]=dims(D.orient);cv.style.width=W0+'px';cv.style.height=H0+'px';fit();
   cv.innerHTML='';cv.style.background=bgCss(D.bg);
   for(const k in els)delete els[k];
   D.widgets.forEach(w=>{
@@ -515,13 +621,13 @@ function panel(posOnly){
       <div class="row"><button class="btn sm" id="imp">Load design code</button><label class="btn sm" style="width:auto">Open file<input type="file" id="impF" accept=".json,application/json" hidden></label></div>
       <textarea id="code" placeholder="Design code shows here. Paste a code here and tap Load design code."></textarea>
       <button class="btn sm" id="reset">Reset to the selected style</button>
-      <p class="note">Screen is laid out at 1024×600, a common 7-inch tablet size. Your work saves on its own in this browser. Send me the design file (or the copied code) and I'll build it into the car app.</p>`;
+      <p class="note">Screen is laid out at 1024×600 sideways or 600×1024 upright (a common 7-inch tablet size); the two layouts are kept separately, so moving a gauge in one doesn't move it in the other. Your work saves on its own in this browser. Send me the design file (or the copied code) and I'll build it into the car app.</p>`;
   }
   P.innerHTML=h;wire();
 }
 function wire(){
   const w=sel&&byId(sel);
-  P.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{commit();D=fromPreset(b.dataset.preset);sel=null;build();panel();save()});
+  P.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{commit();const o=D.orient;D=fromPreset(b.dataset.preset);setOrient(o);sel=null;build();panel();save()});
   P.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{commit();w.style=b.dataset.style;if(['seg7','nixie','drum','text','bar','vbar'].includes(w.style)&&lum(w.c)<.2&&w.style!=='drum')w.c='#ffffff';if(w.style==='drum'&&lum(w.face)<.3){w.face='#ece4cc';w.c='#111111'}build();panel();save()});
   P.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;
     const ap=()=>{let v=i.type==='checkbox'?i.checked:i.value;if(['x','y','w','h'].includes(k))v=Math.round(+v);if(['glow','ghost'].includes(k))v=+v;w[k]=v;if(k==='labelText'&&!v)delete w.labelText;
@@ -550,7 +656,7 @@ function wire(){
   on('cpy',()=>{const s=JSON.stringify(D);code.value=s;code.select();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Copied'),()=>{document.execCommand('copy');toast('Copied')})});
   on('imp',()=>load(code.value));
   const f=document.getElementById('impF');if(f)f.onchange=()=>{const r=new FileReader();r.onload=()=>load(r.result);r.readAsText(f.files[0])};
-  on('reset',()=>{commit();D=fromPreset(D.preset&&PRESETS[D.preset]?D.preset:'Ivory odometer');build();panel();save()});
+  on('reset',()=>{commit();const o=D.orient;D=fromPreset(D.preset&&PRESETS[D.preset]?D.preset:'Your pick (Dec 17)');setOrient(o);build();panel();save()});
   const sn=document.getElementById('slotN');if(sn)sn.oninput=()=>{D.name=sn.value;save()};
   on('slotS',()=>{const n=(sn.value||'My design').trim();D.name=n;const s=slots();s[n]=clone(D);localStorage.setItem(SLOTS,JSON.stringify(s));listSlots();toast('Saved "'+n+'"')});
   listSlots();
@@ -558,13 +664,16 @@ function wire(){
 function slots(){try{return JSON.parse(localStorage.getItem(SLOTS))||{}}catch(e){return{}}}
 function listSlots(){const el=document.getElementById('slots');if(!el)return;const s=slots();
   el.innerHTML=Object.keys(s).map(n=>`<div class="it"><span data-load="${esc(n)}">📁 ${esc(n)}</span><button class="btn sm" data-del="${esc(n)}">✕</button></div>`).join('')||'<p class="note">No saved designs yet.</p>';
-  el.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{commit();D=clone(slots()[b.dataset.load]);sel=null;build();panel();save()});
+  el.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{commit();D=normalize(clone(slots()[b.dataset.load]));sel=null;build();panel();save()});
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Delete "'+b.dataset.del+'"?'))return;const s=slots();delete s[b.dataset.del];localStorage.setItem(SLOTS,JSON.stringify(s));listSlots()});
 }
-function load(txt){try{const d=JSON.parse(txt);if(!d.widgets)throw 0;commit();D=d;sel=null;build();panel();save();toast('Design loaded')}catch(e){toast('That code is not a design')}}
+function load(txt){try{const d=JSON.parse(txt);if(!d.widgets)throw 0;commit();D=normalize(d);sel=null;build();panel();save();toast('Design loaded')}catch(e){toast('That code is not a design')}}
 function toast(t){const e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f5f9e;color:#fff;padding:10px 16px;border-radius:8px;z-index:99';document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}
 
 /* ================= top bar ================= */
+const bOri=document.getElementById('bOri');
+const oriLbl=()=>bOri.textContent=D.orient==='port'?'▯ Vertical':'▭ Horizontal';
+bOri.onclick=()=>{commit();setOrient(D.orient==='port'?'land':'port');sel=null;build();panel();save();oriLbl()};
 document.getElementById('bUndo').onclick=undo;document.getElementById('bRedo').onclick=redo;
 document.getElementById('vals').onchange=e=>{mode=e.target.value;draw()};
 const bLit=document.getElementById('bLit');bLit.classList.toggle('on',lit);bLit.onclick=()=>{lit=!lit;bLit.classList.toggle('on',lit);draw()};
@@ -582,10 +691,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Delete'){commit();D.widgets=D.widgets.filter(x=>x!==w);sel=null;build();panel();save()}
 });
 new ResizeObserver(fit).observe(wrap);
-build();panel();fit();
+build();panel();fit();oriLbl();
 setInterval(()=>{if(mode==='drive'||mode==='idle')draw()},1000/15);
 if(document.fonts)document.fonts.ready.then(draw);
-window.__dash={get D(){return D},fromPreset,PRESETS,select:id=>{sel=id;build();panel()}};
+window.__dash={get D(){return D},set D(d){D=normalize(d);build();panel();oriLbl()},setOrient:o=>{setOrient(o);build();panel();oriLbl()},fromPreset,PRESETS,select:id=>{sel=id;build();panel()}};
 </script>
 </body>
 </html>
