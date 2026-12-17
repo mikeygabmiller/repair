@@ -36,7 +36,8 @@ the whole repo: it's private.)
 screen yourself: 14 starting styles, every gauge movable and resizable, 9 gauge styles
 (plain, 7-segment, odometer drums, nixie tubes, needle dial, glow ring, half sweep, bar,
 glow tube), colors, glow, bezels, fonts, backgrounds, demo values, undo, saved designs, and
-a design file / code to send back. Edit `designer.src.html`, then `python3 build.py`.
+a design file / code to send back. Separate horizontal (1024×600) and vertical (600×1024)
+layouts; icon warning lights; six small-gauge styles (v6, `../obd-designs-v6/`). Edit `designer.src.html`, then `python3 build.py`.
 The car app does **not** read designer files yet; the plan is to build the chosen design in.
 
 ## Android app (native, 2026-12-17)
