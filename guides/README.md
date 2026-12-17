@@ -109,6 +109,8 @@ Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.
    Honda wins. Guides by **eCuration** for this car (belt 95160, tensioner 94433, power
    steering pump 94512, water pump 94517) are video-only: no step photos, and the cover is
    a still from NutzAboutBolts' YouTube video. Credit both if one is used (2026-12-17).
+   Whether iFixit's CC license covers that still is unclear: remove
+   `images/ifixit-94512-cover.jpg` (used in `drive-belt.md`) before any public release.
    Other 2003–07 Accord guides with real step photos: battery 50436 (engine bay overview,
    battery clamps), oil change 10885.
    **YouTube can't be used this way:** this server is blocked from downloading videos

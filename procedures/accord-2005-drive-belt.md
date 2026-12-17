@@ -21,7 +21,7 @@ the 2003–05 4-door DX (and 2003–04 Element). See `parts.md`.
 
 ## Tools
 Long wrench on the tensioner pulley bolt: free parts-store loaner belt tool kit
-(COMMUNITY, call first), or a 14 mm socket on a breaker bar. Bolt size 14 mm (COMMUNITY:
+(UNVERIFIED: stock and deposit vary, call first), or a 14 mm socket on a breaker bar. Bolt size 14 mm (COMMUNITY:
 CarParts, iFixit; one 1A Auto video used 15 mm, so bring both). Honda's tool page lists
 AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 
@@ -55,8 +55,9 @@ AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
    (UNVERIFIED: common shop check). Bad part found → stop, plan that job first.
 6. Wipe oil off pulley faces: Honda says keep P/S fluid and grease off the tensioner,
    alternator, A/C, belt and pulley faces (VERIFIED: charm.li P/S pump page).
-7. New belt on in reverse order (VERIFIED: charm.li). Backyard order (COMMUNITY): bottom
-   pulleys first, an easy top pulley last while pushing the tensioner.
+7. New belt on in reverse order (VERIFIED: charm.li). Backyard order (UNVERIFIED:
+   Claude's advice): bottom pulleys first, an easy top pulley last while pushing the
+   tensioner.
 8. Every rib in every groove (VERIFIED: charm.li "properly positioned"). Indicator inside
    range B with the new belt.
 9. Battery on, start, watch: indicator steady, no squeal, battery light off.

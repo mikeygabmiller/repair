@@ -15,7 +15,7 @@ Five parts. Tap a part to jump to it. Tick each step as you go; the bar at the t
 2. **[Take the old belt off](#part-2-take-the-old-belt-off)** (steps 7–14, about 15 min).
 3. **[Check the pulleys](#part-3-check-the-pulleys)** (steps 15–19, about 10 min): the cheap moment to find a bad one.
 4. **[Put the new belt on](#part-4-put-the-new-belt-on)** (steps 20–26, about 15 min).
-5. **[Start it and test](#part-5-start-it-and-test)** (steps 27–32, about 15 min).
+5. **[Start it and test](#part-5-start-it-and-test)** (steps 27–33, about 15 min).
 
 Times are Claude's estimates (UNVERIFIED). iFixit says 30 min–1 h and CarParts.com says
 80 min for the whole job (COMMUNITY).
@@ -26,7 +26,8 @@ charm.li).
 
 ## How it works
 
-Your engine has one long rubber belt at the passenger-side end. The engine spins the belt.
+Your engine has one long rubber belt at the passenger-side end (charm.li, Drive Belt ›
+Diagrams). The engine spins the belt.
 The belt spins four helpers: power steering, alternator (charges the battery), water pump
 (cools the engine) and A/C.
 
@@ -88,12 +89,14 @@ Pick a day off, in daylight. The car can't move while the belt is off.
   2003–04 Element. Older notes here named 31110-RAA-A02; that was wrong.
 - Or Gates K070701 (COMMUNITY: finditparts listing, cross-referenced to 38920-RAA-A02/A03).
   Dayco 5070700 and Bando 7PK1781 show up in parts listings and YouTube video descriptions
-  too (COMMUNITY; cross-reference not confirmed). Claude's lean: Honda or Gates.
+  too (COMMUNITY; cross-reference not confirmed). A belt isn't a safety part, so the brand
+  is your call. Claude's lean: Honda or Gates.
 
 **Tools:**
 
 - **A long wrench for the tensioner:** a free loaner belt tool kit from a parts store
-  (COMMUNITY: call first), or a socket on your 25 in breaker bar.
+  (UNVERIFIED: stock and deposit vary, call first; see `mods/tools-plan.md`), or a socket on
+  your 25 in breaker bar.
 - **14 mm socket, and a 15 mm too.** CarParts.com and iFixit use 14 mm; one 1A Auto video
   used 15 mm (COMMUNITY). Honda's tool page lists a belt wrench with 14 and 19 mm 12-point
   heads (VERIFIED: charm.li, Drive Belt › Tools and Equipment).
@@ -129,8 +132,9 @@ Why: A cold engine can't burn you, and the car can't roll.
 Open the hood. Stand at the front passenger-side fender. Match each pulley to the numbered
 picture above.
 
-Tip (UNVERIFIED: Claude's advice): The bottom two (5 and 6) sit low. Point your light down from above, or
-look up from the wheel well. Why it works: light from the side shows the edges you need.
+Tip (UNVERIFIED: Claude's advice): The bottom two (5 and 6) sit low. Keep the wheels on the
+ground and point your light down at a slant. Why it works: light from the side shows the
+edges you need.
 
 Why: Every later step names a pulley by its number.
 
@@ -183,7 +187,7 @@ Tuck it aside so it can't touch the post.
 file: guides/images/ifixit-50436-s02-2.jpg
 kind: community
 credit: iFixit guide 50436 by Johnny Hernandez, CC BY-NC-SA 3.0, [ifixit.com](https://www.ifixit.com/Guide/2003-2007+Honda+Accord+Battery+Replacement/50436)
-caption: The negative (minus, black) clamp, circled. The red cap is the positive side: leave it alone.
+caption: The negative (minus) clamp, circled, with a ratchet on its nut. The red cap is the positive side: leave it alone.
 ```
 
 Why: The alternator's thick power wire is live even with the key off. A wrench touching it
@@ -198,8 +202,8 @@ slot: belt-path
 what: Real photo of your belt path from above, with the six pulleys visible. It becomes this guide's routing picture.
 ```
 
-Why: Honda's manual has no flat belt-path chart for this engine. Your photo is the map for
-the new belt (COMMUNITY: CarParts.com says photograph it first).
+Why: No flat belt-path chart was found in Honda's manual on charm.li. Your photo is the map
+for the new belt (COMMUNITY: CarParts.com says photograph it first).
 
 ### Step 9: Put the wrench on the tensioner bolt
 Fit the wrench all the way onto the center bolt of the **tensioner pulley (2)**. Point the
@@ -249,7 +253,8 @@ Why: With no tension, it lifts straight off.
 Lay the old belt next to the new one. Count the ribs on each. Check they're about the same
 length.
 
-Check: Same number of ribs. Listings say 7 (COMMUNITY: Gates and Bando listings).
+Check: Same number of ribs. Listings say 7 (COMMUNITY: finditparts Gates K070701 listing,
+`parts.md`).
 
 Why: A wrong belt is easy to spot now and hard to spot once it's on.
 
@@ -274,7 +279,7 @@ Why: A rough water pump fails soon. It's driven by this belt, so it's checked no
 
 ### Step 16: Swing the tensioner
 Put the wrench back on the tensioner bolt. Swing it clockwise through its travel and let
-it back. It must move smoothly and quietly.
+it back slowly. It must move smoothly and quietly.
 
 Source: charm.li, Drive Belt Tensioner › Testing and Inspection.
 
@@ -329,7 +334,7 @@ Loop the new belt under the crankshaft pulley (5) and the A/C pulley (6). Ribs f
 grooves.
 
 Why: The bottom pulleys are the hardest to reach, so they go on while the belt is loosest.
-This order is the usual backyard order (COMMUNITY); Honda only says "reverse order of
+This order is Claude's backyard advice (UNVERIFIED); Honda only says "reverse order of
 removal" (charm.li).
 
 ### Step 21: Run it up the right side
@@ -380,15 +385,16 @@ Why: The pointer shows belt length. A belt that's too long or too short shows up
 
 ## Part 5: Start it and test
 
-### Step 27: Battery negative back on
-Put the black clamp back on the minus post. Tighten the nut snug.
-
-Why: A loose clamp can leave the car hard to start, or dead.
-
-### Step 28: Count your tools
+### Step 27: Count your tools
 Count your tools. Take every one out of the engine bay.
 
-Why: A wrench left on the engine can get thrown by the belt.
+Why: A wrench left on the engine can get thrown by the belt. One touching the alternator's
+power wire would spark once the battery is back on.
+
+### Step 28: Battery negative back on
+Put the negative clamp back on the minus post. Tighten the nut snug.
+
+Why: A loose clamp can leave the car hard to start, or dead.
 
 ### Step 29: Start it and watch
 Start the engine. Watch the pointer: it should stay put (VERIFIED: charm.li). Watch the
@@ -400,20 +406,24 @@ Stop: Squeal, smoke, rubbing, or a warning light? Engine off, key out, recheck s
 
 Why: Problems show up in the first minute, while you're still standing there.
 
-### Step 30: Do the resets
-Enter the radio code and set the clock. Reset the driver's window AUTO: engine running,
-hold the switch down until fully open. Then pull and hold until closed, plus 1–2 seconds
-(VERIFIED: OM p.96).
+### Step 30: Radio code and clock
+Enter the radio's anti-theft code. Set the clock.
 
-Why: Taking the battery off wipes these memories.
+Why: Taking the battery off wipes the radio's memory.
 
-### Step 31: Test drive
+### Step 31: Reset the driver's window AUTO
+Engine running: hold the driver's window switch down until the window is fully open. Then
+pull and hold it until closed, plus 1–2 seconds more (VERIFIED: OM p.96).
+
+Why: Without power, the window forgets where "fully closed" is, so one-touch stops working.
+
+### Step 32: Test drive
 Drive around the block, then a few miles. Watch the battery light and the temperature
 needle.
 
 Why: Driving loads the belt harder than idling does.
 
-### Step 32: Look again tomorrow
+### Step 33: Look again tomorrow
 Next day, engine cold: check every rib is still in its groove and the pointer is in the
 zone (UNVERIFIED: Claude's advice).
 
@@ -446,7 +456,7 @@ caption: Tensioner pulley B comes off with bolt A. Honda's label shows the bolt 
 id: 4N4oUy7gviw
 title: How To Replace The Serpentine Drive Belt And Tensioner 2003-2007 Honda Accord
 channel: Jimthecarguy
-watch: Only if step 4, 16 or 17 says the tensioner is bad.
+watch: Only if step 4, 5, 16 or 17 says the tensioner or its pulley is bad.
 note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never the video.
 ```
 
@@ -463,9 +473,12 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
 - Wrench size on the tensioner bolt (14 vs 15 mm): try both.
 - Gates, Dayco and Bando fitment: free check, the parts counter's cross-reference to
   38920-RAA-A03.
-- Battery clamp nut size (10 mm guess).
-- The pulley rock test, "a wobbly pulley frays the belt", the two-wrench trick and the
-  next-day recheck: Claude's general knowledge, no named source.
+- Battery clamp nut size (10 mm guess): try it.
+- Loaner tool kits (stock, deposit): call the store first.
+- The pulley rock test, "a wobbly pulley frays the belt", the lighting tip, the two-wrench
+  trick, the bottom-first order and the next-day recheck: Claude's general knowledge, no
+  named source. Free check: the videos above show the same job; compare with your car.
 - Tensioner pulley part number: Honda parts catalog by VIN, free.
 - The third auto-tensioner bolt's torque: library Chilton or ALLDATA.
-- Part times and "about 1 hour": estimates, not from a manual.
+- Part times and "about 1 hour": estimates, not from a manual. Time yourself and tell
+  Claude; it goes in `log.md`.
