@@ -42,6 +42,12 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
   a 19-step picture guide (measure first, 4 crimps, ground, RCA move, amp switches, gains by ear).
   Fix A from `quiet-audio-deep-research-2026-12-15.md`. Needs a crimper, stripper, red butt
   connectors and one #6 ring terminal.
+  **Result (owner, 2026-12-17; install date and odometer not given yet):** installed; the
+  quiet problem is fixed, much louder. Distorts near max radio volume with both Hertz LEVEL
+  knobs at MAX (step 16 says set them by ear at ¾ volume; they were left at MAX). Next: reset
+  the knobs by ear at the highest volume actually used, and check whether the radio itself
+  clips at the top (knobs low, volume max: still harsh = the Eonon's own amp). Not in
+  `log.md`/`ledger.csv` yet.
 - **Quiet stereo test day (2026-12-13):** [`quiet-audio-test-day.html`](quiet-audio-test-day.html),
   a one-page picture guide (marked-up photos, drawings, beep player, readings → green/yellow/red)
   for the "clean but quiet" problem; beep file `test-tones/400hz-test-tone.mp3`. Background and
