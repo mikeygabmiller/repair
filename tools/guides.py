@@ -42,6 +42,8 @@ def inline(text):
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
                r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    # In-page jump links, e.g. [Part 2](#part-2-take-the-old-belt-off)
+    t = re.sub(r"\[([^\]]+)\]\((#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', t)
     for word, cls in TAGS:
         pat = r"(?<![A-Z])" + re.escape(word) + r"(?![A-Z])"
         t = re.sub(pat, f'<span class="tag {cls}">{word}</span>', t)
