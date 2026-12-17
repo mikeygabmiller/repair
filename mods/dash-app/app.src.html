@@ -132,7 +132,8 @@ textarea{width:100%;min-height:120px;font:13px/1.45 ui-monospace,Menlo,monospace
 </section>
 
 <section class="page" id="p-settings" hidden><header><button class="back" data-go="drive" type="button">‹</button><h2>SETTINGS</h2></header>
-  <div class="card"><h4>DATA SOURCE</h4><div class="row"><button class="btn" id="bConnect" type="button">Connect to OBD adapter</button><button class="btn ghost" id="bDemo" type="button">Use demo data</button></div><p id="connState">Demo mode.</p></div>
+  <div class="card"><h4>DATA SOURCE</h4><div class="row"><button class="btn" id="bConnect" type="button">Connect to OBD adapter</button><button class="btn ghost" id="bDemo" type="button">Use demo data</button></div><p id="connState">Demo mode.</p>
+  <div class="row native-only"><button class="btn ghost" id="bPick" type="button">Choose a different adapter</button><button class="btn ghost" id="bSys" type="button">Tablet settings</button><button class="btn ghost" id="bHome" type="button">Change home app</button></div></div>
   <div class="grid" style="margin-top:12px">
     <div class="card"><h4>SCREEN</h4><label class="tog"><input type="checkbox" id="sAwake"> Keep screen on</label><div class="row"><button class="btn ghost" id="bFull" type="button">Fullscreen</button></div></div>
     <div class="card"><h4>VOICE</h4><label class="tog"><input type="checkbox" id="sVoice"> Voice warnings</label><div class="row"><button class="btn ghost" id="bSay" type="button">Test voice</button></div></div>
@@ -198,31 +199,40 @@ function luxPlus(c,W,H,t){const S=H/360,G=.6;let g=c.createLinearGradient(0,0,W,
 const LAYOUTS=[{n:'Luxury EV',f:luxPlus},{n:'Hypercar HUD',f:hyper},{n:'Hologram',f:holo}];
 
 /* ===== OBD over Web Bluetooth (ELM327) ===== */
-const obd={dev:null,rx:null,tx:null,buf:'',chain:Promise.resolve(),ready:false,rec:false,sup:new Set(),
- async connect(reuse){if(!navigator.bluetooth){toast('This browser has no Bluetooth support. Use Chrome on Android.',5000);return}
+const NATIVE=!!window.AccordNative;
+const obd={dev:null,rx:null,tx:null,buf:'',chain:Promise.resolve(),ready:false,rec:false,sup:new Set(),up:false,gen:0,
+ /* Android app: the native side finds, connects and reconnects to the adapter; it calls nativeObd.state()/rx() */
+ async connect(reuse){if(NATIVE){AccordNative.connect();return}
+  if(!navigator.bluetooth){toast('This browser has no Bluetooth support. Use Chrome on Android.',5000);return}
   try{if(!reuse||!this.dev){this.dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0xfff0,0xffe0,0x18f0,0xffb0,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000fff0-0000-1000-8000-00805f9b34fb']});
-    this.dev.addEventListener('gattserverdisconnected',()=>{this.ready=false;setConn('Disconnected. Reconnecting…');setTimeout(()=>this.connect(true),4000)})}
+    this.dev.addEventListener('gattserverdisconnected',()=>{this.ready=false;this.up=false;setConn('Disconnected. Reconnecting…');setTimeout(()=>this.connect(true),4000)})}
    setConn('Connecting to '+(this.dev.name||'adapter')+'…');const srv=await this.dev.gatt.connect();const svcs=await srv.getPrimaryServices();this.rx=this.tx=null;
    for(const s of svcs){let chs=[];try{chs=await s.getCharacteristics()}catch(e){continue}const n=chs.find(x=>x.properties.notify||x.properties.indicate),w=chs.find(x=>x.properties.write||x.properties.writeWithoutResponse);if(n&&w){this.rx=n;this.tx=w;break}}
    if(!this.rx){setConn('Connected, but no serial channel found on this adapter. Tell Claude the adapter name: '+(this.dev.name||'?'));return}
    await this.rx.startNotifications();this.rx.addEventListener('characteristicvaluechanged',e=>{this.buf+=new TextDecoder().decode(e.target.value)});
-   setSource('car');await this.init()}catch(e){setConn('Connect failed: '+e.message);if(reuse)setTimeout(()=>this.connect(true),6000)}},
- send(cmd,ms=2500){const job=()=>new Promise(async res=>{this.buf='';const data=new TextEncoder().encode(cmd+'\r');try{for(let i=0;i<data.length;i+=20){const ch=data.slice(i,i+20);if(this.tx.properties.writeWithoutResponse&&this.tx.writeValueWithoutResponse)await this.tx.writeValueWithoutResponse(ch);else await this.tx.writeValue(ch)}}catch(e){return res('')}
+   this.up=true;setSource('car');await this.init()}catch(e){setConn('Connect failed: '+e.message);if(reuse)setTimeout(()=>this.connect(true),6000)}},
+ send(cmd,ms=2500){const job=()=>new Promise(async res=>{this.buf='';if(!this.up)return res('');if(NATIVE){if(!AccordNative.write(cmd+'\r'))return res('')}else{const data=new TextEncoder().encode(cmd+'\r');try{for(let i=0;i<data.length;i+=20){const ch=data.slice(i,i+20);if(this.tx.properties.writeWithoutResponse&&this.tx.writeValueWithoutResponse)await this.tx.writeValueWithoutResponse(ch);else await this.tx.writeValue(ch)}}catch(e){return res('')}}
    const t0=Date.now();const wait=()=>{const k=this.buf.indexOf('>');if(k>=0){const out=this.buf.slice(0,k);this.buf=this.buf.slice(k+1);res(out)}else if(Date.now()-t0>ms)res(this.buf);else setTimeout(wait,15)};wait()});
   const p=this.chain.then(job,job);this.chain=p.catch(()=>{});return p},
  lines(r){return r.replace(/SEARCHING\.\.\./g,'').split(/[\r\n]+/).map(x=>x.replace(/\s/g,'').toUpperCase()).filter(Boolean)},
  data(r,hdr){for(const l of this.lines(r)){const k=l.indexOf(hdr);if(k>=0){const hex=l.slice(k+hdr.length);const b=[];for(let i=0;i+1<hex.length;i+=2)b.push(parseInt(hex.substr(i,2),16));if(b.every(x=>!isNaN(x)))return b}}return null},
- async init(){setConn('Starting adapter…');await this.send('ATZ',4000);for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP0'])await this.send(c);
+ async init(){const g=++this.gen;setConn('Starting adapter…');await this.send('ATZ',4000);for(const c of['ATE0','ATL0','ATS0','ATH0','ATSP0'])await this.send(c);
   setConn('Talking to the engine computer (K-Line can take ~10 s)…');const r=await this.send('0100',15000);const b=this.data(r,'4100');
-  if(!b){setConn('Adapter OK, but the car did not answer. Ignition ON? Reply: '+r.trim().slice(0,60));setTimeout(()=>this.init(),8000);return}
+  if(!b){setConn('Adapter OK, but the car did not answer. Ignition ON? Reply: '+r.trim().slice(0,60));setTimeout(()=>{if(this.up&&g===this.gen)this.init()},8000);return}
   this.sup=new Set();b.slice(0,4).forEach((byte,i)=>{for(let j=0;j<8;j++)if(byte&(0x80>>j))this.sup.add(i*8+j+1)});
   if(this.sup.has(0x20)){const b2=this.data(await this.send('0120',4000),'4120');if(b2)b2.slice(0,4).forEach((byte,i)=>{for(let j=0;j<8;j++)if(byte&(0x80>>j))this.sup.add(0x20+i*8+j+1)})}
-  this.ready=true;this.rec=true;setConn('Live. Car reports '+this.sup.size+' supported readings'+(this.sup.has(0x10)?' (has MAF).':' (no MAF: MPG uses an estimate).'));LS.set('sup',[...this.sup]);this.loop()},
+  if(!this.up||g!==this.gen)return;this.ready=true;this.rec=true;setConn('Live. Car reports '+this.sup.size+' supported readings'+(this.sup.has(0x10)?' (has MAF).':' (no MAF: MPG uses an estimate).'));LS.set('sup',[...this.sup]);this.loop()},
  async q(pid){const h=pid.toString(16).toUpperCase().padStart(2,'0');return this.data(await this.send('01'+h),'41'+h)},
  async loop(){const fast=[0x0D,0x0C,0x11,0x05],slow=[0x01,0x0F,0x04,0x06,0x07,0x0E,0x0B,0x10,0x2F].filter(p=>p===0x01||this.sup.has(p));let i=0,lastV=0;
   while(this.ready&&source==='car'){for(const p of fast){if(!this.ready)break;const b=await this.q(p);if(b)apply(p,b)}
    const p=slow[i++%slow.length];const b=await this.q(p);if(b)apply(p,b);
    if(Date.now()-lastV>3000){const r=await this.send('ATRV');const m=r.match(/(\d+(\.\d+)?)\s*V/);if(m)D.v=+m[1];lastV=Date.now()}calcMpg()}}};
+window.nativeObd={
+ state(st,msg){if(st==='ready'){obd.up=true;obd.buf='';setSource('car');obd.init()}
+  else if(st==='lost'){obd.up=false;obd.ready=false;setConn(msg||'Disconnected. Reconnecting…')}
+  else if(st==='park'){obd.up=false;obd.ready=false;obd.rec=false;setConn(msg||'Car off: adapter released so it can sleep.')}
+  else setConn(msg||st)},
+ rx(t){obd.buf+=t}};
 /* standard SAE J1979 scaling (Wikipedia "OBD-II PIDs"); values stored in mph / °F */
 function apply(p,b){const A=b[0],B=b[1];switch(p){
  case 0x0C:D.rpm=(A*256+B)/4;break;case 0x0D:D.spd=A*0.621371;break;case 0x05:D.ect=(A-40)*9/5+32;break;case 0x0F:D.iat=(A-40)*9/5+32;break;
@@ -236,11 +246,14 @@ function calcMpg(){const kph=D.spd/0.621371;let maf=D.maf;if(maf==null){const tk
 /* ===== source switching ===== */
 function setConn(m){$('connState').textContent=m;$('srcLine').textContent=m;if(source==='car')toast(m)}
 function setSource(s){source=s;if(s==='demo'){obd.ready=false;setConn('Demo mode: sample data, not your car.')}}
-$('bConnect').onclick=()=>obd.connect(false);$('bDemo').onclick=()=>{setSource('demo');toast('Demo data')};
+$('bConnect').onclick=()=>obd.connect(false);
+document.querySelectorAll('.native-only').forEach(e=>{if(!NATIVE)e.style.display='none'});
+if(NATIVE){$('bPick').onclick=()=>AccordNative.choose();$('bSys').onclick=()=>AccordNative.openSettings('system');$('bHome').onclick=()=>AccordNative.openSettings('home');$('bFull').style.display='none';
+ setTimeout(()=>{AccordNative.keepAwake(!!S.awake);AccordNative.connect()},1200)}$('bDemo').onclick=()=>{setSource('demo');toast('Demo data')};
 
 /* ===== voice warnings ===== */
 const lastSaid={};
-function say(m,key=m){if(!S.voice||!('speechSynthesis' in window))return;const now=Date.now();if(lastSaid[key]&&now-lastSaid[key]<60000)return;lastSaid[key]=now;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.rate=1;speechSynthesis.speak(u)}catch(e){}toast('⚠ '+m,4000)}
+function say(m,key=m){if(!S.voice||(!NATIVE&&!('speechSynthesis' in window)))return;const now=Date.now();if(lastSaid[key]&&now-lastSaid[key]<60000)return;lastSaid[key]=now;if(NATIVE)AccordNative.speak(m);else try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.rate=1;speechSynthesis.speak(u)}catch(e){}toast('⚠ '+m,4000)}
 function checkWarn(){if(source!=='car'||!obd.ready)return;const L=S.lim;
  if(L.ect&&D.ect>L.ect)say('Coolant hot','ect');if(L.vlo&&D.rpm>500&&D.v<L.vlo)say('Battery voltage low','vlo');if(L.vhi&&D.v>L.vhi)say('Charging voltage high','vhi');
  if(L.trim&&(Math.abs(D.stft+D.ltft)>L.trim))say('Fuel trims way off. Possible vacuum leak.','trim');if(L.rpm&&D.rpm>L.rpm)say('Over rev','rpm')}
@@ -318,7 +331,7 @@ function tripPage(light){const mins=(Date.now()-trip.start)/60000,avg=trip.mpgN?
  c.fillStyle='#14161a';c.fillRect(0,0,gw,gh);if(data.length<2){c.fillStyle='#8d939c';c.font=`${14*d}px Figtree`;c.fillText('No recorded drive yet. Connect to the car and drive.',16*d,gh/2);return}
  const mn=Math.min(...data),mx=Math.max(...data),rg=mx-mn||1,pad=28*d;c.strokeStyle='#23262c';c.lineWidth=1;[0,.5,1].forEach(f=>{const y=pad+(gh-2*pad)*f;c.beginPath();c.moveTo(pad,y);c.lineTo(gw-8*d,y);c.stroke();c.fillStyle='#8d939c';c.font=`${11*d}px Figtree`;c.fillText((mx-rg*f).toFixed(1),4*d,y-3*d)});
  c.beginPath();data.forEach((v,i)=>{const x=pad+(gw-pad-8*d)*i/(data.length-1),y=pad+(gh-2*pad)*(1-(v-mn)/rg);i?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle='#5be39a';c.lineWidth=2*d;c.stroke()}
-$('bCsv').onclick=()=>{if(!rows.length){toast('Nothing recorded yet');return}const csv=COLS.join(',')+'\n'+rows.map(r=>r.join(',')).join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='accord-drive-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download blocked')}};
+$('bCsv').onclick=()=>{if(!rows.length){toast('Nothing recorded yet');return}const csv=COLS.join(',')+'\n'+rows.map(r=>r.join(',')).join('\n');const fn='accord-drive-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.csv';if(NATIVE){toast(AccordNative.saveFile(fn,csv),5000);return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='accord-drive-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download blocked')}};
 $('bNewDrive').onclick=()=>{if($('bNewDrive').dataset.sure){rows=[];LS.set('drive',rows);trip={dist:0,start:Date.now(),mpgSum:0,mpgN:0};$('bNewDrive').dataset.sure='';$('bNewDrive').textContent='Start new log';tripPage()}else{$('bNewDrive').dataset.sure='1';$('bNewDrive').textContent='Tap again: erase saved drive'}};
 function zeroSixty(now){if(D.spd<1){if(!z.armed){z.armed=true;z.t0=0;$('zs').textContent='Armed. Go when safe (closed road only).'}}else if(z.armed&&!z.t0){z.t0=now}
  if(z.armed&&z.t0&&D.spd>=60){z.res=(now-z.t0)/1000;z.armed=false;z.t0=0;$('zt').innerHTML=z.res.toFixed(2)+'<small>s</small>';$('zs').textContent='Last run. Stop to re-arm.'}
@@ -339,7 +352,7 @@ $('bSaveLim').onclick=()=>{LIM.forEach(([id,k])=>{const x=parseFloat($(id).value
 $('sAwake').onchange=e=>{S.awake=e.target.checked;saveS();wake()};$('sVoice').onchange=e=>{S.voice=e.target.checked;saveS()};
 $('bSay').onclick=()=>{const v=S.voice;S.voice=true;delete lastSaid.test;say('Voice warnings are working','test');S.voice=v};
 $('bFull').onclick=()=>{try{document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(()=>{})}catch(e){}};
-let lock=null;async function wake(){try{if(S.awake&&'wakeLock' in navigator&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen');else if(lock){lock.release();lock=null}}catch(e){}}
+let lock=null;async function wake(){if(NATIVE){AccordNative.keepAwake(!!S.awake);return}try{if(S.awake&&'wakeLock' in navigator&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen');else if(lock){lock.release();lock=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{wake();if(document.visibilityState==='hidden'){LS.set('drive',rows);saveS()}});wake();
 /* phone motion for g-force (used by designs when live) */
 addEventListener('devicemotion',e=>{if(source==='demo')return;const a=e.acceleration||{};if(a.x!=null){D.lat=D.lat*.8+(a.x/9.81)*.2;D.lon=D.lon*.8+(a.y/9.81)*.2}});
@@ -349,7 +362,7 @@ setSource('demo');
 const start=()=>{requestAnimationFrame(frame);const last=LS.get('page','drive');if(last&&last!=='drive')go(last);
  setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').remove(),700)},matchMedia('(prefers-reduced-motion: reduce)').matches?100:1600)};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start,start);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

@@ -29,3 +29,34 @@ the whole repo: it's private.)
   (OM p.203 severe, `schedule.csv`).
 - Unknowns to test: the Vgate's BLE service UUID (app scans a list of common ones), K-Line
   update speed, Web Bluetooth on the owner's phone, offline voice.
+
+## Android app (native, 2026-12-17)
+Owner chose a native app for the 7" Android tablet (ordered 2026-12-17) over Chrome, because
+Chrome needs a tap and a device list every start. Same page, inside a small Android shell
+(`android/`, Java, no outside libraries):
+- **Bluetooth:** native BLE (`Ble.java`). First run: pick the Vgate from a list; after that
+  it finds and connects by itself, and reconnects if the link drops. The ELM327 commands and
+  PID math stay in the page (`obd` in `app.src.html`), so Chrome and the app share them.
+- **Car power:** `DashService.java` watches charging. Power on → screen on, dash in front,
+  connect. Power off for 60 s → Bluetooth released so the Vgate can sleep (rides out the
+  power drop while cranking). Only works if the tablet's power socket goes off with the key:
+  still untested (plan file).
+- **Screen:** stays on only while charging. Full screen, landscape, back button ignored.
+  Can be set as the tablet's home app (Settings page → Change home app).
+- **Voice:** Android text-to-speech (works offline once the voice is downloaded).
+- **Drive log export:** Downloads/AccordDash/.
+- **Offline:** page and fonts are inside the APK; the page cannot reach the internet.
+
+**Build:** `android/build-apk.sh` → `android/dist/accord-dash-<version>.apk`. Needs JDK 17+
+and the Android SDK (platform 35, build-tools 35): set `sdk.dir` in `android/local.properties`.
+Bump `versionCode` and `versionName` in `android/app/build.gradle` for every release.
+
+**Signing key:** `android/keystore/` (key + passwords) is committed so any chat can build an
+update. Every build must use this key: a build signed with another key won't install over the
+old one, and uninstalling erases the app's saved settings, codes and drive log. Private repo
+only; remove before the repo is ever shared (CLAUDE.md list).
+
+**Tested 2026-12-17 (no tablet yet):** APK builds and signature verifies; the page run headless
+with a fake ELM327 went through the full start-up (ATZ … 0100) into live polling, decoded speed,
+coolant, voltage and the check-engine bit correctly, and stopped polling on "car off"; the Chrome
+version still loads clean. **Not yet run on a real Android device or the car.**

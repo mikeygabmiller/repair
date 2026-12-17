@@ -226,8 +226,21 @@ small speaker; drive log on SD, downloaded over Wi-Fi; first flash by USB from a
 later updates over Wi-Fi. Power from the accessory socket (USB). Mount spot and size
 template still needed (7" is big).
 
+## Tablet ordered, native app (owner, 2026-12-17)
+Owner ordered a 7" Android tablet and a holder (model, price and Android version not yet
+given). Software: **native Android app** chosen over the Chrome web app, because Chrome asks
+for the device list on every start (no tap-free reconnect confirmed). Built and documented in
+`dash-app/README.md` ("Android app"). Downsides told to the owner: installed from a file, not
+the Play Store (Google's developer-verification rules started 2026-09-30 in four countries,
+planned worldwide in 2027; ADB installs reported exempt; COMMUNITY/news, check Google's FAQ),
+updates are manual, and the signing key must never be lost.
+First-day checks on the tablet: install, pick the Vgate, engine codes vs MADDOX, whether the
+screen wakes when the car powers the tablet, whether the power socket goes off with the key.
+
 ## Open
-- Owner's pick for the no-phone screen (above). Whether the owner has a computer for the
+- Tablet model, Android version, price (ledger row). Whether the power socket goes off with the key
+  (the app's car-on/car-off logic depends on it).
+- Owner's pick for the no-phone screen (above): settled, tablet. Whether the owner has a computer for the
   first USB flash.
 - Vgate's BLE service UUID (nRF Connect screenshot) before the ESP32 code can connect.
 - Meaning of "notifications?".
