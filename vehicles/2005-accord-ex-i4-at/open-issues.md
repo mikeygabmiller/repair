@@ -295,8 +295,9 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   gets louder as the engine revs. It is there whenever the front RCA is plugged into the Hertz
   and stops when it's unplugged at the amp. (First report said front left only; corrected the
   same day.) The owner's recording came through almost silent, so there's no usable sample.
-- **What it points to:** alternator whine from a ground loop. The Kicker is grounded at the radio
-  case, the Hertz at its own ground point, and the RCA shield joins the two. The research flagged
+- **What it points to:** alternator whine from a ground loop. The Kicker's black wire is spliced
+  into the Eonon's black ground wire (owner, 2026-12-18: the ring on the case screw wouldn't go
+  on, so not as in guide step 8; splice method not given yet). The Hertz grounds at its own point, and the RCA shield joins the two. The research flagged
   this risk: "ground the converter where the amp grounds" (`../../mods/quiet-audio-deep-research-2026-12-15.md`,
   Fix A downsides). Before the Kicker there was no whine (`../../mods/kisloc2-install.html` step 8 note).
 - **Next, cheapest first:** (1) Kicker black ground off the radio case and taped, then test;
