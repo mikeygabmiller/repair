@@ -139,6 +139,14 @@ quoted). Not confirmed: how a Mini H1 mounts in the 7th-gen bowl (bracket or uni
 Bake-open, COMMUNITY (Retrofit Source blog): ~270°F for ~7 min if butyl-sealed. No-name
 Amazon "bi-LED projector" pairs (~$60–100) skipped: unknown beam/cutoff quality.
 
+**Cheaper still (owner asked same day, "an actual cheap option"): ACME Standard H1 bi-xenon**
+(Morimoto's budget line). Projector pair $50 (theretrofitsource.com) / $45.90 sale
+(headlightrevolution.com); full kit with ballasts + bulbs $208 (Retrofit Source, Umnitza).
+Search results 2026-12-18, recheck. Prolightz listing: needs **115 mm minimum housing depth**
+(projector 139 mm with bulb holder); shrouds need the Mini H1. Retrofit Source marks it
+not street legal in US headlights. Rough total with yard housings + butyl: ~$300 (estimate).
+Accord bowl depth not measured: measure the yard lamp before ordering.
+
 Don't: used JDM Inspire/Saber HID headlights (eBay listing exists). Fit to US wiring not
 confirmed, and Japan drives on the left, so the beam cutoff steps up on the wrong side
 (UNVERIFIED principle: check the lens/projector for an LHT marking).
