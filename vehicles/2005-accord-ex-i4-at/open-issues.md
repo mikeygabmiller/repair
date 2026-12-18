@@ -290,6 +290,19 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   phone guide with Honda's own checks for steps (1) and the pulleys:
   `../../guides/drive-belt.html` (2026-12-16).
 
+## 14. Driver-door (front left) speaker: constant noise since the KISLOC2 work (reported 2026-12-18, mileage not recorded)
+- **Owner, 2026-12-18:** after the previous day's work, the front left speaker makes a "weird
+  sound all the time" whenever the RCA cable is plugged into the Hertz; unplugging it at the amp
+  stops it. Owner's recording (online voice recorder) came through near silent (−68 dB mean), so
+  the sound type (hum, buzz, whine, static) is not known yet.
+- **What it points to:** the noise rides in on the front-left signal path (Kicker left input
+  joints, Kicker, clear RCA lead or its plug at either end), not the amp's power or ground
+  (those would hit every channel) (Claude's reasoning).
+- **Next (no tools):** knob down first; swap L/R RCA at the amp, then at the Kicker, to see
+  where the noise follows; wiggle the clear plug at both ends; note whether it changes with
+  volume, mute or engine RPM. Then, radio out: tug-test the white and white/black joints and
+  check no copper touches metal. Setup: `../../mods/kisloc2-install.html`.
+
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,
   whether the owner's Moog K80228 went in. Ben was waiting on a **grease fitting** for
