@@ -129,6 +129,16 @@ reflectors and lenses, factory beam, legal) plus the voltage-drop test (item 2 a
 with a relay harness only if the drop is over ~0.5 V. Real projector light needs about
 $450–600 (housings + name-brand projectors; estimate, not quoted).
 
+**Cheapest "nice" retrofit (owner asked 2026-12-18, strict budget).** Pick: **Morimoto Mini H1
+bi-xenon** projectors instead of bi-LED. Pair prices in search results 2026-12-18 (recheck):
+Mini H1 8.0 $165 (morimotohid.com), Mini H1 9.0 $146.20 sale (theretrofitsource.com), one
+Vivid Racing listing $86 (unclear if per pair). Cheapest name-brand bi-LED (M-LED 2.0) is still
+~$370–485 a pair. Bi-xenon needs a HID bulb + ballast per side and a high-beam solenoid hookup
+(prices not checked). Rough total with yard housings and butyl: ~$330–400 (estimate, not
+quoted). Not confirmed: how a Mini H1 mounts in the 7th-gen bowl (bracket or universal mount).
+Bake-open, COMMUNITY (Retrofit Source blog): ~270°F for ~7 min if butyl-sealed. No-name
+Amazon "bi-LED projector" pairs (~$60–100) skipped: unknown beam/cutoff quality.
+
 Don't: used JDM Inspire/Saber HID headlights (eBay listing exists). Fit to US wiring not
 confirmed, and Japan drives on the left, so the beam cutoff steps up on the wrong side
 (UNVERIFIED principle: check the lens/projector for an LHT marking).
