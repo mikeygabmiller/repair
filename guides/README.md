@@ -37,8 +37,9 @@ don't do car work: safety steps, torque specs and source labels never get simpli
 6. **Shop method first.** A backyard trick goes in a `Tip (COMMUNITY):` box and says why
    it works. No tricks on torque or safety-critical fasteners.
 7. Open with **How it works** (what the part does, one picture, a short quiz), then
-   **Before you start** (parts, tools, videos), **The steps**, **After the job** (log it), and **What I couldn't verify** (each
-   unverified item and the free place to check it).
+   **Before you start** (parts, tools, videos), **The steps**, **If something goes wrong**,
+   **After the job** (log it), and **What I couldn't verify** (each unverified item and
+   the free place to check it).
 
 ## Format
 
@@ -54,8 +55,24 @@ procedure: procedures/accord-2005-oil-change.md
 time: About 1 hour (estimate)
 level: Easy
 drivable: Yes, once the new oil is in
+log: oil,oil-filter
 ---
 ```
+
+`log:` adds a **Log this job** box at the end (heading id `log-this-job`): the owner fills
+in date, odometer, cost and parts, and copies one block into the chat with the `ledger.csv`
+row(s) and the real time each part took (from when each step was ticked). Its value is the
+`schedule.csv` key(s), comma-separated, the same keys the checklists page uses; the builder
+warns on a key that isn't in `schedule.csv`. A job with no schedule key: add
+`log-kind: repair` (or `mod`) and put a short item name in `log:`.
+
+Every page with steps also gets, with nothing to write: a **Next: step N** button in the
+top bar (first unticked step), **Keep screen on** (hidden where the phone can't),
+**Bigger text**, **Start over** (tap twice), tap-any-picture full screen with tap-to-zoom,
+and a print layout. A list item written `- [ ] text` becomes a tick box (shopping and tool
+lists); it is saved like the steps but doesn't count toward the step bar. Add an
+**If something goes wrong** section (symptom → first thing to do, each labeled) after the
+last step.
 
 Long jobs: group the steps under `## Part N: <what>` headings (step numbers keep counting)
 and open with a short "at a glance" list linking each part. A jump link inside the page is

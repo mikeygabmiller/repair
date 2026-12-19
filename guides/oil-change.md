@@ -5,6 +5,7 @@ procedure: procedures/accord-2005-oil-change.md
 time: About 1 hour (estimate)
 level: Easy
 drivable: Yes, once the new oil is in
+log: oil,oil-filter
 ---
 
 ## How it works

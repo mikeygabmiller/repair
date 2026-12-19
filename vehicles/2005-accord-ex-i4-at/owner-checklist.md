@@ -23,7 +23,9 @@ chat files it (photos → `sources/photos/`, paperwork → `receipts/`).
       colour. **ATF** dipstick (engine hot): level, colour, smell. Photos. (Decides how
       urgent the shop fluid jobs are.)
 - [ ] **Drive belt** close-up of the ribbed side + the tensioner's indicator marks
-      (`procedures/accord-2005-drive-belt.md`).
+      (`procedures/accord-2005-drive-belt.md`). On belt day, also: the whole belt path
+      from above, and the wrench seated on the tensioner pulley bolt, handle up. These
+      three replace Honda's drawings in `guides/drive-belt.html` (steps 3, 8, 9).
 - [ ] **Airbox**: how the cover is fastened (clips or screws), and the intake tube between
       airbox and throttle body: is there a **sensor plugged into it** (MAF)? Decides which
       intake kit could even fit (`mods/README.md`). Photo the sensor and any number on it,

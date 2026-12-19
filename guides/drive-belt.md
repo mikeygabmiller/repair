@@ -5,6 +5,7 @@ procedure: procedures/accord-2005-drive-belt.md
 time: About 1 hour, allow 2 the first time (estimate)
 level: Easy to medium
 drivable: No while the belt is off. A bad pulley found on the way can keep it parked.
+log: drive-belt
 ---
 
 ## The whole job at a glance
@@ -17,8 +18,11 @@ Five parts. Tap a part to jump to it. Tick each step as you go; the bar at the t
 4. **[Put the new belt on](#part-4-put-the-new-belt-on)** (steps 20–26, about 15 min).
 5. **[Start it and test](#part-5-start-it-and-test)** (steps 27–33, about 15 min).
 
+Stuck or something looks wrong? **[If something goes wrong](#if-something-goes-wrong)**.
+Done? **[Log this job](#log-this-job)** at the bottom.
+
 Times are Claude's estimates (UNVERIFIED). iFixit says 30 min–1 h and CarParts.com says
-80 min for the whole job (COMMUNITY).
+80 min for the whole job (COMMUNITY). Your ticks time each part; the log box shows them.
 
 Stop: Never run the engine with the belt off. This one belt turns the water pump, so no
 belt means no cooling (VERIFIED: Honda's water pump check starts "Remove the drive belt",
@@ -80,28 +84,30 @@ OM pp.202–203).
 
 Pick a day off, in daylight. The car can't move while the belt is off.
 
-**Buy:**
+**Buy** (tick each one as you get it):
 
-- Honda **38920-RAA-A03** "Belt, Compressor", listed for the 2005 Accord 4-door EX-L
-  (Honda parts catalog via HondaPartsNow, 2026-12-16: $52.21 sale, $74.37 list). Give the
-  counter your VIN to confirm. `parts.md`.
-- **Not** 31110-RAA-A02 or -A03: the catalog lists those only for the 2003–05 DX and
-  2003–04 Element. Older notes here named 31110-RAA-A02; that was wrong.
-- Or Gates K070701 (COMMUNITY: finditparts listing, cross-referenced to 38920-RAA-A02/A03).
-  Dayco 5070700 and Bando 7PK1781 show up in parts listings and YouTube video descriptions
-  too (COMMUNITY; cross-reference not confirmed). A belt isn't a safety part, so the brand
-  is your call. Claude's lean: Honda or Gates.
+- [ ] **The belt:** Honda **38920-RAA-A03** "Belt, Compressor", listed for the 2005 Accord
+  4-door EX-L (Honda parts catalog via HondaPartsNow, 2026-12-16: $52.21 sale, $74.37
+  list). Give the counter your VIN to confirm. `parts.md`. Or Gates K070701 (COMMUNITY:
+  finditparts listing, cross-referenced to 38920-RAA-A02/A03).
 
-**Tools:**
+**Not** 31110-RAA-A02 or -A03: the catalog lists those only for the 2003–05 DX and 2003–04
+Element. Older notes here named 31110-RAA-A02; that was wrong. Dayco 5070700 and Bando
+7PK1781 show up in parts listings and YouTube video descriptions too (COMMUNITY;
+cross-reference not confirmed). A belt isn't a safety part, so the brand is your call.
+Claude's lean: Honda or Gates.
 
-- **A long wrench for the tensioner:** a free loaner belt tool kit from a parts store
+**Tools** (tick each one as it goes in the box):
+
+- [ ] **A long wrench for the tensioner:** a free loaner belt tool kit from a parts store
   (UNVERIFIED: stock and deposit vary, call first; see `mods/tools-plan.md`), or a socket on
   your 25 in breaker bar.
-- **14 mm socket, and a 15 mm too.** CarParts.com and iFixit use 14 mm; one 1A Auto video
-  used 15 mm (COMMUNITY). Honda's tool page lists a belt wrench with 14 and 19 mm 12-point
-  heads (VERIFIED: charm.li, Drive Belt › Tools and Equipment).
-- Wrench for the battery clamp (10 mm on most cars, UNVERIFIED: try it).
-- Headlamp, gloves, safety glasses, clean rags, your phone.
+- [ ] **14 mm socket, and a 15 mm too.** CarParts.com and iFixit use 14 mm; one 1A Auto
+  video used 15 mm (COMMUNITY). Honda's tool page lists a belt wrench with 14 and 19 mm
+  12-point heads (VERIFIED: charm.li, Drive Belt › Tools and Equipment).
+- [ ] Wrench for the battery clamp (10 mm on most cars, UNVERIFIED: try it).
+- [ ] Headlamp, gloves, safety glasses, clean rags, your phone (charged).
+- [ ] Your radio's anti-theft code, written down. Step 30 needs it.
 
 ```video
 id: GrdwGjmnUyQ
@@ -145,6 +151,11 @@ Find the pointer on the tensioner, next to the power steering pump. Take a photo
 file: guides/images/drive-belt-honda-ind.svg
 kind: honda
 caption: A = the pointer. B = its OK zone (shaded green by Claude).
+```
+
+```photo-wanted
+slot: pointer
+what: Close-up of your tensioner pointer and its marks, old belt on. It replaces Honda's drawing here.
 ```
 
 Why: You'll compare this photo with the pointer while the engine runs, and again with the
@@ -213,6 +224,11 @@ handle up, like Honda's picture.
 file: guides/images/drive-belt-honda-rel.svg
 kind: honda
 caption: Honda's picture of this step. A = tensioner pulley center bolt, B = belt. The red arrow is Honda's arrow, colored by Claude.
+```
+
+```photo-wanted
+slot: wrench-on
+what: Your wrench seated on the tensioner pulley bolt, handle up, before you push. Shows the real angle on your car.
 ```
 
 Why: A wrench that's only half on slips and rounds the bolt.
@@ -429,6 +445,43 @@ zone (UNVERIFIED: Claude's advice).
 
 Why: A belt slightly off a groove can walk further once it has run.
 
+## If something goes wrong
+
+Find what you see. Do the first thing it says.
+
+**Engine running:**
+
+- **Temperature needle climbing, or steam.** This belt turns the water pump (VERIFIED:
+  charm.li). Engine off and check the belt is on pulley 4 (UNVERIFIED: Claude's advice; with
+  the belt off the pump, idling can't cool it). Steam: don't open the hood until it stops
+  (VERIFIED: OM pp.256–257).
+- **Battery (charging) light on.** It means the system isn't charging (VERIFIED: OM p.259).
+  Here at home: engine off, check the belt is on the alternator pulley (3), then step 25.
+- **Squeal.** Recheck step 25 for a rib off its groove (UNVERIFIED: Claude's advice). Wipe
+  any oil off the pulleys: Honda says keep fluid and grease off them (VERIFIED: charm.li).
+  Then check the pointer, step 26.
+- **Steering suddenly heavy.** The belt may be off the power steering pulley (1). Engine off
+  and look (UNVERIFIED: Claude's advice).
+- **Pointer moves when the engine starts.** Worn tensioner: Honda says replace it (VERIFIED:
+  charm.li). See [Extra jobs](#extra-jobs-only-if-a-check-failed).
+
+**While you work:**
+
+- **The tensioner won't move.** Recheck step 9: wrench fully on the tensioner pulley bolt
+  (2), pushing clockwise. Never hammer it.
+- **The new belt won't reach the last pulley.** Let the tensioner back. Make sure every rib
+  already on sits in its groove. Push the tensioner all the way, then try again
+  (UNVERIFIED: Claude's advice).
+- **Pointer outside the OK zone with the new belt.** Honda says it must sit in the zone
+  (VERIFIED: charm.li). Check the part number and your step 8 photos before starting it.
+- **Car won't start, or only clicks.** Check the battery negative clamp is on and tight,
+  step 28 (UNVERIFIED: Claude's advice).
+- **Radio asks for a code.** Normal after the battery was off. Enter your code, step 30.
+- **The new belt frays or jumps off within days.** A pulley may be wobbling or out of line
+  (UNVERIFIED: common cause). Leave the car parked and tell Claude.
+- **A bolt rounds, a part breaks, or anything else.** Stop. Take a photo and tell Claude
+  before forcing anything.
+
 ## Extra jobs (only if a check failed)
 
 These are bigger jobs. Ask Claude for a full plan first.
@@ -462,9 +515,10 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
 
 ## After the job
 
-- Tell Claude the odometer reading, the belt brand and number, the price, and anything
-  Part 3 found. It goes in `log.md` and `ledger.csv`.
-- Take the "Picture wanted" photo in step 8. It makes this guide better.
+- Fill in [Log this job](#log-this-job) below: odometer, belt brand and number, price, and
+  anything Part 3 found. Copy it into the chat. It goes in `log.md` and `ledger.csv`.
+- Take the "Picture wanted" photos (steps 3, 8 and 9) and send them to Claude. They
+  replace Honda's drawings with pictures of your own car.
 
 ## What I couldn't verify
 
@@ -480,5 +534,7 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
   named source. Free check: the videos above show the same job; compare with your car.
 - Tensioner pulley part number: Honda parts catalog by VIN, free.
 - The third auto-tensioner bolt's torque: library Chilton or ALLDATA.
-- Part times and "about 1 hour": estimates, not from a manual. Time yourself and tell
-  Claude; it goes in `log.md`.
+- Part times and "about 1 hour": estimates, not from a manual. Your ticks record the real
+  times; the log box adds them to what you paste.
+- The "If something goes wrong" causes marked UNVERIFIED: Claude's general knowledge.
+  Free check: the library's Chilton or ALLDATA troubleshooting pages.

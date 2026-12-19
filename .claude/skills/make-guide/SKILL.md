@@ -27,7 +27,9 @@ part sits on this car unless a source or owner photo shows it.
 One action per step, short sentences, a `Why:` on every step, `Stop:` for danger,
 `Check:` for how to tell it worked, `Tip (COMMUNITY):` for backyard tricks with why they
 work (none on torque or safety-critical fasteners). Say how long and whether the car is
-drivable during the job.
+drivable during the job. Front matter `log: <schedule.csv key(s)>` adds the "Log this job"
+box; parts and tools lists use `- [ ]` tick boxes; add an "If something goes wrong"
+section after the last step (format: `guides/README.md`).
 
 ## 4. Pictures
 - **Never hand-drawn diagrams** (owner's rule, 2026-12-16). Realistic AI images for
@@ -36,7 +38,8 @@ drivable during the job.
   page at 400 px wide.
 - Owner photos in `sources/photos/` that show this job → `photo` blocks. Next best: real
   photos of the same model and engine from iFixit (`kind: community`, credited; how-to in
-  `guides/README.md`, "Pictures"). Missing shots →
+  `guides/README.md`, "Pictures"). Honda service-manual drawings: trace them sharp with
+  `tools/trace.py` (owner, 2026-12-19; never a blown-up scan). Missing shots →
   `photo-wanted` blocks (and the shot list goes in `V/owner-checklist.md`).
 - Videos: search YouTube for 2003–07 Accord 2.4 videos of the job, confirm each with
   the oEmbed curl in `guides/README.md`, copy title and channel exactly. No start times
