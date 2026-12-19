@@ -300,10 +300,13 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   on, so not as in guide step 8; splice method not given yet). The Hertz grounds at its own point, and the RCA shield joins the two. The research flagged
   this risk: "ground the converter where the amp grounds" (`../../mods/quiet-audio-deep-research-2026-12-15.md`,
   Fix A downsides). Before the Kicker there was no whine (`../../mods/kisloc2-install.html` step 8 note).
-- **Next, cheapest first:** (1) Kicker black ground off the radio case and taped, then test;
-  (2) Kicker ground run to the Hertz's ground point; (3) check the Hertz ground (bare metal,
-  tight, short) and the battery clamps; (4) RCA ground loop isolator; (5) AudioControl LC1i
-  (Fix B; has a ground isolation switch).
+- **Owner, 2026-12-19:** the Kicker's black wire now goes into the Hertz's GND terminal,
+  twisted around the amp's ground wire. The whine is still there, "maybe a little quieter".
+- **Next, cheapest first:** (1) tug-test the Kicker wire in the GND terminal; (2) amp knobs
+  lower, radio louder (less gain = less whine); (3) check the Hertz ground (bare metal, tight)
+  and the battery clamps, plus a meter check: DC volts from the amp GND terminal to battery
+  negative, engine running; (4) RCA ground loop isolator at the amp inputs; (5) AudioControl
+  LC1i (Fix B; has a ground isolation switch).
 
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,
