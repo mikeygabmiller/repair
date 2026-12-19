@@ -46,7 +46,7 @@ drive belt, and remove the drive belt. Install the new belt in the reverse order
 removal." (VERIFIED: charm.li, Drive Belt › Service and Repair.)
 
 ```photo
-file: guides/images/drive-belt-honda-loc.png
+file: guides/images/drive-belt-honda-loc.svg
 kind: honda
 caption: The six pulleys, numbered by Claude from Honda's drawing (UNVERIFIED until your step 8 photo matches). 1 power steering (top), 2 tensioner, 3 alternator, 4 water pump, 5 crankshaft (bottom left), 6 A/C (bottom right).
 ```
@@ -142,7 +142,7 @@ Why: Every later step names a pulley by its number.
 Find the pointer on the tensioner, next to the power steering pump. Take a photo of it.
 
 ```photo
-file: guides/images/drive-belt-honda-ind.png
+file: guides/images/drive-belt-honda-ind.svg
 kind: honda
 caption: A = the pointer. B = its OK zone (shaded green by Claude).
 ```
@@ -210,7 +210,7 @@ Fit the wrench all the way onto the center bolt of the **tensioner pulley (2)**.
 handle up, like Honda's picture.
 
 ```photo
-file: guides/images/drive-belt-honda-rel.png
+file: guides/images/drive-belt-honda-rel.svg
 kind: honda
 caption: Honda's picture of this step. A = tensioner pulley center bolt, B = belt. The red arrow is Honda's arrow, colored by Claude.
 ```
@@ -270,7 +270,7 @@ Source: charm.li, Water Pump › Testing and Inspection. A little "weeping" from
 holes is normal.
 
 ```photo
-file: guides/images/drive-belt-honda-wp.png
+file: guides/images/drive-belt-honda-wp.svg
 kind: honda
 caption: Water pump pulley. A = bleed holes, where a little weeping is normal.
 ```
@@ -324,7 +324,7 @@ Open your step 8 photos. The order below is Claude's reading of Honda's drawing
 (UNVERIFIED): if your photo looks different, your photo wins.
 
 ```photo
-file: guides/images/drive-belt-honda-loc.png
+file: guides/images/drive-belt-honda-loc.svg
 kind: honda
 caption: Same map as above. 1 power steering, 2 tensioner, 3 alternator, 4 water pump, 5 crankshaft, 6 A/C. Ribs on blue, flat back on orange.
 ```
@@ -365,7 +365,7 @@ Shine your light along each grooved pulley (1, 3, 5, 6). Every rib must sit in a
 none hanging off the front or back edge.
 
 ```photo
-file: guides/images/drive-belt-honda-seat.png
+file: guides/images/drive-belt-honda-seat.svg
 kind: honda
 caption: Honda, "make sure that the belt is properly positioned on the pulleys." A = belt, B = pulley.
 ```
@@ -438,7 +438,7 @@ These are bigger jobs. Ask Claude for a full plan first.
   not looked up.
 
 ```photo
-file: guides/images/drive-belt-honda-tpb.png
+file: guides/images/drive-belt-honda-tpb.svg
 kind: honda
 caption: Tensioner pulley B comes off with bolt A. Honda's label shows the bolt torque.
 ```

@@ -27,3 +27,11 @@ Other pages (base + path):
 
 Not found on charm.li: a flat belt-routing chart for the 2.4 L, the indicator range in
 millimeters (only the drawing), and the third auto-tensioner bolt's torque.
+
+Original scans used in the belt guide, saved 2026-12-19 in `charm-drawings/` (downloaded
+2026-12-16) and traced sharp by `tools/trace.py` into `guides/images/drive-belt-honda-*.svg`:
+680526525 (location drawing, Diagrams page; guide uses the belt area, crop
+385,690,650,1035) → `-loc`; 680325802 (indicator, Testing and Inspection) → `-ind`;
+680397281 (release, Service and Repair) → `-rel`; 1050220734 (belt seated, P/S pump page)
+→ `-seat`; 746221782 (tensioner pulley bolt) → `-tpb`; 764829124 (water pump bleed holes)
+→ `-wp`.

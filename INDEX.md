@@ -40,6 +40,8 @@ Latest big update: `overnight-summary-2026-11-10.md`.
   500k table.
 - `tools/checklists.py`: builds `procedures/checklists.html`, the phone checklists page.
 - `tools/guides.py`: builds the picture-and-video guides (`guides/*.md` → `.html`).
+- `tools/trace.py`: traces a Honda service-manual scan into a sharp .svg for a guide
+  (originals in `sources/charm-drawings/`; needs potrace).
 - `tools/make_test_tones.py`: makes the 400 Hz beep file for the quiet-stereo meter test.
 - `.claude/settings.json` + `.claude/hooks/`: automatic checks (session start, after each
   edit, before Claude finishes). See CLAUDE.md "Automations".

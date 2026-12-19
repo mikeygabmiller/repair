@@ -76,10 +76,17 @@ A paragraph starting with one of these words becomes a coloured box:
 Blocks (fenced with three backticks and the block name):
 
 - **`photo`**: `file:` path from the repo root, `kind: real` or `kind: ai`, `caption:`.
-  `kind: honda` = a Honda factory service-manual drawing (added 2026-12-16 for the belt
-  guide; owner hasn't ruled yet whether factory drawings fit the "no hand-drawn diagrams"
-  rule; remove them if not). The builder shrinks it to 1200 px and embeds it; `kind: ai` adds the "AI image: not your
-  car" badge. A `diagram` block is refused (no hand-drawn diagrams).
+  `kind: honda` = a Honda factory service-manual drawing. **Owner, 2026-12-19: use them as
+  the source of truth, but as sharp copies, not blown-up fuzzy scans.** Save Honda's
+  original scan in `sources/charm-drawings/<charm image id>.png`, then trace it:
+  `python3 tools/trace.py sources/charm-drawings/<id>.png guides/images/<job>-honda-<name>.svg
+  [--crop x0,y0,x1,y1]` (needs `apt-get install -y potrace`). The trace follows Honda's own
+  pixels, so nothing is redrawn by hand. Claude's colored marks (circles, numbers, labels)
+  go between the `<!-- marks -->` comments in the .svg, in the original's pixel
+  coordinates; re-tracing keeps them. Compare the trace with the original before using it.
+  The builder embeds an .svg as-is (sharp at any zoom) and shrinks other pictures to
+  1200 px JPEG; `kind: ai` adds the "AI image: not your car" badge. A `diagram` block is
+  refused (no hand-drawn diagrams).
 - **`photo-wanted`**: `what:` the shot to take next time. Shows a dashed box, so the guide
   gets better each time the job is done.
 - **`video`**: `id:` (the 11 characters after `v=`), `title:`, `channel:`, `watch:` what to
@@ -93,7 +100,7 @@ Owner's rule (2026-12-16): **realistic pictures only, never hand-drawn diagrams.
 
 0. **Order to fill a picture spot:** the owner's photo of this car → a real photo of the
    same model and engine from a source whose license allows reuse (below) → a Honda
-   service-manual drawing → a realistic AI image.
+   service-manual drawing, traced sharp with `tools/trace.py` → a realistic AI image.
 1. **Real photos win.** The owner's own photos of this car (`sources/photos/`) are the
    only pictures that can show where a part really is. Every guide lists the shots it
    still needs in `photo-wanted` boxes.

@@ -107,23 +107,28 @@ def photo(f, warn):
     if not path.is_file():
         warn(f"photo {f.get('file')} not found (path is from the repo root)")
         return ""
-    try:
-        from PIL import Image, ImageOps
-        im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-        im.thumbnail((1200, 1200))
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=78, optimize=True)
-        data = buf.getvalue()
-    except ImportError:
-        data = path.read_bytes()
-    uri = "data:image/jpeg;base64," + base64.b64encode(data).decode()
+    if path.suffix.lower() == ".svg":
+        # Traced line drawings (tools/trace.py): embedded as-is, sharp at any zoom.
+        uri = "data:image/svg+xml;base64," + base64.b64encode(path.read_bytes()).decode()
+    else:
+        try:
+            from PIL import Image, ImageOps
+            im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+            im.thumbnail((1200, 1200))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=78, optimize=True)
+            data = buf.getvalue()
+        except ImportError:
+            data = path.read_bytes()
+        uri = "data:image/jpeg;base64," + base64.b64encode(data).decode()
     badge = ""
     if f.get("kind", "").lower() == "ai":
         badge = ('<span class="ai">AI image: shows the idea, not your car. Never a source for '
                  'where a part is or any number.</span> ')
     elif f.get("kind", "").lower() == "honda":
-        badge = ('<span class="ai">Honda factory drawing (service manual): this engine. '
-                 'Marks and labels in color added by Claude.</span> ')
+        traced = " Traced to sharp lines by computer from Honda's scan." if path.suffix.lower() == ".svg" else ""
+        badge = ('<span class="ai">Honda factory drawing (service manual): this engine.'
+                 f'{traced} Marks and labels in color added by Claude.</span> ')
     elif f.get("kind", "").lower() == "community":
         if not f.get("credit"):
             warn(f"photo {f.get('file')}: kind: community needs a credit: line (who, license, link)")
