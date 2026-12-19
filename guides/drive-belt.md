@@ -451,19 +451,31 @@ Find what you see. Do the first thing it says.
 
 **Engine running:**
 
-- **Temperature needle climbing, or steam.** This belt turns the water pump (VERIFIED:
-  charm.li). Engine off and check the belt is on pulley 4 (UNVERIFIED: Claude's advice; with
-  the belt off the pump, idling can't cool it). Steam: don't open the hood until it stops
-  (VERIFIED: OM pp.256–257).
-- **Battery (charging) light on.** It means the system isn't charging (VERIFIED: OM p.259).
-  Here at home: engine off, check the belt is on the alternator pulley (3), then step 25.
-- **Squeal.** Recheck step 25 for a rib off its groove (UNVERIFIED: Claude's advice). Wipe
-  any oil off the pulleys: Honda says keep fluid and grease off them (VERIFIED: charm.li).
+- **Temperature needle climbing, or steam.** On the road, pull over first: P, parking
+  brake, accessories off, hazards on (VERIFIED: OM p.256). Steam: engine off, and open the
+  hood only once the steam stops (VERIFIED: OM p.256). No steam: Honda says leave it idling
+  and watch the gauge (VERIFIED: OM p.256). Right after this job, Claude says engine off
+  instead (UNVERIFIED: Claude's advice). Why: this belt turns the water pump (VERIFIED:
+  charm.li, Water Pump › Testing and Inspection), so with the belt off pulley 4, idling
+  can't cool it. The manual ranks higher; this advice is for this job only. Key in your
+  pocket, then look at pulley 4 without touching: everything is extremely hot (VERIFIED:
+  OM p.256). Never open the radiator cap hot (VERIFIED: OM p.257).
+- **Battery (charging) light on.** The battery isn't being charged (VERIFIED: OM p.259). On
+  the road, Honda says: everything electrical off, keep the engine running, go straight to
+  help (VERIFIED: OM p.259). In the driveway, Claude says engine off, key in your pocket,
+  so you can look safely (UNVERIFIED: Claude's advice; the manual ranks higher). Check the
+  belt is on the alternator pulley (3), then step 25.
+- **Squeal.** Engine off, key in your pocket. Recheck step 25 for a rib off its groove
+  (UNVERIFIED: Claude's advice). Wipe any oil off the pulleys: Honda says keep fluid and
+  grease off them (VERIFIED: charm.li, Power Steering Pump › Removal and Installation).
   Then check the pointer, step 26.
-- **Steering suddenly heavy.** The belt may be off the power steering pulley (1). Engine off
-  and look (UNVERIFIED: Claude's advice).
+- **Steering suddenly heavy.** The belt may be off the power steering pulley (1). Engine
+  off, key in your pocket, and look (UNVERIFIED: Claude's advice).
+- **Belt found off a pulley.** Key in your pocket, battery negative off (step 7), then redo
+  steps 20–26 (UNVERIFIED: Claude's advice; same reason as step 7).
 - **Pointer moves when the engine starts.** Worn tensioner: Honda says replace it (VERIFIED:
-  charm.li). See [Extra jobs](#extra-jobs-only-if-a-check-failed).
+  charm.li, Drive Belt Tensioner › Testing and Inspection). See
+  [Extra jobs](#extra-jobs-only-if-a-check-failed).
 
 **While you work:**
 
@@ -473,10 +485,12 @@ Find what you see. Do the first thing it says.
   already on sits in its groove. Push the tensioner all the way, then try again
   (UNVERIFIED: Claude's advice).
 - **Pointer outside the OK zone with the new belt.** Honda says it must sit in the zone
-  (VERIFIED: charm.li). Check the part number and your step 8 photos before starting it.
+  (VERIFIED: charm.li, Drive Belt › Testing and Inspection). Check the part number and
+  your step 8 photos before starting it.
 - **Car won't start, or only clicks.** Check the battery negative clamp is on and tight,
   step 28 (UNVERIFIED: Claude's advice).
-- **Radio asks for a code.** Normal after the battery was off. Enter your code, step 30.
+- **Radio asks for a code.** Normal after the battery was off: it shows "CODE" (VERIFIED:
+  OM p.148). Enter your code, step 30.
 - **The new belt frays or jumps off within days.** A pulley may be wobbling or out of line
   (UNVERIFIED: common cause). Leave the car parked and tell Claude.
 - **A bolt rounds, a part breaks, or anything else.** Stop. Take a photo and tell Claude
@@ -517,8 +531,8 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
 
 - Fill in [Log this job](#log-this-job) below: odometer, belt brand and number, price, and
   anything Part 3 found. Copy it into the chat. It goes in `log.md` and `ledger.csv`.
-- Take the "Picture wanted" photos (steps 3, 8 and 9) and send them to Claude. They
-  replace Honda's drawings with pictures of your own car.
+- Take the "Picture wanted" photos (steps 3, 8 and 9) and send them to Claude. The step 3
+  and 9 photos replace Honda's drawings; the step 8 photo becomes the routing picture.
 
 ## What I couldn't verify
 
@@ -538,3 +552,6 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
   times; the log box adds them to what you paste.
 - The "If something goes wrong" causes marked UNVERIFIED: Claude's general knowledge.
   Free check: the library's Chilton or ALLDATA troubleshooting pages.
+- Engine off for overheating or the battery light right after this job: Claude's advice.
+  It differs from the owner's manual (idle if no steam, OM p.256; keep running with the
+  battery light, OM p.259). Free check: library Chilton or ALLDATA troubleshooting.
