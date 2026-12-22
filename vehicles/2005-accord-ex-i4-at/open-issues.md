@@ -307,6 +307,12 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   and the battery clamps, plus a meter check: DC volts from the amp GND terminal to battery
   negative, engine running; (4) RCA ground loop isolator at the amp inputs; (5) AudioControl
   LC1i (Fix B; has a ground isolation switch).
+- **2026-12-22:** the owner has an RCA ground loop isolator from Amazon (brand, model and price not
+  given); not installed yet. Plan: in line at the Hertz **FRONT IN**, key off, knobs at MIN. No
+  other radio RCA may stay plugged into the amp, or it bypasses the isolator. If the whine stays,
+  move the Kicker's black wire back to the radio's ground **with the isolator in**: on the amp's
+  GND it still ties the Kicker to the amp around the isolator (Claude's reasoning, UNVERIFIED).
+  Compare bass before and after: the sub copies the front input, so a loss would hit it too.
 
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,
