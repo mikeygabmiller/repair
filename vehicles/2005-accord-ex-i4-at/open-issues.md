@@ -318,7 +318,8 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   plugged into the amp, or it bypasses the isolator. If the whine stays, move the Kicker's black wire
   back to the radio's ground with the isolator in: on the amp's GND it still ties the Kicker to the amp
   around the isolator (Claude's reasoning, UNVERIFIED). Compare bass before and after: the sub
-  copies the front input. Not known: whether the Kicker box is still behind the radio.
+  copies the front input. The Kicker box is behind the radio (owner, 2026-12-22), so the radio comes out.
+  Picture: [`sni1-install-diagram.jpg`](../../mods/sni1-install-diagram.jpg).
 
 ## Loose ends to record (no action needed, just write them down when known)
 - From Ben's invoice (2026-10-27): date, mileage, ABS sensor brand and part number,
