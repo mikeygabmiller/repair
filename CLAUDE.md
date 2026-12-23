@@ -57,6 +57,9 @@ or diff with torque specs, capacities, part numbers or safety-critical steps bef
 owner sees it. Edits made through Bash skip the after-edit hook, so prefer Edit/Write for
 notes files.
 
+**"ACCORD GARAGE REPORT" pasted in a chat (or a photo of it):** the owner's usage log from the dash app. Follow the
+"Report for Claude" steps in `mods/accord-garage/README.md`.
+
 **No artifacts, ever (owner, 2026-12-17: "NEVER MAKE ARTIFACTS I CANT VIEW THEM").** The owner
 can't view Claude artifacts. Mockups and visual work: render PNGs (Playwright) and send them
 with SendUserFile; the source .html lives in the repo. Applies to everything, not just guides.

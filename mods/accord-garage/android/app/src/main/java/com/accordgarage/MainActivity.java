@@ -2,6 +2,8 @@ package com.accordgarage;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -73,8 +75,21 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 
+    private void send(String text) {
+        Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Accord Garage report").putExtra(Intent.EXTRA_TEXT, text);
+        try { startActivity(Intent.createChooser(i, "Send the report")); }
+        catch (Exception e) { Toast.makeText(this, "Couldn't open the share list. Take a photo of the report instead.", Toast.LENGTH_LONG).show(); }
+    }
+
+    private void copy(String text) {
+        getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Accord Garage report", text));
+    }
+
     /** window.GarageNative */
     private class Bridge {
+        /** The report leaves the device only through the share list the owner picks from, or the clipboard. */
+        @JavascriptInterface public void share(String text) { runOnUiThread(() -> send(text)); }
+        @JavascriptInterface public void copyText(String text) { runOnUiThread(() -> copy(text)); }
         /** Keep the screen lit on job and roadside pages, when hands are dirty. */
         @JavascriptInterface public void keepOn(boolean on) {
             runOnUiThread(() -> { if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });
