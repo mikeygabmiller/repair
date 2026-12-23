@@ -109,6 +109,8 @@ slide, new wobble) is inspected.** Last known mileage: 139,032 (2026-10-21).
      front wheel has been off several times.
   2. Narrow it down on a drive: at what speeds it starts and stops; steering wheel or seat;
      light vs hard throttle. Write the answers here.
+     The Shake Detective phone app (`mods/shake-detective/README.md`, untested on the car) can record this,
+     at local-road speeds until item 11 is inspected.
   3. Have a shop confirm the new right axle's inner joint is fully seated in the
      transmission (Chilton checklist item 15).
   4. Tires: look for bulges and uneven wear; get a wheel balance at a tire shop.
