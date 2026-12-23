@@ -202,3 +202,23 @@ dialog .big{background:var(--ink);color:#fff;margin-top:16px;border-radius:12px}
 .wrap{padding-bottom:calc(104px + var(--badge,0px) + env(safe-area-inset-bottom))}
 .toast{bottom:calc(92px + var(--badge,0px) + env(safe-area-inset-bottom))}
 dialog .in{padding-bottom:calc(20px + var(--badge,0px) + env(safe-area-inset-bottom))}
+
+/* ---- clearer job screen, guides and the report ---- */
+.lab{grid-column:1/-1;font-size:16px;line-height:1.35;color:var(--pale)}.lab b{color:#fff}
+.pin{transition:opacity .15s}.pin.dim{opacity:.38}
+.say{min-height:0;font-size:18px}
+.glow.red{background:radial-gradient(#ffb3a6f0 0,#ff2a18c0 26%,transparent 66%)}
+.dock .big.ready{animation:ready 1.2s ease-in-out infinite alternate}@keyframes ready{from{box-shadow:0 0 0 0 #fff0}to{box-shadow:0 0 0 4px #fff}}
+.proof{margin:0 14px 14px;padding:12px 14px;border-radius:12px;background:var(--deep);font-weight:600}.proof.ok{background:var(--canary);color:var(--ink)}
+.car .kind{display:block;font-size:15px;margin-top:2px}
+.rowpad{margin:22px 16px 0;width:calc(100% - 32px)}
+.guide h3{font-size:21px;margin:16px 0 4px}.guide ol{padding-left:22px}.guide li+li{margin-top:6px}.guide dl{margin:0}.guide dt{font-weight:600;margin-top:8px}.guide dd{margin:0}
+.guide .small{margin:4px 2px 0}dialog .big.alt{background:none;color:var(--ink);border:2px solid #172b4566;margin-top:10px}dialog .big:disabled{opacity:.45}
+.guide textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid #172b4566;padding:12px;font:17px/1.4 Barlow,sans-serif;color:var(--ink);margin-top:10px;background:#fff}
+#coachline{display:block;color:var(--canary);margin-top:6px}
+.pin,.key,.tools button,.places button{scroll-margin:70px 0 calc(110px + var(--badge,0px))}
+.how{padding-left:22px;margin-top:6px}.how li+li{margin-top:4px}details{margin-top:18px}summary{min-height:44px;font-weight:600;display:flex;align-items:center;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,monospace;background:var(--deep);padding:12px;border-radius:12px;user-select:text;-webkit-user-select:text}
+/* pop-up messages never block a tap; on a job they sit at the top, away from the buttons */
+.toast{pointer-events:none}
+body:has(#scene) .toast{top:calc(66px + env(safe-area-inset-top));bottom:auto;animation-name:drop}

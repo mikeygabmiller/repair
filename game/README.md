@@ -9,7 +9,7 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
 
 - **Version 3 (2026-12-23, owner: "different accords come in with different problems in all
   areas"):** three different Accords wait in the lot, always from three different areas.
-  37 faults in 8 areas.
+  59 faults in 12 areas.
 - `src/areas.js`: brakes, misfire, overheating, wheels and steering, idle and power, lights,
   oil leaks. Each has photos, tools, faults, the evidence that proves each one, and hints.
   `node src/areas.test.js` plays every fault by its hints and checks that no fault can be
@@ -21,6 +21,29 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
 - `build.py` writes `site/`. Edit `src/`, never `site/*.html`.
 - **Deploy** a copy of `site/` only. Never deploy the repo: it's private.
 - Progress is saved in the phone's browser only.
+
+- `src/guide.js`: "Where to start" for every area (how it works, the order to test, what each
+  tool answers, which spots a tool fits) and the difficulty label.
+- `src/report.js`: the play log, the report, the help sheet, and the walk-through for the
+  no-start car. `node src/walk.test.js <url> <folder>` follows only the glowing taps on all
+  faults, then checks the report.
+
+## Reading a play report
+The owner pastes a block that starts with `FIND IT FIRST REPORT`. It is typed by the game and
+by the owner; nothing is sent on its own. When it arrives:
+1. Read "What I said" first. Those are the owner's own words; fix those before anything else.
+2. "By area": many hints, wrong repairs or walked-through cars means the guide or the hints
+   there are not clear enough. "Not tried" areas may look too hard from the lot.
+3. In "Cars", `[STUCK 45s]` is a pause of 20 s or more before a tap: look at what was on screen
+   just before it. `(no result)` is a tool used where it tells nothing. `where nothing is` is a
+   tap on bare photo: a spot is probably missing or mislabeled. `UNSAFE, fined` is a safety
+   lesson to teach again. `do:` is an action button, `view:` a photo tab.
+   Codes like `belt+` are evidence keys in `areas.js` (+ bad, - good, 0 third state).
+4. Tell the owner in plain words what they keep mixing up and the one idea that fixes it, then
+   change the game: clearer guide, better hint, more cars of the weak kind.
+5. "Real checks on my Accord" are the owner's readings on the real car: treat them like any
+   owner report and follow the repo rules before writing them into the vehicle files.
+The log lives in `S.rep` in localStorage, keeps the last 40 cars, and has no name or location.
 
 ## Rules
 - Photos: iFixit guides 50436, 10884, 10944, 10941, 10885, 145962, 146013, 198659, 219902, 25177,
@@ -38,6 +61,12 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
 - A real case needs a cause confirmed in the car's notes and must say what was filled in.
   Open problems stay out. No VIN, names, shops, places or dates.
 - Run the `source-auditor` agent before deploying changed text.
+
+## Sources for the 2026-12-23 faults
+Fuse 13 (horn and stop, 20 A), fuse 21 (heater motor, 40 A), interior fuse 6 (interior light),
+32/30 psi and 25-27 oz of R-134a: owner's manual, in `specs.md` and `quick-reference.md`.
+Charging 13.5 V at 2,000 rpm is Chilton for an Acura TSX. Under 50 mA is COMMUNITY. Vent
+temperatures, the 5 psi cap, 0.9 ohm bulb and draw readings are practice values (UNVERIFIED).
 
 ## Next ideas
 Transmission, A/C, power steering and charging have no usable photos yet. The owner's own

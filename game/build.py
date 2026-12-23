@@ -18,7 +18,7 @@ def face(fam, w, f):
 
 
 css = "".join(face(*f) for f in FONTS)
-for page, parts in {"index": {"/*SIM*/": "sim.js", "/*MISSIONS*/": "missions.js", "/*AREAS*/": "areas.js", "/*STYLE*/": "style.css", "/*GAME*/": "game.js", "/*META*/": "meta.js"}, "cases": {"/*CASES*/": "cases.js"}}.items():
+for page, parts in {"index": {"/*SIM*/": "sim.js", "/*MISSIONS*/": "missions.js", "/*AREAS*/": "areas.js", "/*GUIDE*/": "guide.js", "/*REPORT*/": "report.js", "/*STYLE*/": "style.css", "/*GAME*/": "game.js", "/*META*/": "meta.js"}, "cases": {"/*CASES*/": "cases.js"}}.items():
     html = (SRC / f"{page}.src.html").read_text().replace("/*FONTS*/", css)
     for mark, js in parts.items():
         html = html.replace(mark, (SRC / js).read_text())

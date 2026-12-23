@@ -79,7 +79,8 @@ const SC={
  neg:{img:"neg",alt:"Negative battery post and its clamp, close up",spots:[["negPost",35,15,21,29,"Negative post"],["negClamp",18,4,17,36,"Negative clamp"],["negClamp",56,32,21,30,"Negative clamp, cable side"]],probes:{negPost:[46,30],negClamp:[31,17]}}};
 const PARENT={bat:"bay",pos:"bat",neg:"bat"};
 const noHint=j=>j.mod==="picky"||!!j.proj;
-const DOCK=()=>`<button class="big line" data-a="hint" ${noHint(J())?"disabled":""}>${noHint(J())?"No hints":S.solved?"Hint $10":"Hint"}</button><button class="big" data-a="call">I know what's wrong</button>`;
+const enough=j=>gen(j)?provenIn(j.area,j.fault,j.log):proven(j.car,j.log);
+const DOCK=()=>`<button class="big line" data-a="help">I'm stuck</button><button class="big ${enough(J())?"ready":""}" data-a="call">I know what's wrong</button>`;
 const clock=j=>j.mod==="rush"?`${j.min} of ${rushMax(j)+(S.up.coffee?5:0)} min`:j.min+" min";
 const gen=j=>j&&j.area&&j.area!=="start";
 function noise(sec,g,f){const n=ac.sampleRate*sec,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();q.type="bandpass";q.frequency.value=f;v.gain.value=g;s.buffer=b;s.connect(q).connect(v).connect(ac.destination);s.start()}
@@ -92,20 +93,23 @@ function gjob(){
   app.innerHTML=`<div class="top"><button data-a="leave">Garage</button><b id="clock"></b><button data-a="mute">${S.mute?"Sound off":"Sound on"}</button></div>
   <div class="scene" id="scene"><img src="img/${sc.img}.jpg" alt="${sc.alt}" ${lit?"":'style="filter:brightness(.4) saturate(.35)"'}>
    ${sc.spots.filter(s=>(j.glow||[]).includes(s[0])).map(s=>`<i class="glow" style="left:${s[1]}%;top:${s[2]}%"></i>`).join("")}
+   ${sc.spots.filter(s=>(j.lit||[]).includes(s[0])).map(s=>`<i class="glow red" style="left:${s[1]}%;top:${s[2]}%"></i>`).join("")}
    ${sc.spots.map(s=>`<button class="spot pin ${s[1]<16?"l":s[1]>80?"rr":""} ${s[2]>80?"up":""} ${j.st.pick&&s[0]==="c"+j.st.pick?"on":""}" data-spot="${s[0]}" aria-label="${s[3]}" style="left:${s[1]}%;top:${s[2]}%"><span>${s[3]}</span></button>`).join("")}</div>
   <div class="places">${keys.map(k=>`<button data-go="${k}" aria-pressed="${k===j.scene}">${A.scenes[k].tab}</button>`).join("")}</div>
   <p class="say" id="say" aria-live="polite"></p>
-  <div class="bench"><div class="tools g ${A.tools.length===4?"four":""}" role="group" aria-label="What's in your hand">${A.tools.map(x=>`<button data-tool="${x[0]}">${x[1]}</button>`).join("")}</div>
-   <div class="meter"><div class="lcd"><output id="lcd"></output></div><div class="leads"><p id="cap"></p></div></div>
+  <div class="bench"><p class="lab" id="lab"></p><div class="tools g ${A.tools.length===4?"four":""}" role="group" aria-label="What's in your hand">${A.tools.map(x=>`<button data-tool="${x[0]}">${x[1]}</button>`).join("")}</div>
+   ${j.met?`<div class="meter"><div class="lcd"><output id="lcd"></output></div><div class="leads"><p id="cap"></p></div></div>`:""}<p class="lab">Or do something to the car</p>
    ${A.acts(j.st).map((x,i,a)=>`<button class="key" style="${a.length%2&&i===a.length-1?"grid-column:1/-1":""}" data-act="${x[0]}">${x[1]}</button>`).join("")}</div>
   <div class="dock">${DOCK()}</div>
   <div class="notes"><h2>Your notes</h2><ul id="notes"></ul></div>`;gupd()}
 function gupd(){const j=J(),r=j.read;$("#clock").textContent=clock(j);const y=$("#say");y.textContent=j.line;y.classList.toggle("hintmode",!!j.isHint);
   $$("[data-tool]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.tool===j.tool));
-  const l=$("#lcd");l.textContent=r?r.v:"--";l.className=r&&/[A-Z]{2}/.test(r.v)?"word":"";$("#cap").textContent=r?r.c:"No reading yet";
+  const l=$("#lcd");if(l){l.textContent=r?r.v:"--";l.className=r&&/[A-Z]{2}/.test(r.v)?"word":"";$("#cap").textContent=r?r.c:"No reading from that"}
+  const G=GUIDE[j.area],fit=G.fits&&G.fits[j.tool];$$(".pin").forEach(e=>e.classList.toggle("dim",!!fit&&!fit.includes(e.dataset.spot)));
+  $("#lab").innerHTML=`<b>${AREAS[j.area].tools.find(x=>x[0]===j.tool)[1]}:</b> ${G.tools[j.tool]} Tap the photo to use it.`;$("[data-a=call]").classList.toggle("ready",enough(j));
   $("#notes").innerHTML=j.notes.length?j.notes.map(n=>`<li>${esc(n)}</li>`).join(""):"<li>Nothing yet. Every test you run gets written down here.</li>";coach()}
 function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything there."};
-  j.min+=S.tools[FAST[j.area]]?Math.ceil((r.m||0)/2):r.m||0;j.isHint=false;j.line=r.s;j.read=r.v!==undefined?{v:String(r.v),c:r.c}:null;
+  j.min+=S.tools[FAST[j.area]]?Math.ceil((r.m||0)/2):r.m||0;j.isHint=false;j.line=r.s;j.read=r.v!==undefined?{v:String(r.v),c:r.c}:null;if(j.read)j.met=true;j.lit=r.lit||[];mark((r.v!==undefined?r.v+" ":"")+(r.bad?"UNSAFE, fined":r.k?r.k:r.n?"":"no result"));
   if(r.bad){S.cash=Math.max(0,S.cash-50);j.line+=" The shop fines you $50.";j.fined=(j.fined||0)+50;buzz([200,80,200])}
   if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
@@ -152,9 +156,10 @@ function upd(){
   if(j.scene==="seat")$("#photo").style.filter=`brightness(${cranking?(.25+.75*Math.max(0,Math.min(1,(solve(j.car,{lights:true,crank:true}).lamp-2)/10))).toFixed(2):1})`;
   const P=SC[j.scene].probes||{};
   $("#probes").innerHTML=["red","black"].map((c,i)=>{const n=j[c];if(!n)return"";let p=P[n]||(j.scene==="bay"&&P.bat);if(!p)return"";const off=j.scene==="bay"&&!P[n]?(i?3:-3):(j.red===j.black?(i?3:-3):0);return`<i class="probe ${c}" style="left:${p[0]+off}%;top:${p[1]}%"></i>`}).join("");
+  const c=$("[data-a=call]");c&&c.classList.toggle("ready",j.stage!=="out"&&enough(j));coach();
 }
 function tell(t,h){const j=J();j.line=t;j.isHint=!!h;save();upd()}
-function crankOn(){
+function crankOn(){step("hold start");
   const j=J();if(cranking||!j||j.stage!=="find")return;cranking=true;j.min++;$("#start").classList.add("held");
   const r=solve(j.car,state()),many=r.motor<6&&!j.car.stuck;crankSound(many?"many":"one");buzz(many?[20,60,20,60,20,60,20]:40);
   const lamp=solve(j.car,{lights:true,crank:true}).lamp;
@@ -192,8 +197,11 @@ function touch(id,btn){
 }
 /* ---------- calling it ---------- */
 function call(){
-  const j=J();app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${j.min} min</b></div><div class="head"><h1>What are you going to fix?</h1><p>${j.mod==="picky"?"One shot. A wrong repair ends the job.":"Guess wrong and you pay for the part."}</p></div>
+  const j=J(),ok=enough(j),N=gen(j)?j.notes:[];app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
+  <p class="proof ${ok?"ok":""}">${ok?"You have proof. Read your notes, then pick the repair they point to.":"You don't have proof yet. You can guess, but a guess won't earn a card."}${j.mod==="picky"?" One wrong repair ends this job.":" A wrong part comes out of your cash."}</p>
+  ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
   <div class="pad">${(gen(j)?AREAS[j.area].repairs:REPAIRS).filter(r=>!j.wrong.includes(r[0])).map(r=>`<button class="opt" data-fix="${r[0]}"><span>${r[1]}</span><span>${r[2]?"$"+r[2]:"Free"}</span></button>`).join("")}</div>`;scrollTo(0,0)}
+
 function fix(id){
   if(gen(J()))return gfix(id);
   const j=J(),f=j.car.fault,price=REPAIRS.find(r=>r[0]===id)[2];
@@ -230,6 +238,7 @@ function answer(id,a){const d=S.mis[id],due=!d||(new Date(dayKey())-new Date(d.p
 app.addEventListener("submit",e=>{e.preventDefault();const id=e.target.dataset.id,m=MISSIONS.find(x=>x.id===id),v=parseFloat($("#n").value.replace(",",".")),[lo,hi]=m.ask.num;if(!(v>=lo&&v<=hi)){$("#err").textContent=`Type a number between ${lo} and ${hi}.`;return}answer(id,v)});
 app.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.id==="start")return;const d=b.dataset,j=J();
+  const code=d.act?"do:"+d.act:d.spot?"tap:"+d.spot:d.tool?"tool:"+d.tool:d.go?"view:"+d.go:d.fix?"repair:"+d.fix:["help","hint","guide","walk","call","job","leave","lights","handback","say"].includes(d.a)?({job:"kept testing",leave:"left the car"}[d.a]||d.a):null;if(code&&!d.car)step(code);
   if(d.car)return takeCar(+d.car);
   if(d.card)return cardSheet(d.card);if(d.paint){const p=PAINT[d.paint];if(p[1]&&!S.up["paint-"+d.paint]){if(p[1]>S.cash)return;S.cash-=p[1];S.up["paint-"+d.paint]=1}S.paint=d.paint;save();paint();const y=scrollY;shop();return scrollTo(0,y)}
   if(gen(j)&&d.act)return took(AREAS[j.area].act(j.st,d.act,did));
@@ -246,12 +255,14 @@ app.addEventListener("click",e=>{
   switch(d.a){
     case"quick":{fillLot();return takeCar(0)}case"project":case"projnext":return project();case"settings":return settings();case"credits":return credits();case"install":if(deferred){deferred.prompt();deferred=null}return;
     case"export":return copyText(pack(),k=>{const m=$("#impmsg");if(m)m.textContent=k?"Copied.":pack()});case"import":{const k=unpack($("#imp").value);if(k){home();toast("Progress loaded.")}else $("#impmsg").textContent="That code doesn't look right. Copy the whole thing and try again.";return}
-    case"daily":{if(S.day===dayKey())return;const rnd=seeded(dayKey());rnd();S.job=newCar(rnd,pickOf(ALL,rnd),LOOKS,true);lastCrank=null;save();return job()}
+    case"daily":{if(S.day===dayKey())return;const rnd=seeded(dayKey());rnd();S.job=newCar(rnd,pickOf(ALL,rnd),LOOKS,true);lastCrank=null;save();return begin()}
     case"job":return job();case"home":case"leave":return home();
+    case"help":return helpSheet();case"guide":return guideSheet(j.area||"start");case"learn":return guideSheet(d.area);case"say":return saySheet();case"saysave":return saySave();case"report":return report();case"repcopy":return repCopy();case"repshare":return repShare();
+    case"walk":if(noHint(j))return;j.walk=!j.walk;if(j.walk)j.walked=true;j.isHint=false;save();return job();
     case"mute":S.mute=!S.mute;save();b.textContent=S.mute?"Sound off":"Sound on";return;
     case"lights":j.lights=!j.lights;record();return tell(j.lights?(j.scene==="bay"?"The headlights come on.":"Headlights on. You can see them from under the hood."):"Headlights off.");
     case"call":return call();
-    case"hint":if(noHint(j))return;if(S.solved>=1)j.hints++;if(gen(j)){const h=provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log);j.isHint=true;j.line=h?h[1]:"You have enough to call it. Read back through your notes.";save();gjob();return scrollTo(0,0)}return tell(hint(),true);
+    case"hint":if(noHint(j))return;{const d=$("dialog");if(d)d.close()}if(S.solved>=1)j.hints++;if(gen(j)){const h=provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log);j.isHint=true;j.line=h?h[1]:"You have enough to call it. Read back through your notes.";save();gjob();return scrollTo(0,0)}return tell(hint(),true);
     case"handback":return finish();
     case"book":return book();case"shop":return shop();case"missions":return missions();
     case"copy":{const t="Results from the Find It First checks on my Accord:\n"+MISSIONS.filter(m=>S.mis[m.id]).map(m=>`- ${m.name}: ${S.mis[m.id].a}${m.ask.num?(m.id==="tires"?" psi (lowest tire)":" V"):""} (${S.mis[m.id].day})`).join("\n")+"\nOdometer: \nPlease log these.";
