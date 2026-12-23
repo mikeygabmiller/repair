@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// Signed with the dash app's key (../../dash-app/android/keystore). Same key every build, or Android refuses
+// the update and uninstalling erases the saved tests.
+def ks = new Properties()
+def ksFile = rootProject.file('../../dash-app/android/keystore/keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'com.shakedetective'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.shakedetective'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file('../../dash-app/android/keystore/' + ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    sourceSets.main.assets.srcDirs = ['../../www']   // the pages, used as they are
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
