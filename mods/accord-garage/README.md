@@ -16,6 +16,11 @@ bar over all of it on every screen.
   get into `ledger.csv`.
 - No permissions, no internet. Videos open in the browser. The build stops if the VIN or an email address
   would end up in the app. The guides inside contain iFixit photos and Honda drawings: private use only.
+- **Web copy:** https://accord-garage.netlify.app (Netlify project `accord-garage`, owner asked for a link 2026-12-23).
+  **Public** to anyone with the link; search engines are asked not to list it. `python3 build.py --web` writes the
+  scrubbed copy to `dist/web/`: no problem history, shop names or quotes, no belt guide (Honda drawings) or toe guide. It
+  does show service dates and mileage. Deploy only the contents of `dist/web/`, copied to an empty folder. Never deploy
+  the repo or `www/`.
 - **Build:** bump `versionCode` and `versionName` in `android/app/build.gradle`, run `android/build-apk.sh`, send
   `dist/accord-garage-<version>.apk` to the owner. Signed with the dash app's key
   (`../dash-app/android/keystore/`). Setup and the Maven mirror note: `../shake-detective/README.md`.
