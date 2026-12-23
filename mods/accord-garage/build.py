@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turn the repo's notes into the Accord Garage app's data: writes www/gen/ (never edit that by hand).
 
-  python3 mods/accord-garage/build.py
+  python3 mods/accord-garage/build.py          # data for the app, in www/gen/
+  python3 mods/accord-garage/build.py --web    # also dist/web/, a scrubbed copy that may go on a public link
 
 Reads quick-reference.md, specs.md, symptom-index.md, diagnostics.md, schedule.csv, ledger.csv, procedures/ and
 guides/. The .md files stay the record; the app is a copy, stamped with the date it was built.
@@ -270,6 +271,70 @@ def main():
             sys.exit(f"Link to a job that isn't in the app: {m}")
     print(f"{len(data['look'])} lookup groups, {sum(len(g['rows']) for g in data['look'])} rows, {sum(len(s['items']) for s in data['sym'])} symptoms, "
           f"{len(data['trees'])} trees, {len(data['jobs'])} jobs, {len(data['road'])} roadside pages; data.js {len(text) // 1024} KB; VIN check {'on' if vin else 'OFF, no VIN in vehicle.json'}")
+
+    if "--web" in sys.argv:
+        web(data)
+
+
+PRIVATE = re.compile(r"\bBen's|Les Schwab|invoice|receipt|Snohomish|Monroe|Arlington|\$516|ditch|owner's library", re.I)
+
+
+def web(data):
+    """Public copy: no problem history, shop names or quotes, and no Honda drawings. Service dates and miles stay, or What's due would be wrong (CLAUDE.md, "Before this repo is ever made public")."""
+    dest = HERE / "dist" / "web"
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.copytree(HERE / "www", dest)
+    for f in (dest / "gen" / "guides").glob("*.html"):      # belt guide has Honda drawings; toe guide has this car's history
+        if f.name != "oil-change.html":
+            f.unlink()
+    data = json.loads(json.dumps(data))
+    data.update(web=True, trees=[])
+    for g in data["sym"]:
+        for x in g["items"]:
+            x["match"] = ""
+    for i in data["due"]["items"]:
+        if i["last"]:
+            i["last"]["what"] = ""
+    for j in data["jobs"]:
+        j["links"] = [x for x in j["links"] if "gen/guides/" not in x[1] or "oil-change" in x[1]]
+    dropped = [0]
+
+    def scrub(v):
+        if isinstance(v, dict):
+            return {k: scrub(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [scrub(x) for x in v]
+        if not isinstance(v, str):
+            return v
+        v = re.sub(r'<a href="#/(?:tree/\w+|sym/trees)">(.*?)</a>', r"\1", v)
+
+        def cut(m):                 # drop the whole step, row or paragraph that has something private in it
+            if PRIVATE.search(m.group(0)):
+                dropped[0] += 1
+                return ""
+            return m.group(0)
+        for tag in ("li", "tr", "p"):
+            v = re.sub(rf"<{tag}\b[^>]*>(?:(?!<{tag}\b).)*?</{tag}>", cut, v, flags=re.S)
+        return v
+    data = scrub(data)
+    for g in data["look"]:
+        keep = [r for r in g["rows"] if not PRIVATE.search(json.dumps(r))]
+        dropped[0] += len(g["rows"]) - len(keep)
+        g["rows"] = keep
+    for g in data["sym"]:
+        g["items"] = [x for x in g["items"] if not PRIVATE.search(json.dumps(x))]
+    text = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    (dest / "gen" / "data.js").write_text("window.G=" + text + ";\n")
+    page = dest / "index.html"
+    page.write_text(page.read_text().replace("<title>", '<meta name="robots" content="noindex,nofollow"><title>', 1))
+    (dest / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n")
+    for f in dest.rglob("*"):
+        if f.suffix in (".js", ".html"):
+            t = re.sub(r"data:[a-z]+/[a-z0-9+.-]+;base64,[A-Za-z0-9+/=]+", "", f.read_text())
+            m = PRIVATE.search(t) if f.name != "logic.js" else None
+            if m or "honda-" in t:
+                sys.exit(f"Still private in {f.name}: ...{t[max(0, m.start() - 80):m.end() + 40] if m else 'Honda drawing'}")
+    print(f"dist/web ready: {dropped[0]} private entries left out")
 
 
 if __name__ == "__main__":

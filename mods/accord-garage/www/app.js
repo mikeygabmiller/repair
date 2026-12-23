@@ -24,7 +24,7 @@ function home() {
   <h2>What's due</h2><div class="list">${d.length ? d.slice(0, 4).map(dueRow).join('') : '<p>Nothing is due right now.</p>'}</div>
   <div class="bar">${d.length > 4 ? `<a class="btn" href="#/due">See all ${d.length}</a>` : ''}</div>
   <h2>Screen</h2><div class="bar"><button id="day">${look.day ? 'Use dark colors' : 'Use daytime colors'}</button><button id="small">Smaller text</button><button id="big">Larger text</button></div>
-  <p class="note">Use this parked. Notes copied from your repair files on ${G.built}. "OM p." means that page of the owner's manual. No internet needed, except for videos.</p>`;
+  <p class="note">Use this parked. Notes copied from your repair files on ${G.built}. "OM p." means that page of the owner's manual. ${G.web ? 'This is the web copy: some private notes and two picture guides are only in the installed app.' : 'No internet needed, except for videos.'}</p>`;
 }
 const dueRow = r => `<div class="row duer"><span class="st ${r.st}">${{ DUE: 'Due', SOON: 'Due soon', OK: 'OK' }[r.st]}</span><div><b>${esc(r.s.t)}</b><div class="x">${esc(r.when)}. ${r.last ? 'Last done ' + esc(r.last.txt) + (r.last.odo != null ? ', ' + L.mi(r.last.odo) : '') : ''}${r.last && r.last.mine ? ' (typed in here)' : ''}</div></div>${r.s.job ? `<a class="btn" href="#/job/${r.s.job}">How to</a>` : ''}</div>`;
 function due() {
@@ -43,7 +43,7 @@ function group(i, j) {
     ? `<div class="row ${n === pick ? 'pick' : ''}" id="r${n}"><span class="n">${r[0]}</span><b>${r[1]}</b><span>${r[2][0][1]}</span></div>`
     : `<div class="row ${n === pick ? 'pick' : ''}" id="r${n}"><div class="n">${r[0]}</div><div class="v">${r[3] ? `<span class="n">${esc(r[3])}: </span>` : ''}${r[1]}</div>${w ? `<div class="x SOON">${esc(w.type)}</div>` : ''}${r[2].map(x => `<div class="x">${esc(x[0])}: ${x[1]}</div>`).join('')}</div>`; }).join('')}</div>`;
 }
-const symList = () => `<h1>Symptoms</h1><p class="note">Cheapest checks first. Get trouble codes read before buying parts.</p><div class="bar"><a class="btn" href="#/sym/trees">Problems this car already has</a></div>` +
+const symList = () => `<h1>Symptoms</h1><p class="note">Cheapest checks first. Get trouble codes read before buying parts.</p>${G.trees.length ? '<div class="bar"><a class="btn" href="#/sym/trees">Problems this car already has</a></div>' : ''}` +
   G.sym.map((s, i) => `<h2>${esc(s.t)}</h2><div class="grid">${s.items.map((x, j) => tile(`#/sym/${i}/${j}`, x.n)).join('')}</div>`).join('');
 function symptom(i, j) { const x = G.sym[i].items[j];
   return `<h1>${x.n}</h1><h2>Do this, in order</h2><div class="b road"><ol class="steps num">${x.steps.map(s => `<li><label><span class="stxt">${s}</span></label></li>`).join('')}</ol></div>${x.match ? `<h2>On this car</h2><p>${x.match}</p>` : ''}${x.fix ? `<h2>How to fix it</h2><p>${x.fix}</p>` : ''}`; }
