@@ -1,12 +1,14 @@
 /* node src/walk.test.js <url> <outdir>: follow only the glowing taps on every fault, then check the guides and the report. */
 const {chromium}=require('playwright');const [,,url,out]=process.argv;
-(async()=>{const b=await chromium.launch();const x=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await x.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});const p=await x.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+(async()=>{const b=await chromium.launch();const x=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});await x.grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});const p=await x.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+if(url.includes('localhost'))await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{const f=document.createElement('div');f.id='nl-badge-frame';f.style.cssText='position:fixed;right:0;bottom:0;width:180px;height:56px;pointer-events:none';document.body.append(f)}));
 await p.goto(url);const ok=(n,v)=>console.log(v?'ok  ':'BAD ',n,typeof v==='boolean'?'':v);const shot=async n=>{await p.waitForTimeout(500);await p.screenshot({path:`${out}/w-${n}.png`})};
 await p.evaluate(()=>{S.solved=S.seen=9;save()});
-const list=await p.evaluate(()=>CARDS.map(c=>[c.a,c.f]));let good=0,most=0;
+const list=await p.evaluate(()=>CARDS.map(c=>[c.a,c.f]));let good=0,most=0,hid=0;const W=process.env.HALF;if(W)list.splice(0,list.length,...list.filter((_,i)=>i%2==W-1));
 for(const[a,f]of list){await p.evaluate(([a,f])=>{const j=newCar(Math.random,a,LOOKS,false);if(a==='start'){j.car=makeCar(f,Math.random,false)}else setFault(j,a,f);S.job=j;job()},[a,f]);
  await p.click('[data-a=help]');if(a==='brake'&&f==='hub')await shot('help');await p.click('dialog [data-a=walk]');let n=0,last='';
- while(n++<45){const c=p.locator('.coach');if(await c.count()!==1){last='no glow';break}if(await c.getAttribute('id')==='start'){const q=await c.boundingBox();await p.mouse.move(q.x+20,q.y+20);await p.mouse.down();await p.waitForTimeout(60);await p.mouse.up();await p.waitForTimeout(470);continue}
+ while(n++<45){const c=p.locator('.coach');if(await c.count()!==1){last='no glow';break}const cov=await c.evaluate(async e=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const q=e.getBoundingClientRect(),h=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return e===h||e.contains(h)?'':(h?h.outerHTML.slice(0,90):'off screen')+' '+[q.top|0,q.bottom|0,scrollY|0]});if(cov){hid++;console.log('BAD  glow is covered',a,f,await c.innerText(),cov)}
+  if(await c.getAttribute('id')==='start'){const q=await c.boundingBox();await p.mouse.move(q.x+20,q.y+20);await p.mouse.down();await p.waitForTimeout(60);await p.mouse.up();await p.waitForTimeout(470);continue}
   const call=await c.getAttribute('data-a')==='call';await c.click();if(call){last='call';break}}
  if(last!=='call'){console.log('BAD ',a,f,last,n,await p.innerText('#say'));continue}most=Math.max(most,n);
  const proof=await p.locator('.proof.ok').count();await p.click(`[data-fix=${await p.evaluate(()=>gen(S.job)?AREAS[S.job.area].faults[S.job.fault].fix:FAULTS[S.job.car.fault].fix)}]`);if(a==='start'){if(f==='alt'){for(const s of['.places [data-go=bay]','[data-spot=battery]'])if(await p.locator(s).count())await p.click(s)}

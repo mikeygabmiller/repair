@@ -240,6 +240,9 @@ dialog .in{padding-bottom:calc(20px + var(--badge,0px) + env(safe-area-inset-bot
 .pin,.key,.tools button,.places button{scroll-margin:70px 0 calc(110px + var(--badge,0px))}
 .how{padding-left:22px;margin-top:6px}.how li+li{margin-top:4px}details{margin-top:18px}summary{min-height:44px;font-weight:600;display:flex;align-items:center;cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,monospace;background:var(--deep);padding:12px;border-radius:12px;user-select:text;-webkit-user-select:text}
+/* pop-up messages never block a tap; on a job they sit at the top, away from the buttons */
+.toast{pointer-events:none}
+body:has(#scene) .toast{top:calc(66px + env(safe-area-inset-top));bottom:auto;animation-name:drop}
 
 </style>
 </head>
@@ -1330,8 +1333,8 @@ function coach(){const j=J();$$(".coach").forEach(e=>e.classList.remove("coach")
     const skip=d=>d==="a:on"&&(j.area==="charge"?j.st.run:j.st.on)||d==="a:off"&&!j.st.run||d==="a:rest"&&!j.st.hot||d==="a:wash"&&j.st.clean||d==="a:turn"&&j.area==="brake"&&j.st.turned,swap=h[2].includes("s:NEXT"),pend=swap&&j.st.pend.length;
     for(const d of h[2]){if(skip(d)||pend&&d!=="a:run")continue;let[a,v]=d.split(":");if(v==="BAD"){if(swap&&j.st.pick)continue;v="c"+j.st.cyl}if(v==="NEXT")v="c"+(j.st.pick%4+1);
       if(a==="t"&&j.tool!==v){s=`[data-tool=${v}]`;break}if(a==="g"&&j.scene!==v){s=`.places [data-go=${v}]`;break}if(a==="s"){s=`[data-spot=${v}]`;break}if(a==="a"){s=`[data-act=${v}]`;break}}}}
-  const e=s&&$(s);if(e){e.classList.add("coach");if(!e.closest(".dock"))e.scrollIntoView({block:"nearest"})}
-  const y=$("#say");if(y)y.insertAdjacentHTML("beforeend",`<span id="coachline">${t}</span>`)}
+  const y=$("#say");if(y)y.insertAdjacentHTML("beforeend",`<span id="coachline">${t}</span>`); /* text first: it moves the buttons */
+  const e=s&&$(s);if(e){e.classList.add("coach");if(!e.closest(".dock"))requestAnimationFrame(()=>{const q=e.getBoundingClientRect(),d=$(".dock"),lo=(d?d.getBoundingClientRect().top:innerHeight)-14,hi=($(".top")||{offsetHeight:0}).offsetHeight+14;if(q.bottom>lo)scrollBy(0,q.bottom-lo);else if(q.top<hi)scrollBy(0,q.top-hi)})}}
 /* a new area opens with its guide; the very first car is walked through */
 function begin(){const j=J(),a=j.area||"start";lastTap=Date.now();away=0;if(!S.solved&&!S.seen){j.walk=j.walked=j.first=true;S.seenGuide={...S.seenGuide,[a]:1};return job()}job();if(!(S.seenGuide||{})[a])guideSheet(a,true)}
 function takeCar(i){S.job=S.lot.splice(i,1)[0];lastCrank=null;if(S.job.mod){S.job.line+=" "+MODS[S.job.mod].what(S.job)}save();tone([300,420],.06,.1);begin()}
