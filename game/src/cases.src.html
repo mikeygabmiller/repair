@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#24466b">
-<title>Find It First</title>
+<title>Reading cases, Find It First</title>
 <style>
 /*FONTS*/
 :root{--shop:#24466b;--shop2:#1a3553;--canary:#fbe98c;--canary2:#f3dc66;--rule:#5f7fa3;--ink:#172b45;--stamp:#b3261e;--good:#1c6340;--white:#fff}
@@ -107,7 +107,7 @@ function show(html,focus){app.innerHTML=html;if(focus){const el=document.getElem
 function home(){
   const n=CASES.filter(c=>S.done[c.id]);
   const avg=n.length?Math.round(n.reduce((a,c)=>a+S.done[c.id].first,0)/n.length):0;
-  show(`<main><header class="intro"><h1>Find it first</h1>
+  show(`<main><header class="intro"><p><a href="./" style="color:#fff">Back to the garage</a></p><h1>Reading cases</h1>
   <p>A car comes in with a problem. Test the cheap things, work out the cause, and prove it before you buy a part.</p>
   ${n.length?`<p class="tally">${n.length} of ${CASES.length} solved. First-try average: ${avg}</p>`:""}</header>
   <div>${CASES.map(c=>{const d=S.done[c.id],on=S.play&&S.play.id===c.id&&!S.play.over;
