@@ -57,3 +57,5 @@ The owner asked for it to be "more addicting and a lot like a real mobile game, 
 - Browser tests need the site served first (`cd site; python3 -m http.server 8126`), then
   `node src/meta.test.js http://localhost:8126/ <folder>` and
   `node src/play.test.js http://localhost:8126/ <folder> play|fuzz|shots 390`.
+- Netlify's free plan puts its own badge in the bottom right corner. The game leaves room for it (`--badge`), so always
+  test the live page after a deploy: a local copy has no badge.

@@ -218,6 +218,11 @@ dialog .big{background:var(--ink);color:#fff;margin-top:16px;border-radius:12px}
 @keyframes rise{0%,100%{transform:translate(-50%,320%);opacity:0}8%,90%{transform:translate(-50%,0);opacity:1}}
 .goals .small{color:var(--pale);margin:-4px 0 10px}
 .car .meta strong{white-space:nowrap}
+/* the free host adds a badge in the bottom right corner: keep every control clear of it */
+.nav,.dock{padding-bottom:calc(8px + var(--badge,0px) + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:calc(104px + var(--badge,0px) + env(safe-area-inset-bottom))}
+.toast{bottom:calc(92px + var(--badge,0px) + env(safe-area-inset-bottom))}
+dialog .in{padding-bottom:calc(20px + var(--badge,0px) + env(safe-area-inset-bottom))}
 
 </style>
 </head>
@@ -1014,6 +1019,9 @@ function coach(){const j=J();$$(".coach").forEach(e=>e.classList.remove("coach")
 function takeCar(i){S.job=S.lot.splice(i,1)[0];lastCrank=null;if(S.job.mod){S.job.line+=" "+MODS[S.job.mod].what(S.job)}save();tone([300,420],.06,.1);job()}
 paint();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* make room for the host's badge while it is on the page */
+{let last=-1;const fit=()=>{const f=document.getElementById("nl-badge-frame"),h=f?Math.max(0,Math.min(56,f.offsetHeight-8)):0;if(h!==last){last=h;document.documentElement.style.setProperty("--badge",h+"px")}};
+new MutationObserver(fit).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});addEventListener("resize",fit);fit()}
 
 home();
 </script>

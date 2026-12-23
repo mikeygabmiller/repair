@@ -197,3 +197,8 @@ dialog .big{background:var(--ink);color:#fff;margin-top:16px;border-radius:12px}
 @keyframes rise{0%,100%{transform:translate(-50%,320%);opacity:0}8%,90%{transform:translate(-50%,0);opacity:1}}
 .goals .small{color:var(--pale);margin:-4px 0 10px}
 .car .meta strong{white-space:nowrap}
+/* the free host adds a badge in the bottom right corner: keep every control clear of it */
+.nav,.dock{padding-bottom:calc(8px + var(--badge,0px) + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:calc(104px + var(--badge,0px) + env(safe-area-inset-bottom))}
+.toast{bottom:calc(92px + var(--badge,0px) + env(safe-area-inset-bottom))}
+dialog .in{padding-bottom:calc(20px + var(--badge,0px) + env(safe-area-inset-bottom))}

@@ -165,3 +165,6 @@ function coach(){const j=J();$$(".coach").forEach(e=>e.classList.remove("coach")
 function takeCar(i){S.job=S.lot.splice(i,1)[0];lastCrank=null;if(S.job.mod){S.job.line+=" "+MODS[S.job.mod].what(S.job)}save();tone([300,420],.06,.1);job()}
 paint();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* make room for the host's badge while it is on the page */
+{let last=-1;const fit=()=>{const f=document.getElementById("nl-badge-frame"),h=f?Math.max(0,Math.min(56,f.offsetHeight-8)):0;if(h!==last){last=h;document.documentElement.style.setProperty("--badge",h+"px")}};
+new MutationObserver(fit).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});addEventListener("resize",fit);fit()}
