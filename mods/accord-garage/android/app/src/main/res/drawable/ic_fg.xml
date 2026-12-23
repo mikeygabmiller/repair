@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Garage with a half-open door -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#F1F0EC" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M32,76 L32,48 L54,33 L76,48 L76,76" />
+    <path android:strokeColor="#FFB27D" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M42,53 L66,53 M42,62 L66,62" />
+</vector>

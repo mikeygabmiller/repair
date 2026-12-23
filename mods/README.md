@@ -15,6 +15,8 @@ Vehicle files referred to below (`log.md`, `open-issues.md`, `parts.md`, `specs.
 - `dash-pod-print/README.md`: 3D-printed housing that makes the Moto G Play (2024) a
   landscape gauge-pod screen for the OBD app, with dovetail mounts (vent clip, cup holder,
   1/4-20/AMPS) (2026-12-02). OpenSCAD source, STLs, print settings, fit checks.
+- `accord-garage/README.md`: these notes as one offline Android app for the Eonon (roadside, look-ups,
+  checklists, symptoms, what's due, search) (2026-12-23). Rebuild it after notes change.
 - `shake-detective/README.md`: homemade Android app that narrows down a shake (wheel, axle, brakes or
   engine) from the phone's motion sensor and GPS speed (2026-12-23). Not tried on the car yet.
 - `tool-tray-print/README.md`: 3D-printed bottom layer of the toolbox (2026-11-18): what goes
