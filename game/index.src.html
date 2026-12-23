@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#24466b">
+<title>Find It First</title>
+<style>
+/*FONTS*/
+:root{--shop:#24466b;--shop2:#1a3553;--canary:#fbe98c;--canary2:#f3dc66;--rule:#5f7fa3;--ink:#172b45;--stamp:#b3261e;--good:#1c6340;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--shop);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+main{max-width:640px;margin:0 auto;padding:20px 14px 60px}
+.intro{color:#fff;padding:18px 4px 22px}
+.intro h1{font-size:clamp(44px,14vw,76px);letter-spacing:-.02em;line-height:.92}
+.intro p{margin-top:14px;max-width:34em}
+.tally{margin-top:12px;font-weight:600;color:var(--canary)}
+/* the stack of repair orders */
+.order{display:block;width:100%;background:var(--canary);border:0;border-bottom:2px dashed var(--rule);padding:16px 18px}
+.order:first-child{border-radius:6px 6px 0 0}.order:last-child{border-bottom:0;border-radius:0 0 6px 6px}
+.order h2{font-size:25px}
+.order p{margin-top:4px}
+.order .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:8px;font-size:15px;font-weight:600}
+@media(hover:hover){.order:hover{background:var(--canary2)}}
+.score{color:var(--good)}
+/* in play */
+.bar{position:sticky;top:0;z-index:2;background:var(--shop2);color:#fff}
+.bar div{max-width:640px;margin:0 auto;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.bar button{background:none;border:1px solid #9db4cd;border-radius:4px;padding:8px 14px;font-weight:600;min-height:44px}
+.bar output{font:700 21px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.sheet{background:var(--canary);border-radius:6px;overflow:hidden}
+.sheet>*{padding:16px 18px}
+.sheet>*+*{border-top:1px solid var(--rule)}
+.sheet h1{font-size:34px}
+.sheet h2{font-size:21px;margin-bottom:6px}
+.says{font-size:19px}
+.kind{font-size:15px;margin-top:6px}
+.log h3{font-size:19px}
+.log .cost{font-size:15px;font-weight:600}
+.log .found{margin-top:6px;font-weight:600}
+.log .why{margin-top:6px}
+.log .warn{margin-top:8px;font-weight:600;color:var(--stamp)}
+.log.bad{background:#f9d5cd}
+.log.bad h3{color:var(--stamp)}
+.new{animation:ink .45s ease-out}
+@keyframes ink{from{background:#fff}}
+.next{color:#fff;margin:26px 4px 10px;font-size:25px}
+.hint{color:#fff;margin:-4px 4px 12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;background:#fff;border:0;border-radius:6px;padding:13px 16px;margin-bottom:8px;min-height:56px;font-weight:600;line-height:1.3}
+.opt span:nth-child(2){flex:none;font-weight:400;font-size:15px;text-align:right}
+@media(hover:hover){.opt:hover{background:#e4edf6}}
+.main{display:block;width:100%;text-align:center;background:var(--canary);border:0;border-radius:6px;padding:15px;font-weight:600;font-size:18px;margin-top:16px;min-height:56px}
+.main.alt{background:none;color:#fff;border:2px solid #9db4cd}
+/* finished */
+.result{display:flex;flex-direction:column;gap:14px}
+.stamp{align-self:flex-end;margin:2px 10px 8px 0;border:4px solid var(--stamp);color:var(--stamp);border-radius:8px;padding:6px 14px 8px;font:700 46px/1 "Barlow Semi Condensed",sans-serif;transform:rotate(-7deg);text-align:center;animation:hit .3s cubic-bezier(.2,1.4,.5,1)}
+.stamp small{display:block;font-size:16px;margin-top:2px}
+@keyframes hit{from{transform:rotate(-7deg) scale(1.9);opacity:0}}
+.tab{width:100%;border-collapse:collapse}
+.tab td{padding:5px 0;vertical-align:top}.tab td:last-child{text-align:right;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+.tab .tot td{border-top:2px solid var(--ink);font-weight:600}
+ol{margin:0;padding-left:22px}li{padding:3px 0}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.foot{color:#dbe6f1;font-size:15px;margin:22px 4px 0}
+.foot button{background:none;border:0;padding:10px 0;color:#fff;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/*CASES*/
+const KEY="find-it-first-v1";
+let S={done:{},play:null};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const caseOf=id=>CASES.find(c=>c.id===id);
+const time=m=>m<60?m+" min":Math.floor(m/60)+" hr"+(m%60?" "+m%60+" min":"");
+const cost=(m,u)=>time(m)+(u?", $"+u:", free");
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const kind=c=>c.kind==="real"?"Real case from the Accord":"Practice case";
+
+function totals(c,p){let m=0,u=0;for(const s of p.steps){const x=s.t==="check"?c.checks.find(k=>k.id===s.id):c.causes.find(k=>k.id===s.id);if(!x.ok){m+=x.min;u+=x.usd||0}}return{m,u}}
+function grade(c,p){
+  const did=p.steps.filter(s=>s.t==="check").map(s=>s.id), rows=[["Starting score",100]];
+  const extra=c.checks.filter(k=>did.includes(k.id)&&!c.par.includes(k.id)&&k.safe!==false&&!k.noPenalty);
+  const waste=Math.min(30,Math.round(extra.reduce((a,k)=>a+k.min/5+k.usd/5,0)));
+  if(waste)rows.push(["Tests you could have skipped",-waste]);
+  const wrong=p.steps.filter(s=>s.t==="cause"&&!c.causes.find(k=>k.id===s.id).ok).length;
+  if(wrong)rows.push([wrong===1?"One wrong repair":wrong+" wrong repairs",-25*wrong]);
+  const risky=c.checks.filter(k=>did.includes(k.id)&&k.safe===false).length;
+  if(risky)rows.push(["Unsafe move",-20]);
+  if(!c.proof.some(set=>set.every(i=>did.includes(i))))rows.push(["Right answer, but not proven",-25]);
+  return{rows,score:Math.max(0,rows.reduce((a,r)=>a+r[1],0))};
+}
+function show(html,focus){app.innerHTML=html;if(focus){const el=document.getElementById(focus);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:"start"});return}}scrollTo(0,0)}
+
+function home(){
+  const n=CASES.filter(c=>S.done[c.id]);
+  const avg=n.length?Math.round(n.reduce((a,c)=>a+S.done[c.id].first,0)/n.length):0;
+  show(`<main><header class="intro"><h1>Find it first</h1>
+  <p>A car comes in with a problem. Test the cheap things, work out the cause, and prove it before you buy a part.</p>
+  ${n.length?`<p class="tally">${n.length} of ${CASES.length} solved. First-try average: ${avg}</p>`:""}</header>
+  <div>${CASES.map(c=>{const d=S.done[c.id],on=S.play&&S.play.id===c.id&&!S.play.over;
+    return`<button class="order" data-open="${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.says.split(". ")[0].replace(/\.$/,""))}.</p>
+    <span class="meta"><span>${esc(c.skill)}</span><span class="${d?"score":""}">${on?"In progress":d?`First try ${d.first}, best ${d.best}`:kind(c)}</span></span></button>`}).join("")}</div>
+  <div class="foot"><p>Times and prices are game numbers, not quotes. Your scores are saved on this device only.</p>
+  ${n.length?`<button data-reset>Erase my scores</button>`:""}</div></main>`);
+}
+function start(id){const c=caseOf(id);S.play={id,steps:[],naming:false,over:false,co:mix(c.checks.map(k=>k.id)),ao:mix(c.causes.map(k=>k.id))};save();play()}
+function rowHtml(c,s,i,last){
+  const id=last?' id="latest" tabindex="-1"':"",nw=last?" new":"";
+  if(s.t==="check"){const k=c.checks.find(x=>x.id===s.id);
+    return`<section class="log${k.safe===false?" bad":""}${nw}"${id}><h3>${esc(k.name)}</h3><p class="cost">${cost(k.min,k.usd)}</p><p class="found">${esc(k.found)}</p><p class="why">${esc(k.why)}</p>${k.warn?`<p class="warn">Safety: ${esc(k.warn)}</p>`:""}</section>`}
+  const k=c.causes.find(x=>x.id===s.id);
+  return`<section class="log bad${nw}"${id}><h3>Wrong repair: ${esc(k.name.charAt(0).toLowerCase()+k.name.slice(1))}</h3><p class="cost">${cost(k.min,k.usd)}</p><p class="found">${esc(k.no)}</p></section>`}
+function bar(c,p){const t=totals(c,p);return`<div class="bar"><div><button data-home>All cases</button><output aria-label="Spent so far">${time(t.m)}, $${t.u}</output></div></div>`}
+function head(c){return`<header><h1>${esc(c.title)}</h1><p class="kind">${kind(c)}</p></header><section><h2>Customer says</h2><p class="says">${esc(c.says)}</p></section>`}
+function play(focus){
+  const p=S.play,c=caseOf(p.id);if(p.over)return finish();
+  const did=p.steps.filter(s=>s.t==="check").map(s=>s.id),tried=p.steps.filter(s=>s.t==="cause").map(s=>s.id);
+  const left=p.co.filter(i=>!did.includes(i)).map(i=>c.checks.find(k=>k.id===i));
+  const log=p.steps.map((s,i)=>rowHtml(c,s,i,focus==="latest"&&i===p.steps.length-1)).join("");
+  const opts=p.naming?`<h2 class="next" id="choose" tabindex="-1">What's the cause?</h2><p class="hint">A wrong answer buys the wrong part.</p>
+    ${p.ao.filter(i=>!tried.includes(i)).map(i=>c.causes.find(k=>k.id===i)).map(k=>`<button class="opt" data-cause="${k.id}"><span>${esc(k.name)}</span></button>`).join("")}
+    ${left.length?`<button class="main alt" data-back>Test something else</button>`:""}`
+   :`<h2 class="next" id="choose" tabindex="-1">What do you check${did.length?" next":" first"}?</h2>
+    ${left.map(k=>`<button class="opt" data-check="${k.id}"><span>${esc(k.name)}</span><span>${time(k.min)}<br>${k.usd?"$"+k.usd:"Free"}</span></button>`).join("")}
+    <button class="main" data-name>Name the cause</button>`;
+  show(bar(c,p)+`<main><article class="sheet">${head(c)}${log}</article>${opts}</main>`,focus);
+}
+function finish(){
+  const p=S.play,c=caseOf(p.id),g=grade(c,p),t=totals(c,p),d=S.done[c.id],right=c.causes.find(k=>k.ok);
+  const par=c.par.map(i=>c.checks.find(k=>k.id===i)),pm=par.reduce((a,k)=>a+k.min,0),pu=par.reduce((a,k)=>a+k.usd,0);
+  const nx=CASES.find(x=>!S.done[x.id]);
+  show(bar(c,p)+`<main><article class="sheet"><header class="result"><div><h1>${esc(right.name)}</h1><p class="kind">${esc(right.fix)}</p></div><div class="stamp" aria-label="Score ${g.score} out of 100">${g.score}<small>${g.score>=85?"Solid work":g.score>=60?"Fixed":"Fixed late"}</small></div></header>
+  <section><h2>What to remember</h2><p class="says">${esc(c.lesson)}</p></section>
+  <section><h2>Your score</h2><table class="tab">${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]<0?"\u2212"+-r[1]:r[1]}</td></tr>`).join("")}<tr class="tot"><td>This try</td><td>${g.score}</td></tr></table>${d&&d.tries>1?`<p class="kind">First try ${d.first}, best ${d.best}</p>`:""}</section>
+  <section><h2>How a good tech would do it</h2><ol>${par.map(k=>`<li>${esc(k.name)}</li>`).join("")}</ol><p class="kind">That takes ${cost(pm,pu)}. You used ${time(t.m)} and $${t.u}.</p></section>
+  <section><h2>Safety</h2><p>${esc(c.safety)}</p></section>
+  <section><h2>Is this real?</h2><p>${esc(c.car)}</p></section>
+  <section><details><summary>Where the facts come from</summary><ul>${c.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details></section>
+  <section><details><summary>What each test tells you</summary><ul>${c.checks.map(k=>`<li><b>${esc(k.name)}.</b> ${esc(k.why)}</li>`).join("")}</ul></details></section>
+  </article>${nx?`<button class="main" data-open="${nx.id}">Next case: ${esc(nx.title)}</button>`:`<button class="main" data-home>All cases</button>`}<button class="main alt" data-start="${c.id}">Try this one again</button></main>`);
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const D=b.dataset,p=S.play;
+  if("home"in D)return home();
+  if(D.start)return start(D.start);
+  if(D.open)return p&&p.id===D.open&&!p.over?play():start(D.open);
+  if("reset"in D){if(confirm("Erase all your scores?")){S={done:{},play:null};save();home()}return}
+  if("name"in D){p.naming=true;save();return play("choose")}
+  if("back"in D){p.naming=false;save();return play("choose")}
+  if(D.check){p.steps.push({t:"check",id:D.check});save();return play("latest")}
+  if(D.cause){const c=caseOf(p.id);p.steps.push({t:"cause",id:D.cause});
+    if(c.causes.find(k=>k.id===D.cause).ok){p.over=true;const s=grade(c,p).score,o=S.done[c.id];
+      S.done[c.id]=o?{first:o.first,best:Math.max(o.best,s),tries:o.tries+1}:{first:s,best:s,tries:1};save();return finish()}
+    p.naming=false;save();return play("latest")}
+});
+home();
+</script>
+</body>
+</html>
