@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');const [,,url,out,part,W]=process.argv;
+(async()=>{const b=await chromium.launch();const w=+(W||390);const x=await b.newContext({viewport:{width:w,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await x.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>r.status()>=400&&errs.push(r.status()+r.url()));await p.goto(url);
+const force=(a,f)=>p.evaluate(([a,f])=>{const c=newCar(Math.random,a,LOOKS,false);if(a!=='start'){c.fault=f;c.st={f,...AREAS[a].make(f,Math.random)};c.says=AREAS[a].faults[f].says[0];c.line=c.says}S.job=c;job()},[a,f]);
+const token=async d=>{const[t,v]=d.split(':');if(t=='t')return p.click(`[data-tool=${v}]`);if(t=='a')return p.click(`[data-act=${v}]`);if(t=='g')return p.click(`.places [data-go=${v}]`);
+ const s=v=='BAD'||v=='NEXT'?await p.evaluate(v=>'c'+(v=='BAD'?S.job.st.cyl:S.job.st.pick%4+1),v):v;await p.click(`[data-spot=${s}]`)};
+const list=await p.evaluate(()=>Object.entries(AREAS).flatMap(([a,A])=>Object.keys(A.faults).map(f=>[a,f])));
+if(part=='play'){let ok=0;for(const[a,f]of list){await force(a,f);let n=0;
+  while(n++<14){await p.click('[data-a=hint]');const h=await p.evaluate(()=>{const j=S.job;return provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log)[2]});if(!h)break;for(const d of h)await token(d)}
+  const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);await p.click('[data-a=call]');await p.click(`[data-fix=${await p.evaluate(()=>AREAS[S.job.area].faults[S.job.fault].fix)}]`);
+  const st=await p.innerText('.stamp');if(st=='Proven'&&!ov)ok++;else console.log('BAD',a,f,st,ov)}
+ console.log('proven by hand',ok,'of',list.length,await p.evaluate(()=>S.solved+' lv'+level().n+' '+title(level().n)));
+ await p.click('[data-a=home]');await p.click('[data-a=book]');console.log((await p.innerText('.head')).replace(/\n/g,' '),await p.locator('.fc:not(.no)').count());
+ await force('brake','hub');await p.click('[data-a=call]');await p.click('[data-fix=rotor]');console.log(await p.innerText('#say'));await p.click('[data-a=call]');await p.click('[data-fix=hub]');console.log(await p.innerText('.stamp'));
+ await force('cool','stat');await p.click('[data-act=city]');await p.click('[data-spot=cap]');console.log(await p.innerText('#say'));await p.reload();console.log('after reload:',await p.locator('.car').count(),'card in bay');
+ const c=await p.evaluate(()=>{const n={},bad=[];for(let i=0;i<3000;i++){S.job=null;S.redo=[];S.lot=[];fillLot();const A=S.lot.map(c=>c.area),I=S.lot.map(c=>c.look.img);if(new Set(A).size<3||new Set(I).size<3&&!S.lot.some(c=>c.area!='start'&&AREAS[c.area].old))bad.push(A+I);A.forEach(a=>n[a]=(n[a]||0)+1)}return JSON.stringify([n,bad.slice(0,3)])});console.log(c)}
+if(part=='fuzz'){const t=Date.now();let n=0;while(Date.now()-t<25000){await p.evaluate(()=>{for(let i=0;i<40;i++){const a=[...document.querySelectorAll('#app button:not([disabled])')].filter(b=>b.dataset.a!='leave'||Math.random()<.1);const b=a[Math.floor(Math.random()*a.length)];if(!b)throw Error('dead end');if(b.id=='start'){crankOn();crankOff()}else if(b.dataset.a!='mute')b.click();const x=document.getElementById('app').innerText;if(/undefined|NaN|\[object/.test(x))throw Error('bad text '+x.match(/.{0,30}(undefined|NaN|\[object).{0,20}/)[0])}});n+=40}
+ console.log('random taps',n,await p.evaluate(()=>[S.cash,S.solved,S.best,Object.keys(S.found).length].join(' ')))}
+if(part=='shots'){const s=async n=>{await p.waitForTimeout(1000);await p.screenshot({path:`${out}/${n}.png`})};await s('a1');for(const[i,[a,f]]of [['brake','hub'],['misfire','coil'],['cool','fan'],['wheel','bearing'],['idle','leak'],['lamp','bulb'],['oil','cover']].entries()){await force(a,f);
+  for(let k=0;k<3;k++){const h=await p.evaluate(()=>{const j=S.job;return provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log)[2]});if(!h)break;for(const d of h)await token(d)}await p.evaluate(()=>scrollTo(0,0));await s('b'+i)}
+ await force('idle','dirt');await token('g:throttle');await s('c1');await force('lamp','melt');await token('g:plug');await s('c2');await force('oil','bolt');await token('g:pan');await s('c3');await token('g:side');await s('c4');await force('wheel','tie');await token('a:help');await token('s:side');await p.click('[data-a=call]');await p.click('[data-fix=tie]');await s('c5')}
+console.log(part,w,'errors',[...new Set(errs)].slice(0,5));await b.close()})().catch(e=>{console.error(part,'FAIL',e.message.slice(0,500));process.exit(1)});
