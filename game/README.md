@@ -42,3 +42,20 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
 ## Next ideas
 Transmission, A/C, power steering and charging have no usable photos yet. The owner's own
 photos would open those up.
+
+## Mobile game layer (2026-12-23)
+
+The owner asked for it to be "more addicting and a lot like a real mobile game, super high quality".
+
+- `src/index.src.html` is now only the page shell. `src/style.css`, `src/game.js` (jobs and testing) and
+  `src/meta.js` (levels, stars, cards, goals, shop, project car, settings) are put together by `build.py`.
+- `build.py` also writes `site/sw.js` (offline play; its cache name changes with every file change) and
+  `site/app.webmanifest` (home-screen install). Never edit those two by hand.
+- Rewards follow good diagnosis: proof is worth more than speed, and a missed fault comes back about four cars later.
+- No real money, ads, countdown pressure or lost progress: missing one day keeps the day count, and nothing is random-paid.
+- Save data keeps the key `find-it-first-shop`. Old saves keep their rank. Progress codes are checked field by field.
+- Browser tests need the site served first (`cd site; python3 -m http.server 8126`), then
+  `node src/meta.test.js http://localhost:8126/ <folder>` and
+  `node src/play.test.js http://localhost:8126/ <folder> play|fuzz|shots 390`.
+- Netlify's free plan puts its own badge in the bottom right corner. The game leaves room for it (`--badge`), so always
+  test the live page after a deploy: a local copy has no badge.
