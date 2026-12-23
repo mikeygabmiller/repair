@@ -1,12 +1,12 @@
 const {chromium}=require('playwright');const [,,url,out,part,W]=process.argv;
-(async()=>{const b=await chromium.launch();const w=+(W||390);const x=await b.newContext({viewport:{width:w,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await x.newPage();
+(async()=>{const b=await chromium.launch();const w=+(W||390);const x=await b.newContext({viewport:{width:w,height:844},reducedMotion:'reduce',hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await x.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>r.status()>=400&&errs.push(r.status()+r.url()));await p.goto(url);
 const force=(a,f)=>p.evaluate(([a,f])=>{const c=newCar(Math.random,a,LOOKS,false);if(a!=='start'){c.fault=f;c.st={f,...AREAS[a].make(f,Math.random)};c.says=AREAS[a].faults[f].says[0];c.line=c.says}S.job=c;job()},[a,f]);
 const token=async d=>{const[t,v]=d.split(':');if(t=='t')return p.click(`[data-tool=${v}]`);if(t=='a')return p.click(`[data-act=${v}]`);if(t=='g')return p.click(`.places [data-go=${v}]`);
  const s=v=='BAD'||v=='NEXT'?await p.evaluate(v=>'c'+(v=='BAD'?S.job.st.cyl:S.job.st.pick%4+1),v):v;await p.click(`[data-spot=${s}]`)};
-const list=await p.evaluate(()=>Object.entries(AREAS).flatMap(([a,A])=>Object.keys(A.faults).map(f=>[a,f])));
+const list=await p.evaluate(()=>Object.entries(AREAS).flatMap(([a,A])=>Object.keys(A.faults).map(f=>[a,f])));if(process.env.HALF)list.splice(0,list.length,...list.filter((_,i)=>i%2==process.env.HALF-1));
 if(part=='play'){let ok=0;for(const[a,f]of list){await force(a,f);let n=0;
-  while(n++<14){await p.click('[data-a=hint]');const h=await p.evaluate(()=>{const j=S.job;return provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log)[2]});if(!h)break;for(const d of h)await token(d)}
+  while(n++<14){await p.click('[data-a=help]');await p.click('dialog [data-a=hint]');const h=await p.evaluate(()=>{const j=S.job;return provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log)[2]});if(!h)break;for(const d of h)await token(d)}
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);await p.click('[data-a=call]');await p.click(`[data-fix=${await p.evaluate(()=>AREAS[S.job.area].faults[S.job.fault].fix)}]`);
   const st=await p.innerText('.stamp');if(st=='Proven'&&!ov)ok++;else console.log('BAD',a,f,st,ov)}
  console.log('proven by hand',ok,'of',list.length,await p.evaluate(()=>S.solved+' lv'+level().n+' '+title(level().n)));
