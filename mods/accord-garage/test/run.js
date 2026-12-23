@@ -13,6 +13,9 @@ top('brake fluid', /DOT 3/); top('wont start', /start/i); top('srs light', /SRS/
 for (const q of ['tire pressure', 'tire size', 'psi', 'lug nut', 'oil capacity', 'atf', 'coolant', 'brake torque', 'spark plug torque', 'rotor', 'caliper', 'valve clearance']) { const r = L.search(ix, q)[0]; ok(!r || !/disagree|version|Not/i.test(r.type), `"${q}" leads with "${r && r.type}: ${r && L.strip(r.name)}"`); }
 ok(L.search(ix, 'zzzqqq').length === 0, 'nonsense finds nothing'); ok(L.search(ix, '').length === 0, 'empty');
 ok(ix.items.every(o => /^#\/(look|job|sym|road|tree)\//.test(o.to)), 'links');
+// specs filed under the part of the car someone would look in
+const where = {}; G.look.forEach(g => g.k === 'specs' && g.rows.forEach(r => { where[L.strip(r[0])] = L.topic(g, r); }));
+for (const [re, t] of [[/^Lug nut \(/, 'wheels'], [/^ATF drain plug/, 'trans'], [/^Front caliper bracket/, 'brakes'], [/lower ball joint/i, 'susp'], [/^Oil drain plug/, 'engine'], [/^Front axle nut/, 'susp'], [/^Tensioner pulley/, 'belt'], [/^Coolant change/, 'cool'], [/^Battery/, 'elec'], [/ABS\) sensor/, 'brakes'], [/^Spark plug torque/, 'engine'], [/^Tie rod/, 'susp'], [/A\/C refrigerant/, 'cool'], [/^Headlight high/, 'bulbs']]) { const k = Object.keys(where).filter(x => re.test(x)); ok(k.length && k.every(x => where[x] === t), `${re} filed under ${k.map(x => where[x])}, not ${t}`); }
 // every torque number in specs.md is in the app
 const specs = fs.readFileSync(path.join(__dirname, '../../../vehicles/2005-accord-ex-i4-at/specs.md'), 'utf8'), all = L.strip(JSON.stringify(G.look));
 for (const m of new Set(specs.match(/\d+(\.\d+)? lbf·ft/g))) ok(all.includes(m), 'specs.md value missing in app: ' + m);

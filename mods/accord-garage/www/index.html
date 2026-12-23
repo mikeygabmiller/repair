@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a2532">
 <title>Accord Garage</title><link rel="stylesheet" href="app.css"></head>
 <body><nav id="nav" aria-label="Main"></nav>
-<div id="main"><form id="find" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search" placeholder="Search: tire pressure, radio fuse, shake"><button type="button" id="clear" hidden>Clear</button></form>
+<div id="main"><header><button id="back" type="button" aria-label="Back" hidden></button>
+<form id="find" role="search"><span id="mag"></span><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search" placeholder="Search anything"><button type="button" id="clear" aria-label="Clear search" hidden></button></form>
+<a id="gear" href="#/set" aria-label="Settings"></a></header>
 <main id="page" tabindex="-1"></main></div><div id="toast" role="status"></div>
-<script src="gen/data.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>
+<script src="gen/data.js"></script><script src="icons.js"></script><script src="logic.js"></script><script src="app.js"></script></body></html>

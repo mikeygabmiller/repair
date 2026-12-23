@@ -235,8 +235,8 @@ def copy_page(src, name):
     """A finished page from the repo, made to work offline inside the app, with a way back."""
     t = src.read_text()
     t = re.sub(r'<link[^>]+fonts\.g[^>]+>', "", t)
-    bar = ('<p style="margin:0;padding:0;background:#17191b"><a href="#" onclick="history.length>1?history.back():location.replace(\'../../index.html\');return false" '
-           'style="display:inline-block;padding:16px 20px;color:#ffb27d;font:600 18px sans-serif;text-decoration:none">Back to Accord Garage</a></p>')
+    bar = ('<p style="margin:0;padding:0;background:#121b26"><a href="#" onclick="history.length>1?history.back():location.replace(\'../../index.html\');return false" '
+           'style="display:inline-block;padding:16px 20px;color:#a9d6f5;font:600 18px sans-serif;text-decoration:none">Back to Accord Garage</a></p>')
     t, n = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + bar, t, count=1)
     if not n:
         sys.exit(f"{src} has no <body> tag")
