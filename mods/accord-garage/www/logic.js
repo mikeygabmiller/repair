@@ -104,5 +104,19 @@
     const o = { DUE: 0, SOON: 1, OK: 2 };
     return out.map((r, i) => [r, i]).sort((a, b) => o[a[0].st] - o[b[0].st] || a[1] - b[1]).map(x => x[0]);
   }
-  root.Logic = { warn, strip, norm, makeIndex, search, dueRows, mi };
+  /* Specs are filed in the notes by which report they came from. People look by part of the car. */
+  const TOPICS = [['engine', 'Engine and oil'], ['trans', 'Transmission'], ['brakes', 'Brakes and ABS'], ['wheels', 'Wheels and alignment'], ['susp', 'Steering and suspension'], ['cool', 'Cooling and A/C'],
+    ['belt', 'Drive belt'], ['elec', 'Electrical'], ['load', 'Loads and towing'], ['sched', 'Honda service schedule'], ['todo', 'Not known yet']];
+  const RULES = [[/\babs\b|brake|rotor|caliper|pad shim|front pad|splash guard/, 'brakes'], [/\batf\b|transmission|drive plate/, 'trans'], [/belt|tensioner/, 'belt'], [/towing/, 'load'],
+    [/power steering|axle|tie rod|damper|ball joint|stabilizer|lower arm/, 'susp'], [/coolant|water pump|a c |washer/, 'cool'], [/\blug|tire|wheel|tread|spare|toe|camber|caster|pressure cold|cold pressure/, 'wheels'],
+    [/battery|fuse|socket|charging|back up|jump|window/, 'elec']];
+  function topic(g, r) {
+    const t = strip(g.t), n = norm(r[0]) + ' ';
+    if (/unverified/i.test(t)) return 'todo';
+    if (/^Bulbs/.test(t)) return 'bulbs';
+    if (/schedule/i.test(t) || /maintenance schedule/.test(n)) return 'sched';
+    if (/^Load/.test(t)) return 'load';
+    const m = RULES.find(x => x[0].test(n)); return m ? m[1] : 'engine';
+  }
+  root.Logic = { TOPICS, topic, warn, strip, norm, makeIndex, search, dueRows, mi };
 })(typeof module !== 'undefined' ? module.exports : window);

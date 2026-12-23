@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         FrameLayout box = new FrameLayout(this);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF17191B);
+        web.setBackgroundColor(0xFF1A2532);
         box.addView(web);
         if (Build.VERSION.SDK_INT >= 30) box.setOnApplyWindowInsetsListener((v, in) -> {   // Android 15 draws under the bars
             Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
