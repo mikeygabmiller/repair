@@ -247,7 +247,7 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "guides").mkdir(parents=True)
     trees()
-    data = {"built": str(dt.date.today()), "look": lookup(), "sym": symptoms(), "jobs": jobs(), "road": road(), "due": schedule(),
+    data = {"built": str(dt.date.today()), "version": re.search(r"versionName '(.+?)'", (HERE / "android/app/build.gradle").read_text()).group(1), "look": lookup(), "sym": symptoms(), "jobs": jobs(), "road": road(), "due": schedule(),
             "trees": [{"id": k, "t": inline(v[0]), "html": body(v[1])} for k, v in TREES.items()]}
     for name in GUIDES.values():
         copy_page(ROOT / "guides" / name, name)

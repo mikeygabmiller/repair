@@ -30,4 +30,14 @@ let n = 0; for (const [odo, d, want] of JSON.parse(execFileSync('python3', ['-c'
   const got = L.dueRows(G.due.items, odo, d, {}).map(r => [r.s.key, r.st]).sort((a, b) => a[0] < b[0] ? -1 : 1); n++;
   ok(JSON.stringify(got) === JSON.stringify(want), `due at ${odo} on ${d}`); }
 const r = L.dueRows(G.due.items, 141000, '2027-01-05', { coolant: { d: '2027-01-02', odo: 140900 } }).find(x => x.s.key === 'coolant'); ok(r.st === 'OK' && r.nm === 200900, 'marking a job done');
+// the report
+{ const { Log: R } = require('../www/log.js'); let t = Date.parse('2026-12-23T10:00:00'); const E = [], a = (ms, k, o) => E.push(Object.assign({ t: t += ms, k }, o));
+  a(0, 'start', { v: '1.2' }); a(10, 'open', { p: '#/home', n: 'Home', how: 'tap' }); a(2000, 'open', { p: '#/look/fuses', n: 'Fuses', how: 'tap' }); a(2500, 'open', { p: '#/home', n: 'Home', how: 'back' });
+  a(5000, 'open', { p: '#/jobs', n: 'Jobs', how: 'tap' }); a(2000, 'away', { ms: 1500 }); a(9000, 'open', { p: '#/home', n: 'Home', how: 'back' });
+  a(500, 'search', { q: 'flux capacitor', r: 0 }); a(500, 'search', { q: 'lug nut', r: 4 }); a(500, 'pick', { i: 1, n: 'Lug nuts' }); a(500, 'search', { q: 'psi', r: 9, top: 'Front 32' });
+  a(500, 'dead', { n: 'Home', x: 'Oil' }); a(500, 'dead', { n: 'Home', x: 'Oil' }); a(1000, 'tick', { job: 'Oil and filter', step: 'one', done: 1, of: 21 }); a(600000, 'tick', { job: 'Oil and filter', step: 'two', done: 2, of: 21 }); a(100, 'untick', { job: 'Oil and filter', step: 'two', done: 1, of: 21 });
+  a(100, 'note', { what: 'I messed up', x: 'rounded the bolt', n: 'Oil and filter', step: 'step 3, drain' }); a(100, 'err', { n: 'Home', x: 'boom' });
+  const r = R.analyze(E), s = R.report(E, ['App: x']); ok(r.quick.join() === 'Fuses', 'quick exit: ' + r.quick); ok(r.none.join() === 'flux capacitor' && r.unopened.length === 1 && /^psi/.test(r.unopened[0]), 'searches'); ok(r.jobs[0].done === 1 && r.jobs[0].slow[0][1] === 'two', 'job times');
+  for (const x of ['rounded the bolt', 'step 3, drain', 'Oil (2 times)', '10 min before ticking: two', 'boom', 'flux capacitor']) ok(s.includes(x), 'report has ' + x); ok(!/undefined|NaN/.test(s), 'report is clean');
+  const many = [E.find(e => e.k === 'note')].concat(Array.from({ length: 4000 }, (_, i) => ({ t: t + i, k: 'dead', x: 'x' }))), cut = R.trim(many); ok(cut.length === R.MAX + 1 && cut[0].k === 'note', 'trimming keeps notes'); ok(R.report(cut, ['x']).length < 60000, 'report stays short enough to share'); ok(R.report([], ['x']).includes('Nothing logged'), 'empty report'); }
 console.log(bad ? bad + ' FAILED' : `ALL PASS (${ix.items.length} things searchable, ${n} due-list comparisons with tools/due.py)`); process.exit(bad ? 1 : 0);
