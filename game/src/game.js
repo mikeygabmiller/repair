@@ -78,7 +78,7 @@ const SC={
  pos:{img:"pos",alt:"Positive battery post and its clamp, close up",spots:[["posPost",40,14,22,34,"Positive post"],["posClamp",63,22,17,42,"Positive clamp"]],probes:{posPost:[50,30],posClamp:[70,35]}},
  neg:{img:"neg",alt:"Negative battery post and its clamp, close up",spots:[["negPost",35,15,21,29,"Negative post"],["negClamp",18,4,17,36,"Negative clamp"],["negClamp",56,32,21,30,"Negative clamp, cable side"]],probes:{negPost:[46,30],negClamp:[31,17]}}};
 const PARENT={bat:"bay",pos:"bat",neg:"bat"};
-const noHint=j=>j.mod==="picky"||!!j.proj;
+const noHint=j=>j.mod==="picky"||!!j.proj||!!j.boss;
 const enough=j=>gen(j)?provenIn(j.area,j.fault,j.log):proven(j.car,j.log);
 const DOCK=()=>`<button class="big line" data-a="help">I'm stuck</button><button class="big ${enough(J())?"ready":""}" data-a="call">I know what's wrong</button>`;
 const clock=j=>j.mod==="rush"?`${j.min} of ${rushMax(j)+(S.up.coffee?5:0)} min`:j.min+" min";
@@ -117,7 +117,7 @@ function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything the
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
-  j.wrong.push(id);S.cash=Math.max(0,S.cash-price);j.lost=(j.lost||0)+price;j.min+=price?45:15;j.isHint=false;j.read=null;if(j.mod==="picky")return finish("lost");
+  j.wrong.push(id);S.cash=Math.max(0,S.cash-price);j.lost=(j.lost||0)+price;j.min+=price?45:15;j.isHint=false;j.read=null;if(j.mod==="picky")return finish("lost");if(j.boss&&S.boss&&++S.boss.x>=2)return finish("lost");
   j.line=({"hub:rotor":"New rotors go on, and it's smooth. A few weeks later the shake is back.","melt:bulb":"The new bulb works for two weeks, then quits.","ground:bulb":"The new bulb doesn't light either."}[j.fault+":"+id]||`You did it: ${name[0].toLowerCase()+name.slice(1)}. The car still has the same problem.`)+(price?` That part came out of your pocket.`:"")+" Keep looking.";
   j.notes.push("Didn't fix it: "+name[0].toLowerCase()+name.slice(1));save();gjob();scrollTo(0,0)}
 function job(){
@@ -198,7 +198,7 @@ function touch(id,btn){
 /* ---------- calling it ---------- */
 function call(){
   const j=J(),ok=enough(j),N=gen(j)?j.notes:[];app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
-  <p class="proof ${ok?"ok":""}">${ok?"You have proof. Read your notes, then pick the repair they point to.":"You don't have proof yet. You can guess, but a guess won't earn a card."}${j.mod==="picky"?" One wrong repair ends this job.":" A wrong part comes out of your cash."}</p>
+  <p class="proof ${ok?"ok":""}">${ok?"You have proof. Read your notes, then pick the repair they point to.":"You don't have proof yet. You can guess, but a guess won't earn a card."}${j.mod==="picky"?" One wrong repair ends this job.":j.boss&&S.boss?S.boss.x?" You have one strike. One more and they tow it.":" A wrong repair or a guess is a strike. Two and they tow it.":" A wrong part comes out of your cash."}</p>
   ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
   <div class="pad">${(gen(j)?AREAS[j.area].repairs:REPAIRS).filter(r=>!j.wrong.includes(r[0])).map(r=>`<button class="opt" data-fix="${r[0]}"><span>${r[1]}</span><span>${r[2]?"$"+r[2]:"Free"}</span></button>`).join("")}</div>`;scrollTo(0,0)}
 
@@ -252,6 +252,7 @@ app.addEventListener("click",e=>{
   if(d.buy)return buy(d.buy);
   if(d.mis)return mission(d.mis);
   if(d.ans)return answer(d.id,d.ans);
+  if(Object.hasOwn(PLAY,d.a||""))return PLAY[d.a](d);
   switch(d.a){
     case"quick":{fillLot();return takeCar(0)}case"project":case"projnext":return project();case"settings":return settings();case"credits":return credits();case"install":if(deferred){deferred.prompt();deferred=null}return;
     case"export":return copyText(pack(),k=>{const m=$("#impmsg");if(m)m.textContent=k?"Copied.":pack()});case"import":{const k=unpack($("#imp").value);if(k){home();toast("Progress loaded.")}else $("#impmsg").textContent="That code doesn't look right. Copy the whole thing and try again.";return}

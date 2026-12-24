@@ -1,0 +1,42 @@
+/* node src/extras.test.js url outdir: torque wrench, boss car, review, skill check, noises, My Accord */
+const {chromium}=require('playwright');const [,,url,out]=process.argv;let bad=0;const ok=(n,v)=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n)};
+(async()=>{const b=await chromium.launch(),errs=[];
+await Promise.all([390,320].map(async w=>{const x=await b.newContext({viewport:{width:w,height:844},reducedMotion:'reduce',hasTouch:true,isMobile:true}),p=await x.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(url);
+ const E=(f,a)=>p.evaluate(f,a),shot=n=>p.screenshot({path:`${out}/x-${n}-${w}.png`,fullPage:n==='home'}),fits=async n=>ok(`${w} fits ${n}`,!await E(()=>document.documentElement.scrollWidth>innerWidth)),home=()=>E(()=>{const d=document.querySelector('dialog');if(d)d.close();home()});
+ ok('boss locked at first',await p.isDisabled('.tile[data-a=boss]'));await E(()=>{S.solved=S.seen=9;save();home()});await shot('home');await fits('home');
+ /* torque: early release is not tight, late is over */
+ await p.click('[data-a=torques]');await fits('torques');await p.click('[data-a=tqstart][data-k=drain]');await p.click('[data-a=tqset][data-i="0"]');
+ await p.hover('#pull');await p.mouse.down();await p.waitForTimeout(150);await p.mouse.up();ok('no click, not tight',(await p.innerText('#say')).includes('No click')&&await E(()=>!S.tq.done.length));
+ await p.hover('#pull');await p.mouse.down();await p.waitForSelector('.force.on');await p.waitForTimeout(750);await p.mouse.up();ok('past the click is too tight',await p.innerText('.stamp')==='Too tight');
+ await p.click('[data-a=tqstart]');await p.click('[data-a=tqset][data-i="0"]');await p.focus('#pull');await p.keyboard.down('Space');await p.waitForSelector('.force.on');await p.keyboard.up('Space');ok('keyboard works, pays',await p.innerText('.stamp')==='On the click'&&await E(()=>S.tq.pay===25));await shot('tqdone');
+ /* skill check: all right, then all wrong */
+ await home();await p.click('.row[data-a=skill]');await p.click('[data-a=skgo]');await shot('skill');let n=0;while(await p.locator('[data-a=skans]').count()&&n<40){await p.click('[data-a=skans][data-i="0"]');if(!n)await fits('skill');await p.click('[data-a=sknext]');n++}ok('skill check all right, '+n+' questions',n===24&&await E(()=>Object.values(S.sk).every(v=>v===2)));
+ await p.click('[data-a=skgo]');n=0;while(await p.locator('[data-a=skans]').count()&&n<40){await p.click('[data-a=skans][data-i="9"]');await p.click('[data-a=sknext]');n++}ok('all unknown, '+n,n===12&&await E(()=>Object.values(S.sk).every(v=>v===0)));await shot('map');await fits('map');
+ ok('lot leans to weak areas',await E(()=>{for(const a of ALL)S.sk[a]=2;S.sk.oil=0;let c=0;for(let i=0;i<600;i++)if(skPick(ALL)==='oil')c++;return c>90}));
+ /* noises: every one can be named, and heard or read */
+ for(const k of await E(()=>Object.keys(NOISE))){await E(k=>{nzNew();nz.k=k;nz.o=[k,...NZ.filter(x=>x!==k).slice(0,3)];nz.words=true;noiseLab()},k);const caps=new Set;await p.click('[data-a=nzplay]');
+  for(const s of [0,1,2,3])for(const t of [-1,0,1])for(const br of [false,true]){await E(([s,t,br])=>{nzTurn('s',s);nzTurn('t',t);nzTurn('b',br)},[s,t,br]);caps.add(await p.innerText('#nzcap'))}await p.click('[data-a=nzbump]');caps.add(await p.innerText('#nzcap'));ok('noise '+k+' changes with the controls ('+caps.size+')',caps.size>1);
+  if(k==='bearing'){await p.click('[data-a=nzs][data-v="3"]');await shot('noise');await fits('noise');await p.click('[data-a=nzans] >> nth=1');ok('wrong noise explained',await p.locator('.pick.n span').count()===1)}
+  await p.click(`[data-a=nzans][data-k=${k}]`);ok('named '+k,await E(()=>nz.done))}
+ await p.click('[data-a=home]');ok('sound stops when you leave',await E(()=>!nz.on));
+ /* review */
+ await E(()=>{S.sr={};S.job=carWith('oil','cover');finish()});ok('a miss comes back tomorrow',await E(()=>S.sr['oil:cover'].due===dayPlus(1)&&!dueList().length));
+ for(const [i,s] of [[0,1],[1,2],[2,undefined]]){await E(()=>{S.sr['oil:cover'].due=dayKey();S.job=null;home()});if(!i)await shot('review');await p.click('.tile[data-a=review]');await E(()=>{const d=document.querySelector('dialog');if(d)d.close();S.job.proof=true;finish()});ok('review round '+(i+1),await E(()=>(S.sr['oil:cover']||{}).s)===s)}
+ /* boss: win, then lose both ways */
+ const win=()=>E(()=>{const d=document.querySelector('dialog');if(d)d.close();S.job.proof=true;finish()});
+ for(let i=0;i<6;i++){await E(i=>{S.job=S.wkb=S.boss=null;home();S.boss={i,p:0,x:0};S.cash=0;bossCar()},i);await win();await p.click('[data-a=bossnext]');await win();if(!i)await shot('bosswin');await p.click('[data-a=bossnext]');
+  await E(()=>{const r=S.rj;if(KIT[r.k])r.tray={done:true,miss:[],extra:[]};r.i=REPAIR_JOBS[r.k].steps.length-1;r.o=[0,1,2];repair()});if(!i){await shot('bossfix');await fits('boss repair')}await p.click('[data-i="0"]');await p.click('[data-a=rnext]');await E(()=>{if(S.tq){S.tq.set=true;S.tq.done=[...Array(TORQUE[S.tq.t].n).keys()];torque()}});ok('boss '+(i+1)+' beaten',await p.innerText('.stamp')==='Boss beaten'&&await E(()=>S.cash>=1000&&!S.boss&&S.wkb===weekKey()))}
+ await home();ok('one boss a week',await p.isDisabled('.tile[data-a=boss]'));await p.click('.nav [data-a=book]');ok('six plates',await p.locator('.plates span').count()===6);
+ await E(()=>{S.wkb=null;S.job=null;home()});await p.click('.tile[data-a=boss]');await shot('bossintro');await p.click('[data-a=bossgo]');await E(()=>{const d=document.querySelector('dialog');if(d)d.close()});ok('boss has no hints',await E(()=>noHint(S.job)));
+ for(let i=0;i<2;i++){await p.click('[data-a=call]');await E(()=>{const j=S.job,A=AREAS[j.area],r=A.repairs.find(r=>r[0]!==A.faults[j.fault].fix&&!j.wrong.includes(r[0]));document.querySelector(`[data-fix="${r[0]}"]`).click()})}ok('two wrong repairs, towed',await p.innerText('.stamp')==='Lost it'&&await E(()=>!S.boss&&S.wkb===weekKey()));
+ await E(()=>{S.job=S.wkb=null;S.boss={i:0,p:2,x:1};S.rj=null;home()});await p.click('.tile[data-a=boss]');await E(()=>{S.rj.tray={done:true,miss:[],extra:[]};repair()});await p.click('[data-i="1"]');await p.click('[data-i="2"]');ok('second strike in the repair, towed',await p.innerText('.stamp')==='Towed');
+ /* My Accord */
+ await home();await p.click('.nav [data-a=missions]');await p.click('[data-a=mycar]');await p.fill('#odoi','abc');await p.click('#odo .big');ok('bad miles refused',(await p.innerText('#odoe')).length>0);await p.fill('#odoi','140,000');await p.click('#odo .big');ok('ten jobs, all due',await p.locator('.due.now').count()===10);
+ await p.click('[data-a=mylog][data-k=oil]');await p.fill('#mmi','150000');await p.click('#mydone .big');ok('future miles refused',(await p.innerText('#mye')).includes('140,000'));await p.fill('#mmi','137000');await p.fill('#mmo',await E(()=>dayKey().slice(0,7)));await shot('mylog');await p.click('#mydone .big');ok('oil counts down',(await p.innerText('.pad')).includes('Due in 2,000 miles'));await shot('mycar');await fits('my car');
+ await E(()=>{S.my.done.oil.mo=(new Date().getFullYear()-1)+'-01';myCar()});ok('months can come first',/Overdue by \d+ months/.test(await p.innerText('.pad')));
+ await p.click('.due .y >> nth=0');ok('practice opens a repair',await p.locator('.tray').count()===1);
+ ok('report has the new parts',await E(()=>{S.sr['oil:cover']={due:dayKey(),s:0};const t=reportText();return['NOISES, TORQUE','SKILL MAP','COMING BACK','Odometer 140000'].every(x=>t.includes(x))}));
+ ok('progress code round trip',await E(()=>{const c=pack(),a=JSON.stringify([S.sr,S.bt,S.nz,S.my,S.wkb]);S.sr={};S.my={odo:0,done:{}};return unpack(c)&&JSON.stringify([S.sr,S.bt,S.nz,S.my,S.wkb])===a}));
+ ok('hostile code cleaned',await E(()=>unpack('FIF1.'+btoa('{"sr":{"<b>":{"due":"x"},"oil:cover":{"due":"<b>"}},"sk":{"oil":"<b>"},"bt":[1],"nz":{"constructor":2},"my":{"odo":"<img>","done":{"oil":{"mi":"<b>","mo":"<b>"}}}}'))&&!Object.keys(S.sr).length&&S.sk.oil===0&&!Object.keys(S.nz).length&&S.my.odo===0&&S.my.done.oil.mo===''));
+ await E(()=>{localStorage.setItem(KEY,JSON.stringify({cash:5,solved:9,seen:9,found:{},tools:{},mis:{},rj:{k:'pads',i:3,o:[0,1,2],bad:[],ok:false,miss:[]}}))});await p.reload();await p.click('[data-a=fixlist]');await p.click('[data-job=pads]');ok('an older half-done repair still opens',(await p.innerText('.top')).includes('Step 4'));
+}));console.log('extras errors',errs);if(errs.length)bad++;await b.close();process.exit(bad?1:0)})().catch(e=>{console.log('BAD  extras FAIL',e.message.slice(0,500));process.exit(1)});
