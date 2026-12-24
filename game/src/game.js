@@ -257,6 +257,7 @@ app.addEventListener("click",e=>{
     case"export":return copyText(pack(),k=>{const m=$("#impmsg");if(m)m.textContent=k?"Copied.":pack()});case"import":{const k=unpack($("#imp").value);if(k){home();toast("Progress loaded.")}else $("#impmsg").textContent="That code doesn't look right. Copy the whole thing and try again.";return}
     case"daily":{if(S.day===dayKey())return;const rnd=seeded(dayKey());rnd();S.job=newCar(rnd,pickOf(ALL,rnd),LOOKS,true);lastCrank=null;save();return begin()}
     case"job":return job();case"home":case"leave":return home();
+    case"fixit":return startFix(d.job);case"fixagain":S.rj=null;return startFix(d.job);case"fixlist":return fixList();case"rpick":return rpick(+d.i);case"rnext":return rnext();
     case"help":return helpSheet();case"guide":return guideSheet(j.area||"start");case"learn":return guideSheet(d.area);case"say":return saySheet();case"saysave":return saySave();case"report":return report();case"repcopy":return repCopy();case"repshare":return repShare();
     case"walk":if(noHint(j))return;j.walk=!j.walk;if(j.walk)j.walked=true;j.isHint=false;save();return job();
     case"mute":S.mute=!S.mute;save();b.textContent=S.mute?"Sound off":"Sound on";return;

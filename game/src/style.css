@@ -222,3 +222,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,mono
 /* pop-up messages never block a tap; on a job they sit at the top, away from the buttons */
 .toast{pointer-events:none}
 body:has(#scene) .toast{top:calc(66px + env(safe-area-inset-top));bottom:auto;animation-name:drop}
+
+/* ---- doing the repair ---- */
+.steps{display:flex;gap:4px;padding:12px 14px 0}.steps i{flex:1;height:8px;border-radius:4px;background:var(--deep)}.steps i.y{background:var(--canary)}.steps i.m{background:var(--pale)}
+.picks h2{font-size:22px;margin:4px 0 10px;outline:0}
+.pick{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-radius:14px;padding:16px;margin-top:10px;font-size:18px;line-height:1.35;min-height:64px}
+.pick b{font-weight:600}.pick span{display:block;margin-top:6px;font-size:17px;font-weight:400}.pick:disabled{opacity:1}
+.pick:disabled:not(.y):not(.n){display:none}.pick.y{background:var(--canary)}.pick.n{background:#ffd9d2}
+.thumb{flex:0 0 64px;height:64px;border-radius:10px;margin-right:12px;background-size:320%}
+.row[data-a=fixit]:not(.fixrow){justify-content:flex-start}.fixrow{background:#fff;color:var(--ink);margin:14px 0;border:0;border-radius:14px;padding:14px 18px}.fixrow span span{color:var(--ink)}
+.notes ol{padding-left:22px}

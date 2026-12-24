@@ -1,0 +1,22 @@
+/* node src/repair.test.js [url outdir]: checks the repair content, then plays every repair in a phone-size browser. */
+const {REPAIR_JOBS:R}=require('./repairs.js'),{AREAS}=require('./areas.js');const [,,url,out]=process.argv;let bad=0;
+const ok=(n,v)=>{if(!v)bad++;console.log(v?'ok  ':'BAD ',n)};
+const START=['neg','flat','pos','worn','strap','starter','alt'],keys=new Set([...START,...Object.entries(AREAS).flatMap(([a,A])=>Object.keys(A.faults).map(f=>a+':'+f))]),seen=new Set;let n=0,long=0,short=0;
+for(const k in R){const r=R[k];for(const f of r.for){if(!keys.has(f)||seen.has(f))ok('card '+f+' in '+k,false);seen.add(f)}for(const x of ['name','time','tools','src','own'])if(!r[x])ok(k+' has '+x,false);
+  for(const s of r.steps){n++;if(s.length!==6||s.some(t=>!t)||new Set([s[0],s[2],s[4]]).size!==3)ok('step '+s[0],false);if(s[0].length>Math.max(s[2].length,s[4].length))long++;if(s[0].length<Math.min(s[2].length,s[4].length))short++}}
+ok(`${Object.keys(R).length} repairs, ${n} steps, ${seen.size} cards covered`,true);ok(`the longest choice is right in ${Math.round(100*long/n)}% (must stay under 45, or length gives it away)`,long/n<.45);ok(`the shortest choice is right in ${Math.round(100*short/n)}% (under 50)`,short/n<.5);
+if(url)(async()=>{const {chromium}=require('playwright');const b=await chromium.launch(),errs=[];
+  await Promise.all([[390,true],[320,false]].map(async([w,clean])=>{const x=await b.newContext({viewport:{width:w,height:844},reducedMotion:'reduce',hasTouch:true,isMobile:true}),p=await x.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(url);
+    const shot=async s=>clean&&p.screenshot({path:`${out}/r-${s}.png`}),wide=()=>p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+    await p.evaluate(()=>{S.solved=S.seen=5;save();home()});let done=0;const ov=[];
+    for(const k in R){await p.click('.nav [data-a=home]');await p.click('[data-a=fixlist]');if(k==='jump')await shot('list');await p.click(`[data-job=${k}]`);if(k==='pads')await shot('ask');
+      for(let i=0;i<R[k].steps.length;i++){if(!clean){for(const t of [1,2])await p.click(`[data-i="${t}"]`);if(await wide())ov.push(k+i)}else if(k==='pads'&&i===1){await p.click('[data-i="1"]');await shot('wrong')}
+        await p.click('[data-i="0"]');const seen=await p.evaluate(()=>document.querySelector('.pick.y').getBoundingClientRect().bottom<=document.querySelector('.dock').getBoundingClientRect().top+1);if(!seen)ov.push('hidden '+k+i);if(k==='pads'&&i===3)await shot('right');await p.click('[data-a=rnext]')}
+      if(k==='pads')await shot('done');const st=await p.innerText('.stamp');if(st===(clean&&k!=='pads'?'Clean work':clean?`${R[k].steps.length-1} of ${R[k].steps.length}`:`0 of ${R[k].steps.length}`))done++;else console.log('BAD ',k,st);if(await wide())ov.push(k);await p.evaluate(()=>home())}
+    ok(`${w} px: played ${done} of ${Object.keys(R).length} ${clean?'cleanly':'with every wrong move'}`,done===Object.keys(R).length);ok('nothing cut off or hidden '+ov,!ov.length);
+    const st=await p.evaluate(()=>({t:reportText(),wb:Object.keys(S.wb||{}).length,cash:S.cash}));ok('report lists wrong moves',st.t.includes('I picked "'+(clean?R.pads.steps[1][2]:R.belt.steps[0][2])));ok('clean count '+st.wb,st.wb===(clean?16:0));
+    await p.evaluate(()=>{startFix('pads')});for(let i=0;i<8;i++){await p.click('[data-i="0"]');await p.click('[data-a=rnext]')}ok('second run the same day pays nothing',await p.evaluate(()=>S.rj.free&&S.rj.pay===0&&S.wb.pads===1));
+    await p.evaluate(()=>{startFix('oil')});await p.click('[data-i="0"]');await p.reload();await p.click('[data-a=fixlist]');await p.click('[data-job=oil]');ok('picks up after closing the page',await p.locator('.pick.y').count()===1);
+    ok('progress code keeps repairs',await p.evaluate(()=>{const c=pack();S.wb={};S.wr={};return unpack(c)&&S.wb.pads===1}));
+    if(clean){await p.evaluate(()=>{const j=setFault(newCar(Math.random,'brake',LOOKS,false),'brake','pads');S.job=j;j.proof=true;finish()});await p.waitForTimeout(300);await shot('offer');ok('offered after the car',await p.locator('.fixrow').count()===1);await p.click('.fixrow');ok('opens the right repair',(await p.innerText('h1')).includes('brake pads'))}}));
+  console.log('repair errors',errs);if(errs.length)bad++;await b.close();process.exit(bad?1:0)})().catch(e=>{console.log('BAD  repair FAIL',e.message.slice(0,500));process.exit(1)});

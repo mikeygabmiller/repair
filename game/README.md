@@ -28,6 +28,12 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
   no-start car. `node src/walk.test.js <url> <folder>` follows only the glowing taps on all
   faults, then checks the report.
 
+- `src/repairs.js`: 17 repairs, 107 steps, each with one right move and two wrong ones and what
+  they cost. Steps come from `procedures/` (each repair names its source on screen). `src/bench.js`
+  is the screen, pay (once a day per repair) and list. `node src/repair.test.js [url folder]`
+  checks the content and that answer length gives nothing away, then plays every repair.
+  Audit any changed step with `source-auditor`: a skipped step here teaches a skipped step.
+
 ## Reading a play report
 The owner pastes a block that starts with `FIND IT FIRST REPORT`. It is typed by the game and
 by the owner; nothing is sent on its own. When it arrives:
@@ -41,7 +47,9 @@ by the owner; nothing is sent on its own. When it arrives:
    Codes like `belt+` are evidence keys in `areas.js` (+ bad, - good, 0 third state).
 4. Tell the owner in plain words what they keep mixing up and the one idea that fixes it, then
    change the game: clearer guide, better hint, more cars of the weak kind.
-5. "Real checks on my Accord" are the owner's readings on the real car: treat them like any
+5. "Repairs I did" lists each wrong move picked. The same wrong move twice is a wrong idea to
+   fix: explain it, and check that the step is worded clearly.
+6. "Real checks on my Accord" are the owner's readings on the real car: treat them like any
    owner report and follow the repo rules before writing them into the vehicle files.
 The log lives in `S.rep` in localStorage, keeps the last 40 cars, and has no name or location.
 
