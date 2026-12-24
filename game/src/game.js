@@ -117,7 +117,9 @@ function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything the
   if(r.bad){S.cash=Math.max(0,S.cash-50);j.line+=" The shop fines you $50.";j.fined=(j.fined||0)+50;buzz([200,80,200])}
   const had=enough(j);if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});j.why={at:j.line,w:r.w||"",p:!had&&enough(j)};if(r.n&&r.w)(j.mean=j.mean||{})[r.n]=r.w;if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
-  save();gjob();fxPlay(r.fx)}
+  save();gjob();showSay();fxPlay(r.fx)}
+/* on a small phone the answer must not land above the top of the screen; keep some of the photo in view too */
+function showSay(){const y=$("#say");if(!y)return;const t=y.getBoundingClientRect().top;if(t<190)scrollBy(0,t-190)}
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
