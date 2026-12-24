@@ -80,7 +80,7 @@ Latest big update: `overnight-summary-2026-11-10.md`.
 `lighting-upgrades.md`, `plan-head-unit-2026-10.md`, `sub-install-hertz-rear.html` (sub on the Hertz install page), `quiet-audio-test-day.html` (picture guide for the quiet-stereo meter test; beep file in `test-tones/`), `quiet-audio-deep-research-2026-12-15.md` (every quiet-stereo cause, free tests in order, ranked fixes), `plan-hitch-storage-2026-10.md`,
 `switch-slot-ideas/`.
 
-**Game (`game/`)**: `game/README.md`: Find It First, the hands-on car diagnosis game (public page on Netlify; 59 faults in 12 areas, 17 step-by-step repairs, play log and "Report for Claude", real-car checks, build and deploy steps).
+**Game (`game/`)**: `game/README.md`: Find It First, the hands-on car diagnosis game (public page on Netlify; 59 faults in 12 areas, 40 step-by-step repairs, tool tray, torque wrench, boss car, noises, due list, play log and "Report for Claude", real-car checks, build and deploy steps).
 
 **Sources (`sources/`)**: owner's manual PDF, Chilton pulls, project history (trust it for
 what was done, never for specs). **Prompts (`prompts/`)**: Muse Chilton pulls (Part 1, 2, 3),

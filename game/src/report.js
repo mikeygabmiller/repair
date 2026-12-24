@@ -1,6 +1,6 @@
 /* ==================== play log and the report the player sends to Claude ====================
    Kept on this phone only. Nothing is sent anywhere until the player copies or shares it. */
-const VER="2026-12-24";
+const VER="2026-12-24b";
 let lastTap=Date.now(),away=0,hidAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){away+=Date.now()-hidAt;hidAt=0}});
 const R0=()=>({jobs:[],fixes:[],stat:{},notes:[],errs:[],seq:0,sent:0,taps:{},since:dayKey()});
@@ -27,7 +27,11 @@ function reportText(){const r=rep(),l=level(),fresh=r.jobs.filter(j=>j.i>r.sent)
   for(const a of ALL){const s=r.stat[a];o.push(s?`- ${areaName(a)}: ${s.n} cars, ${s.ok} proven, ${s.hints} hints, ${s.wrong} wrong, ${s.fines} fines, ${s.walk} walked, ${clip(Math.round(s.secs/s.n))}`:`- ${areaName(a)}: not tried`)}
   const taps=Object.entries(r.taps).sort((a,b)=>b[1]-a[1]).slice(0,8);if(taps.length)o.push("","BUTTONS THAT DIDN'T WORK WHEN TAPPED",...taps.map(t=>`- ${t[0]}: ${t[1]}x`));
   if(r.errs.length)o.push("","ERRORS",...r.errs.map(e=>"- "+e));
-  const fx=(r.fixes||[]).slice(-15).reverse();if(fx.length){o.push("","REPAIRS I DID (wrong moves I picked)");for(const x of fx){const R=REPAIR_JOBS[x.k];if(R)o.push(`- ${x.d} ${R.name}: ${x.n-new Set(x.miss.map(m=>m[0])).size} of ${x.n} first time`,...x.miss.filter(m=>R.steps[m[0]]).map(m=>`    step ${m[0]+1}, "${R.steps[m[0]][0]}": I picked "${R.steps[m[0]][m[1]*2]}"`))}}
+  const fx=(r.fixes||[]).slice(-40).reverse();if(fx.length){o.push("","REPAIRS I DID (wrong moves I picked)");for(const x of fx){const R=REPAIR_JOBS[x.k];if(R)o.push(`- ${x.d} ${R.name}: ${x.n-new Set(x.miss.map(m=>m[0])).size} of ${x.n} first time`,...(x.tray&&(x.tray.miss.length||x.tray.extra.length)?[`    tools: forgot ${x.tray.miss.map(k=>TRAY[k]?TRAY[k][0]:k).join(", ")||"none"}; took by mistake ${x.tray.extra.map(k=>TRAY[k]?TRAY[k][0]:k).join(", ")||"none"}`]:[]),...(x.trq&&!x.trq.ok?[`    torque: ${x.trq.bad} wrong numbers, ${x.trq.over} past the click, ${x.trq.skip} not crisscross`]:[]),...x.miss.filter(m=>R.steps[m[0]]).map(m=>`    step ${m[0]+1}, "${R.steps[m[0]][0]}": I picked "${R.steps[m[0]][m[1]*2]}"`))}}
+  const pl=(r.play||[]).slice(-15).reverse();if(pl.length)o.push("","NOISES, TORQUE, BOSS AND SKILL CHECK",...pl.map(x=>`- ${x.d} ${x.k}: ${x.t}`));
+  if(S.sk)o.push("","MY SKILL MAP NOW (0 weak to 2 strong)","- "+ALL.map(a=>`${areaName(a)} ${(S.sk[a]||0).toFixed(1)}`).join(", "));
+  const due=Object.keys(S.sr);if(due.length)o.push("","COMING BACK FOR REVIEW","- "+due.map(k=>k.startsWith("fix:")?"repair "+(REPAIR_JOBS[k.slice(4)]||{name:k}).name:(CARDS.find(c=>c.k===k)||{F:{name:k}}).F.name).join(", "));
+  if(S.my.odo)o.push("","MY ACCORD (typed in by me)",`- Odometer ${S.my.odo}`,...DUE.map(d=>{const v=S.my.done[d[0]];return`- ${d[1]}: ${v?[v.mi&&v.mi+" miles",v.mo].filter(Boolean).join(", "):"no record"}. ${dueOf(d).t}`}));
   const mis=MISSIONS.filter(m=>S.mis[m.id]);if(mis.length)o.push("","REAL CHECKS ON MY ACCORD",...mis.map(m=>`- ${m.name}: ${S.mis[m.id].a} (${S.mis[m.id].day})`));
   const full=list.slice(-15).reverse();o.push("",`CARS (${full.length} in detail, newest first; "+12s" is time before the tap)`);
   for(const j of full){o.push("",`#${j.i} ${j.d} ${areaName(j.a)}, really: ${name(j.a,j.f)}${j.mod?`, ${j.mod} job`:""}`,`  Customer: "${j.says}"`,`  Result: ${j.end}, ${j.stars} stars, ${j.min} shop min, ${clip(j.secs)} real time, ${j.hints} hints, guide opened ${j.guide}x${j.walk?", walked through":""}${j.fined?`, fined $${j.fined}`:""}`);if(j.wrong.length)o.push(`  Wrong repairs: ${j.wrong.join(", ")}`);

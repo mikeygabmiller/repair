@@ -28,11 +28,21 @@ got a "meh"; version 2 is hands-on: tap real photos, place meter leads, crank, m
   no-start car. `node src/walk.test.js <url> <folder>` follows only the glowing taps on all
   faults, then checks the report.
 
-- `src/repairs.js`: 17 repairs, 107 steps, each with one right move and two wrong ones and what
+- `src/repairs.js` and `src/repairs2.js`: 40 repairs, 241 steps, covering all 59 faults, each with one right move and two wrong ones and what
   they cost. Steps come from `procedures/` (each repair names its source on screen). `src/bench.js`
   is the screen, pay (once a day per repair) and list. `node src/repair.test.js [url folder]`
   checks the content and that answer length gives nothing away, then plays every repair.
   Audit any changed step with `source-auditor`: a skipped step here teaches a skipped step.
+
+- `src/repairs2.js` also holds `TRAY`/`KIT` (tool tray: needed tools, then decoys) and `TORQUE`
+  (torque wrench numbers, all in `specs.md`). `shop:true` repairs teach how to order and check the
+  job, because the repo has no DIY procedure for them.
+- `src/play.js`: tool tray, torque wrench (let go within 0.52 s of the click), boss car (one a
+  week, two problems and a repair, two strikes), review (misses return after 1, 3 and 7 days),
+  skill check, "What's that noise?" and "What's next on my car" (intervals: OM p.203 severe, same
+  as `schedule.csv`; keep them matched). The noises are made by the phone: no freely licensed
+  recordings of these faults were found, and BigSoundBank's robots file bars automated downloads.
+- `node src/extras.test.js url folder` tests all of `play.js`.
 
 ## Reading a play report
 The owner pastes a block that starts with `FIND IT FIRST REPORT`. It is typed by the game and
@@ -49,7 +59,9 @@ by the owner; nothing is sent on its own. When it arrives:
    change the game: clearer guide, better hint, more cars of the weak kind.
 5. "Repairs I did" lists each wrong move picked. The same wrong move twice is a wrong idea to
    fix: explain it, and check that the step is worded clearly.
-6. "Real checks on my Accord" are the owner's readings on the real car: treat them like any
+6. "Coming back for review" and the skill map show the weak spots. "My Accord" is mileage and
+   service history the owner typed: offer to log it, and ask before changing vehicle files.
+7. "Real checks on my Accord" are the owner's readings on the real car: treat them like any
    owner report and follow the repo rules before writing them into the vehicle files.
 The log lives in `S.rep` in localStorage, keeps the last 40 cars, and has no name or location.
 

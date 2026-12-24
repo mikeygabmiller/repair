@@ -232,3 +232,20 @@ body:has(#scene) .toast{top:calc(66px + env(safe-area-inset-top));bottom:auto;an
 .thumb{flex:0 0 64px;height:64px;border-radius:10px;margin-right:12px;background-size:320%}
 .row[data-a=fixit]:not(.fixrow){justify-content:flex-start}.fixrow{background:#fff;color:var(--ink);margin:14px 0;border:0;border-radius:14px;padding:14px 18px}.fixrow span span{color:var(--ink)}
 .notes ol{padding-left:22px}
+
+/* ---- tool tray, torque wrench, noises, My Accord ---- */
+.top .sp{min-width:72px}.ask{font-size:24px;margin-bottom:4px}
+.tray{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tray button{min-height:62px;border:3px solid transparent;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;padding:8px 10px;line-height:1.2}.tray [aria-pressed=true]{background:var(--canary);border-color:var(--ink);box-shadow:0 0 0 3px var(--canary)}
+.nut{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:4px solid #fff;background:#172b4566;color:#fff;font:700 24px/1 "Barlow Semi Condensed",sans-serif;padding:0}.nut.at{background:#fbe98ccc;border-color:var(--ink)}.nut.ok,.nut.over{opacity:1;background:var(--good)}.nut.over{background:var(--stamp)}
+.force{position:relative;height:54px;border-radius:14px;background:var(--deep);overflow:hidden;margin-bottom:8px}.force i{display:block;height:100%;width:0;background:var(--line)}.force b{position:absolute;inset:0;display:grid;place-items:center;font:700 30px/1 "Barlow Semi Condensed",sans-serif;opacity:0}.force.on i{background:#fff}.force.on b{opacity:1;color:var(--ink);background:var(--canary)}
+.pullb{min-height:84px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:22px}.pullb:disabled{background:#ffffff1f;color:var(--pale)}
+.seg{margin-top:12px}.seg>b{display:block;font-weight:600;margin-bottom:6px}.seg div{display:flex;gap:6px}.seg button{flex:1;min-height:50px;border:0;border-radius:12px;background:#0f2239;color:#fff;font-weight:600;font-size:16px;line-height:1.15;padding:6px 4px}.seg [aria-pressed=true]{background:#fff;color:var(--ink)}
+.cap{min-height:26px;margin-top:8px;font-weight:600}
+.strikes{display:flex;align-items:center;gap:8px;padding:0 14px 12px;font-weight:600}.strikes i{width:32px;height:32px;border-radius:8px;background:var(--deep);display:grid;place-items:center;font-style:normal}.strikes .x{background:var(--stamp)}
+.skill h1{font-size:31px;margin:4px 0 14px;outline:0}.meterbar{flex:0 0 96px;height:12px;border-radius:6px;background:var(--deep);overflow:hidden}.meterbar i{display:block;height:100%;background:var(--canary)}
+.inline{display:flex;gap:10px;margin:8px 0}.inline .num{color:var(--ink);flex:1;min-width:0}.inline .big{flex:0 0 100px;border-radius:12px}#odoe,#mye{font-weight:600}
+.due{border-top:1px solid var(--rule);padding:14px 0}.due p b{display:block;font:700 21px/1.15 "Barlow Semi Condensed",sans-serif}.due p span{color:var(--pale)}.due.now p span{color:var(--canary);font-weight:600}.due div{display:flex;gap:10px;margin-top:10px}.due button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:none;font-weight:600}.due .y{background:var(--canary);color:var(--ink);border-color:var(--canary)}
+dialog label{display:block;margin-top:14px}dialog .num.mo{width:200px}dialog .big.line2{background:none;color:var(--ink);border:2px solid var(--ink)}dialog .wide{display:block;width:100%;height:170px;object-fit:cover}
+.plates{display:grid;gap:10px;margin-top:10px}.plates span{background:var(--canary);color:var(--ink);border-radius:8px;border:4px double var(--ink);padding:10px 14px;font:700 21px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}
+.tile:disabled{opacity:.85}
+.sheet section:first-child{border-top:0;margin-top:0;padding-top:0}
