@@ -76,7 +76,7 @@ Changes made from reports:
   P0300-P0304 in the misfire guide are UNVERIFIED for this car (general code-reader standard; check free in Chilton's code list).
 
 ## Rules
-- Photos: iFixit guides 50436, 10884, 10944, 10941, 10885, 145962, 146013, 198659, 219902, 25177,
+- Photos (first set; the hands-on set's sources are in `photos.json`): iFixit guides 50436, 10884, 10944, 10941, 10885, 145962, 146013, 198659, 219902, 25177,
   CC BY-NC-SA 3.0. Keep the credits on the home page and keep the game free. Markers were
   removed, plates blurred and pictures cropped.
 - Verified figures used as limits (all in `specs.md` or `quick-reference.md`): rotor wobble
@@ -121,3 +121,27 @@ The owner asked for it to be "more addicting and a lot like a real mobile game, 
   `node src/phone.test.js <url>` checks it, and that a test's answer stays in view on small phones.
 - Netlify's free plan puts its own badge in the bottom right corner. The game leaves room for it (`--badge`), so always
   test the live page after a deploy: a local copy has no badge.
+
+## Hands-on repairs and new look (2026-12-24)
+
+The owner asked for repairs that feel real: "realistic with graphics and photos and using tools", and for the
+whole game to feel like a polished mobile game while still teaching real skills.
+
+- **12 jobs are fully hands-on**: battery, wheel, tire rotation, pads, rotor, plugs, oil, air filter, throttle body,
+  cabin filter, high beam, tail bulb. Pick a tool, put it on the part in a real photo, then turn, pull, scrub, pour,
+  pump or hold. The other 28 repairs are a photo and three choices, because we have no usable photos of every step.
+- `src/hands.js`: the moves, in order. Each belongs to a step (`s`) in `repairs.js`/`repairs2.js`, so the lesson, the wrong
+  moves and what they cost stay in one place. A wrong tool or spot (`bad`, `x`) shows that step's own wrong choice.
+  `at`/`pts` are percent of the photo (x, y, size). **Add a hands-on job here.**
+- `src/rig.js`: the touch engine (tools, turning, dirt, pouring, sounds, stars). Keyboard works too: Enter on a target.
+- Stars: 1 for finishing, 2 for no wrong move, 3 for no wrong move without "Show me". The first run shows you how.
+- Pictures: `photos.py` makes `site/img/hands/` from the iFixit links in `photos.json` (crops, takes out iFixit's marks, evens the
+  light). The tools are our own computer renderings (`tools3d/render.py` in Blender, then `tools3d/towebp.py`), not photos,
+  and the credits say so. The testing tools on the find-the-fault screens are the same kind (`TOOLPIC` in `game.js`). The blue glove is cut from a real photo (iFixit guide 10941, step 8).
+- `node src/hands.test.js http://localhost:8123/ 1/3` (then 2/3, 3/3) plays every move of every hands-on job with a real
+  pointer: shown how, on your own, and with every wrong tool and spot. `repair.test.js` plays the other 28. One job at a time works too (`1/1 pads`), and is quicker side by side.
+- The green tag above the oil pan in iFixit's oil photos carries that car's VIN: `photos.py` blurs it (`"vin"`). Look for
+  tags, plates and stickers in every new photo.
+- Audited 2026-12-24 with `source-auditor`. Fixed because of it: the car comes down before the final lug torque, the rotor job
+  raises the car first, both battery clamps get tightened, and the hose bracket's bolt goes back on.
+- Bottom tabs: Garage, Repairs, Cards, Shop, My Accord. Practice (torque, noises, skill check) moved to Repairs.
