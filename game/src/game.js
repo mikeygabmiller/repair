@@ -6,6 +6,9 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)};
+/* a picture for each testing tool, by its name on the button */
+const TOOLPIC={"Hands":"hand","Eyes and hands":"hand","Eyes":"glasses","Flashlight":"flash","Dial gauge":"dial","Pad gauge":"pad","Heat gun":"heat","Swap coils":"coil","Swap plugs":"spark","Compression":"comp","Listen":"listen","Listening rod":"listen","Pressure tester":"press","Block tester":"block","Torque wrench":"torque","Tire gauge":"gauge","Smoke machine":"smoke","Fuel gauge":"fuel","Meter: volts":"meter","Meter: ohms":"meter","Meter: amps":"meter","UV light":"uv","Battery tester":"load","Drop of fluid":"drip","Red lead":"red","Black lead":"black","Tester":"load"};
+const toolBtn=(k,n)=>`<button data-tool="${k}">${TOOLPIC[n]?`<img src="img/tools/${TOOLPIC[n]}.webp" alt="">`:""}<span>${n}</span></button>`;
 const TOOLS={light:{name:"Headlamp",price:200,what:"Shows crust hiding deep inside a clamp, even one that feels tight."},tester:{name:"Battery tester",price:450,what:"Touch the positive post and it tells you if the battery can really crank."},impact:{name:"Cordless impact",price:300,what:"Brake and wheel tests take half the time."},scan:{name:"Pro scanner",price:380,what:"Engine, idle and cooling tests take half the time."}};
 const REPAIRS=[["neg","Clean and tighten the negative clamp",0],["pos","Clean and tighten the positive clamp",0],["charge","Charge the battery",0],["battery","Replace the battery",180],["strap","Replace the engine ground strap",25],["starter","Replace the starter",280],["alternator","Replace the alternator",320]];
 const SAYS={
@@ -100,7 +103,7 @@ function gjob(){
    ${sc.spots.map(s=>`<button class="spot pin ${s[1]<16?"l":s[1]>80?"rr":""} ${s[2]>80?"up":""} ${j.st.pick&&s[0]==="c"+j.st.pick?"on":""}" data-spot="${s[0]}" aria-label="${s[3]}" style="left:${s[1]}%;top:${s[2]}%"><span>${s[3]}</span></button>`).join("")}</div>
   <div class="places">${keys.map(k=>`<button data-go="${k}" aria-pressed="${k===j.scene}">${A.scenes[k].tab}</button>`).join("")}</div>
   <p class="say" id="say" aria-live="polite"></p>
-  <div class="bench"><p class="lab" id="lab"></p><div class="tools g ${A.tools.length===4?"four":""}" role="group" aria-label="What's in your hand">${A.tools.map(x=>`<button data-tool="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <div class="bench"><p class="lab" id="lab"></p><div class="tools g ${A.tools.length===4?"four":""}" role="group" aria-label="What's in your hand">${A.tools.map(x=>toolBtn(x[0],x[1])).join("")}</div>
    ${j.met?`<div class="meter"><div class="lcd"><output id="lcd"></output></div><div class="leads"><p id="cap"></p></div></div>`:""}<p class="lab">Or do something to the car</p>
    ${A.acts(j.st).map((x,i,a)=>`<button class="key" style="${a.length%2&&i===a.length-1?"grid-column:1/-1":""}" data-act="${x[0]}">${x[1]}</button>`).join("")}</div>
   <div class="dock">${DOCK()}</div>
@@ -119,7 +122,7 @@ function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything the
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
   save();gjob();showSay();fxPlay(r.fx)}
 /* on a small phone the answer must not land above the top of the screen; keep some of the photo in view too */
-function showSay(){const y=$("#say");if(!y)return;const t=y.getBoundingClientRect().top;if(t<190)scrollBy(0,t-190)}
+function showSay(){const y=$("#say");if(!y)return;const r=y.getBoundingClientRect(),m=Math.max(70,Math.min(190,innerHeight-75-r.height));if(r.top<m)scrollBy(0,r.top-m)}
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
@@ -139,7 +142,7 @@ function job(){
   <div class="places"><button data-go="seat" aria-pressed="${seat}">Driver's seat</button><button data-go="bay" aria-pressed="${!seat}">Under the hood</button></div>
   <p class="say" id="say" aria-live="polite"></p>
   <div class="bench">
-   <div class="tools" role="group" aria-label="What's in your hand"><button data-tool="hand">Hands</button><button class="r" data-tool="red">Red lead</button><button class="k" data-tool="black">Black lead</button>${S.tools.tester?`<button data-tool="tester">Tester</button>`:""}</div>
+   <div class="tools" role="group" aria-label="What's in your hand">${toolBtn("hand","Hands")+toolBtn("red","Red lead")+toolBtn("black","Black lead")+(S.tools.tester?toolBtn("tester","Tester"):"")}</div>
    <div class="meter"><div class="lcd"><output id="lcd" aria-label="Meter, volts DC"></output><span id="cap"></span></div><div class="leads"><p id="lr"></p><p id="lb"></p></div></div>
    <button class="key" id="lights" data-a="lights"></button>
    ${out?`<button class="key on" disabled>Engine running</button>`:`<button class="key start" id="start">Hold to start</button>`}
