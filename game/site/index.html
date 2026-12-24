@@ -270,6 +270,7 @@ dialog label{display:block;margin-top:14px}dialog .num.mo{width:200px}dialog .bi
 .plates{display:grid;gap:10px;margin-top:10px}.plates span{background:var(--canary);color:var(--ink);border-radius:8px;border:4px double var(--ink);padding:10px 14px;font:700 21px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}
 .tile:disabled{opacity:.85}
 .sheet section:first-child{border-top:0;margin-top:0;padding-top:0}
+.enter{animation:enter .2s ease-out}@keyframes enter{from{opacity:.25}}
 
 </style>
 </head>
@@ -1346,7 +1347,9 @@ function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything the
   if(r.bad){S.cash=Math.max(0,S.cash-50);j.line+=" The shop fines you $50.";j.fined=(j.fined||0)+50;buzz([200,80,200])}
   if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
-  save();gjob();fxPlay(r.fx)}
+  save();gjob();showSay();fxPlay(r.fx)}
+/* on a small phone the answer must not land above the top of the screen; keep some of the photo in view too */
+function showSay(){const y=$("#say");if(!y)return;const t=y.getBoundingClientRect().top;if(t<190)scrollBy(0,t-190)}
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
@@ -1708,7 +1711,7 @@ function home(){
   <button class="tile ${wk||open||S.solved<3?"":"hot"}" data-a="project" ${wk||open||S.solved<3?"disabled":""}><b>Project car</b><span>${S.solved<3?"Prove 3 cars to unlock it.":wk?"Done. A new one comes Monday.":S.proj?`${S.proj.done.length} of 3 problems done.`:"One car, three problems, no hints. Prove all three for $700."}</span></button>${tiles(open)}</div>
   ${practice(`<button class="row" data-a="fixlist"><span><b>Do the repair</b><span>${RJ()&&!S.rj.done?`Pick up where you left off: ${REPAIR_JOBS[S.rj.k].name}.`:`${Object.keys(REPAIR_JOBS).length} jobs, step by step. ${Object.keys(S.wb||{}).length} done with no mistakes.`}</span></span></button>`)}
   <section class="goals"><h2>Today's goals</h2><p class="small">$60 each, and $150 more for all three.</p>${G.pick.map(i=>{const g=GOALS[i],ok=G.done.includes(i),n=Math.min(g[1],G.n[g[0]]||0);return`<div class="goal ${ok?"ok":""}"><p><span>${g[2]}</span><em>${ok?"Done":g[1]>1?`${n} of ${g[1]}`:""}</em></p>${g[1]>1&&!ok?`<div class="bar"><i style="width:${100*n/g[1]}%"></i></div>`:""}</div>`}).join("")}</section>
-  <button class="row rowpad" data-a="report"><span><b>Send Claude a report</b><span>${rep().jobs.filter(j=>j.i>rep().sent).length} new cars logged. It shows what trips you up, so the game can get better.</span></span></button>
+  <button class="row rowpad" data-a="report"><span><b>Send Claude a report</b><span>${(n=>n+(n===1?" new car":" new cars"))(rep().jobs.filter(j=>j.i>rep().sent).length)} logged. It shows what trips you up, so the game can get better.</span></span></button>
   <p class="credit">Practice cars. Photos: iFixit, CC BY-NC-SA 3.0. <button class="link" data-a="credits">Credits and sources</button></p>`)}
 function book(){const tot=CARDS.length,got=CARDS.filter(c=>S.found[c.k]).length,gold=CARDS.filter(c=>TIER(S.found[c.k]||0)===3).length;
   shell("book",`<div class="head"><h1>${got} of ${tot} cards</h1><p>Prove a fault to win its card. Three times makes it silver, five makes it gold.${gold?` You have ${gold} gold.`:""}</p></div><div class="pad">${ALL.map(a=>{const C=CARDS.filter(c=>c.a===a);
@@ -1995,7 +1998,29 @@ function loadPlay(o,dt){const ob=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:
   S.sk=o.sk&&typeof o.sk==="object"?Object.fromEntries(ALL.map(a=>[a,num(o.sk[a],0,2)])):null;S.bt=keysOf(o.bt,k=>/^\d$/.test(k)&&+k<BOSS.length,999);S.nz=keysOf(o.nz,k=>Object.hasOwn(NOISE,k),9999);S.wkb=dt(o.wkb);
   const m=ob(o.my);S.my={odo:Math.round(num(m.odo,0,999999)),done:Object.fromEntries(DUE.filter(d=>ob(m.done)[d[0]]).map(d=>{const v=ob(m.done[d[0]]);return[d[0],{mi:Math.round(num(v.mi,0,999999)),mo:/^\d{4}-(0[1-9]|1[0-2])$/.test(v.mo)?v.mo:""}]}))};S.tq=S.boss=S.skq=null}
 
-home();
+/* ==================== acting like a phone app: back button, safe saves, screen changes ====================
+   The page has no addresses, so each screen level gets one history entry. Back goes up one level:
+   close the pop-up, step back from a close-up, leave the screen, then Lot. Back on the Lot leaves the game. */
+const upBtn=()=>$("#scene .back")||$(".top button");
+function depth(){const t=$(".top button"),n=$("dialog[open]")?1:0,tab=$('.nav [aria-current="page"]');
+  if(t)return n+(["home","leave"].includes(t.dataset.a)?1:2)+($("#scene .back")?1:0);
+  return n+(tab&&tab.dataset.a==="home"?0:1)}
+history.scrollRestoration="manual";let hn=(history.state&&history.state.n)||0,skipPop=false;
+function syncBack(){if(skipPop)return;const d=depth();while(hn<d)history.pushState({n:++hn},"");if(hn>d){skipPop=true;history.go(d-hn)}}
+addEventListener("popstate",e=>{hn=(e.state&&e.state.n)||0;if(skipPop){skipPop=false;return syncBack()}
+  const d=$("dialog[open]"),u=upBtn();if(d)d.close();else if(u)u.click();else if(depth())home();scr();syncBack()});
+/* a short fade when the screen changes, but not when the same screen redraws after a test */
+let last$="";function scr(){const h=$("h1"),k=[$("#scene")?"job":"",($('.nav [aria-current="page"]')||{dataset:{}}).dataset.a,h&&!$("#scene")?h.textContent:""].join("|");if(k===last$)return;last$=k;app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter")}
+/* ask the phone to keep the save when it clears space */
+let asked=false;document.addEventListener("click",()=>{if(!asked){asked=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}scr();syncBack()});
+/* a car saved by an older version, or a damaged save, must never leave a dead screen: drop that car, keep everything else */
+function carOK(j){if(!j||typeof j!=="object"||typeof j.says!=="string"||!["log","wrong"].every(k=>Array.isArray(j[k])))return false;
+  if(!gen(j))return!!(j.car&&FAULTS[j.car.fault]&&SC[j.scene]);
+  const A=AREAS[j.area];return!!(A&&A.faults[j.fault]&&A.scenes[j.scene]&&A.tools.some(t=>t[0]===j.tool)&&j.st&&Array.isArray(j.notes))}
+for(const k in{cash:0,streak:0,best:0,solved:0,xp:0,seen:0,savers:0,days:0})if(!Number.isFinite(S[k]))S[k]=0;
+if(S.job&&!carOK(S.job))S.job=null;S.lot=(Array.isArray(S.lot)?S.lot:[]).filter(carOK);
+
+home();scr();
 </script>
 </body>
 </html>

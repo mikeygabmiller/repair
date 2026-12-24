@@ -106,5 +106,8 @@ The owner asked for it to be "more addicting and a lot like a real mobile game, 
 - Browser tests need the site served first (`cd site; python3 -m http.server 8126`), then
   `node src/meta.test.js http://localhost:8126/ <folder>` and
   `node src/play.test.js http://localhost:8126/ <folder> play|fuzz|shots 390`.
+- `src/phone.js` (2026-12-24): the phone's back button goes up one screen (each screen level is one history entry), a saved car
+  the game can't open is dropped without losing progress, the browser is asked to keep the save, and screens fade in.
+  `node src/phone.test.js <url>` checks it, and that a test's answer stays in view on small phones.
 - Netlify's free plan puts its own badge in the bottom right corner. The game leaves room for it (`--badge`), so always
   test the live page after a deploy: a local copy has no badge.

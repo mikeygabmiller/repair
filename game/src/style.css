@@ -249,3 +249,4 @@ dialog label{display:block;margin-top:14px}dialog .num.mo{width:200px}dialog .bi
 .plates{display:grid;gap:10px;margin-top:10px}.plates span{background:var(--canary);color:var(--ink);border-radius:8px;border:4px double var(--ink);padding:10px 14px;font:700 21px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}
 .tile:disabled{opacity:.85}
 .sheet section:first-child{border-top:0;margin-top:0;padding-top:0}
+.enter{animation:enter .2s ease-out}@keyframes enter{from{opacity:.25}}
