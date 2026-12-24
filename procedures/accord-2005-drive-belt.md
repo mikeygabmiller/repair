@@ -7,8 +7,8 @@ labels: `../sources/charm-2005-accord-l4-drive-belt-2026-12-16.md`. Numbers: `sp
 two ever disagree, this file wins.
 
 Interval: **inspect** every 30,000 mi or 2 yr (VERIFIED: OM pp.202–203). No replacement
-interval: replace when Honda's checks fail (VERIFIED: charm.li). Status: owner's belt is
-fraying at the P/S pulley → replace (`open-issues.md` item 13).
+interval: replace when Honda's checks fail (VERIFIED: charm.li). Status: replaced by the
+owner 2026-12-23 after the old belt frayed at the P/S pulley (`log.md`).
 Time: the owner's first time took about 1 h 20 min (owner's report, December 2026;
 iFixit says 30 min–1 h, CarParts 80 min, COMMUNITY). Car is undrivable only while the belt is off, but a bad pulley found on the way
 can park it: do it on a day off.

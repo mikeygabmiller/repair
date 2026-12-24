@@ -4,12 +4,13 @@ Background for `open-issues.md`. Read this when an open item needs its back stor
 the owner asks what happened. **Don't** use it for the current status: `open-issues.md` is
 the current status, and newer notes there win over anything here.
 
-Two parts:
+Three parts:
 1. The full `open-issues.md` as it stood on 2026-10-28, before it was cut down to current
    items only (copied word for word).
 2. Notes that sat on unmerged branches (draft PRs #1–#14 and #22, 2026-10-22 to 10-28) and
    were folded in on 2026-10-28, copied word for word with their dates. Some were
    overtaken by later events; the current status is in `open-issues.md`.
+3. Items closed in `open-issues.md` after 2026-10-28, as they stood when closed (at the end).
 
 ---
 
@@ -217,3 +218,33 @@ Intervals are from the manual (`specs.md`, OM pp.202–203). Severe schedule lik
 - **2026-10-28 (owner): "car is pretty shaky around 60 mph."** Not yet known: whether this is the old hard-acceleration shake or a new one since the right front work; steering wheel vs seat; whether it stays when coasting or changes when braking; whether lug nuts were re-checked after the wheel went back on. Triage order given: lug nuts (80 lbf·ft, OM p.250) → coast/brake test → wheel balance and tire check → axle/bearing → ATF/torque converter shudder (complaints 10299703, 11076272: 55–65 mph under light throttle).
 - **2026-10-28 (owner, coast test):** coasting at ~60 is "kind of shaky", **much worse on the gas**. So two parts: a mild rotating shake (wheel/tire/bearing) plus a bigger load shake (torque converter shudder, inner CV on either axle, mounts). The hard-acceleration shake was not fixed by the new right axle, or the new axle brought its own. Next: speed-band and throttle test, check the new axle is fully seated, lug nuts + balance, ATF drain-and-refill (overdue anyway), then brake-torque mount test. No torque-converter or driveline-vibration bulletin among the TSB titles saved in `sources/chilton-pack-F-2026-10-27.md` (only part of the 92-entry list was saved).
 
+
+---
+
+# Part 3. Items closed after 2026-10-28
+
+## Drive belt fraying, item 13 (2026-12-12 to 2026-12-23): closed, belt replaced
+
+As it stood in `open-issues.md` when closed (word for word):
+
+> ## 13. Drive belt edge fraying at the power steering pump (reported 2026-12-12, mileage not recorded)
+> - **Owner photo, 2026-12-12:** a tan cord strand hangs off the belt's inner edge where it
+>   wraps the power steering pump pulley (Claude's read of the photo: pump identified by the
+>   outlet line on top, inlet hose with clamp below, PS reservoir beside it). The inner edge
+>   looks chewed. Pump body is grimy/oily around the outlet fitting and below: old seep or
+>   road grime, not yet known.
+> - **Meaning:** a belt shedding cord is worn out: replace on condition
+>   (`../../procedures/accord-2005-drive-belt.md`). Edge fraying often means a pulley out of
+>   line or the belt riding one rib off (COMMUNITY), so the new belt would fray too unless
+>   that's found.
+> - **Next:** (1) engine off: is the strand attached to the belt (not twine caught in it)?
+>   Check every rib seated on every pulley, tensioner indicator, wobble in the PS pulley and
+>   idler/tensioner pulleys. (2) Wipe the pump clean, check PS fluid level, look again in a
+>   week. (3) Replace the belt: Honda 38920-RAA-A03 (confirm by VIN, `parts.md`). Step-by-step
+>   phone guide with Honda's own checks for steps (1) and the pulleys:
+>   `../../guides/drive-belt.html` (2026-12-16).
+
+**Closed 2026-12-23:** owner replaced the belt (O'Reilly belt; brand, number, cost and
+odometer to record; `log.md`). Old and new belts the same length, ribs matched (owner).
+Not reported: the pulley checks and the P/S pump seep. Watch item is in `open-issues.md`,
+"Closed recently".

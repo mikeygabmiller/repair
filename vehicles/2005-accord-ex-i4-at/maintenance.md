@@ -20,7 +20,7 @@ This table stays the human-readable version with notes; if the two disagree, fix
 | Brake fluid | Every 3 years | **No record** | **Now.** Shop recommended; what to ask for: `procedures/accord-2005-brake-fluid-coolant.md` |
 | Automatic transmission fluid | 60,000 mi or 3 yr, then every 30,000 mi or 2 yr | 2026-11-15, 139,781 mi: round 1 of 4 (Valvoline, `log.md`) | Rounds 2–4 of the thorough flush (OM p.220), each after a short drive. Then 169,781 mi or 2028-11 (severe, OM p.203). Procedure: `procedures/accord-2005-atf-drain-refill.md` |
 | Engine coolant | 120,000 mi or 10 yr, then every 60,000 mi or 5 yr | **No record** | **Now** (car is past 120k and 10 yr). Same file as brake fluid |
-| Drive belt: inspect | 30,000 mi or 2 yr | **No record** | **Now** (look only) |
+| Drive belt: inspect | 30,000 mi or 2 yr | **2026-12-23**, odometer not recorded yet: **new belt** (O'Reilly, brand/number to record; `log.md`) | 2028-12 (`due.py`); miles = that day's odometer + 30,000 once recorded. Look at the new belt's edge at the P/S pulley in ~2 weeks |
 | Air cleaner element | 15,000 mi in dusty conditions (normal 30,000) | 2026-08, 137,585 mi (STP SA9564, `log.md`) | 152,585 mi. `procedures/accord-2005-filters-air-cabin.md` |
 | Dust and pollen (cabin) filter | 30,000 mi or 2 yr; 15,000 mi if urban soot or weak airflow (OM p.233) | 2026-08, 137,585 mi (STP CAF1781, `log.md`) | 167,585 mi or 2028-08 (152,585 if urban soot or weak airflow). Same file |
 | Tire rotation | 10,000 mi | **No record** | **Now**, after the item 11 inspection. Chalk each tire's old spot (LF, RF, LR, RR) first so a wobble that follows a wheel shows. Pattern and steps: `procedures/accord-2005-tire-rotation.md` |

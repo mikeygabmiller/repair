@@ -8,6 +8,24 @@ Entries before 2026-10-21 come from the owner's project history
 owner's record. Specs used in those jobs came from past chats and are **not** verified
 unless `specs.md` lists them.
 
+## 2026-12-23, odometer not recorded yet: drive (serpentine) belt replaced (owner)
+- New belt from **O'Reilly**: brand, part number and price **not recorded yet** (owner to
+  send from the box or receipt; cross-check against Honda 38920-RAA-A03, `parts.md`).
+  Owner: old and new belts the same length, ribs matched.
+- Time: about **1 h 20 min**, owner's first time. Guide: `../../guides/drive-belt.html`.
+- Owner's lessons: the bottom two pulleys are the pain; get them lined up first and work up.
+  Raised the front right corner high at the pinch weld for better access from below
+  (whether a jack stand was under it isn't recorded). Next time: Honda's floor jack and
+  stand points (`specs.md`; guide Part 2).
+- Photos (owner, 5, new belt on): the tensioner's ▽ pointer is visible
+  (`../../guides/images/drive-belt-owner-pointer.jpg`); the OK-zone marks aren't readable
+  at that angle, so pointer-in-zone is **not confirmed**.
+- Not reported yet: start-up check (squeal, battery light, temperature), pointer in zone,
+  the Part 3 pulley checks (water pump, tensioner, P/S, alternator).
+- Closes `open-issues.md` item 13 (old belt fraying at the P/S pulley). Watch: the new
+  belt's edge at the P/S pulley over the next 2 weeks; fraying again would point at a
+  pulley out of line (COMMUNITY, see `issues-history.md`).
+
 ## 2026-11-27: Harbor Freight tools: 3-ton floor jack, lights, 3 gal compressor (owner)
 - Paper receipt, photo `receipts/2026-11-27_harbor-freight_floor-jack-lights.jpg`. Store and date are cut off; date = the day the owner sent it (to confirm). Gmail searched 2026-11-27: no HF receipt email for this purchase. Debit **$243.73** = $222.80 + $20.93 tax; coupons saved $36.00.
 - Seven lines (full names from HF's item pages on go.harborfreight.com, read 2026-11-27; the lines add up to the subtotal): **PITTSBURGH 3-Ton Low-Profile Floor Jack with RAPID PUMP, slate gray, 70482** $99.99; BRAUN 845 lm Underhood Rechargeable Work Light 63990 $17.99; BRAUN 1400 lm Hands-Free Rechargeable Headlamp 70756 $20.99; BRAUN 2000 lm 4-Mode Soft Shade Portable Lantern 58489 (4 D batteries) $14.99; WARRIOR 1500 W Dual-Temperature Heat Gun 56434 $9.86; 6 in magnetic parts holder 57468 $5.99 (second one; first 2026-10-18); McGRAW 3 gal 110 PSI Oil-Free Hotdog Air Compressor 57572 $52.99.
