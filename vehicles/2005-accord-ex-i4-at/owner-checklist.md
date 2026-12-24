@@ -22,11 +22,13 @@ chat files it (photos → `sources/photos/`, paperwork → `receipts/`).
 - [ ] **Coolant reserve tank**, engine cold: level and colour. **Brake fluid**: level and
       colour. **ATF** dipstick (engine hot): level, colour, smell. Photos. (Decides how
       urgent the shop fluid jobs are.)
-- [ ] **Drive belt** close-up of the ribbed side + the tensioner's indicator marks
-      (`procedures/accord-2005-drive-belt.md`). On belt day, also: the whole belt path
-      from above, and the wrench seated on the tensioner pulley bolt, handle up. The
-      indicator-marks, belt-path and wrench photos go into `guides/drive-belt.html`
-      (steps 3, 8, 9).
+- [ ] **Drive belt** (new belt in since December 2026): a straight-on daylight photo of the
+      tensioner pointer (the ▽) **and** the OK-zone marks under it, to show it sits inside
+      the zone; and the whole belt path from above. Both go into `guides/drive-belt.html`
+      (steps 3, 8). The wrench-on-the-bolt photo (step 9) waits for the next belt job.
+- [ ] **Floor jack reach**: car on the ground, slide the floor jack in from the front. Does
+      its pad reach the **front jacking bracket** (front center, Honda's floor-jack point,
+      `specs.md`)? Decides whether the belt guide's Part 2 lift works with this jack.
 - [ ] **Airbox**: how the cover is fastened (clips or screws), and the intake tube between
       airbox and throttle body: is there a **sensor plugged into it** (MAF)? Decides which
       intake kit could even fit (`mods/README.md`). Photo the sensor and any number on it,

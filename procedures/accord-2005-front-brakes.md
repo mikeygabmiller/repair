@@ -36,7 +36,7 @@ Chilton table once more before using it (that's an owner library job: `owner-che
 ## Steps (Chilton F03)
 1. Siphon about half the fluid out of the reservoir (pushing the pistons back raises the
    level).
-2. Loosen lugs, raise, **jack stands**, wheel off.
+2. Loosen lugs, raise, **jack stands** (jack and stand points: `specs.md`), wheel off.
 3. **Pads only:** remove the brake hose bracket bolt and the lower caliper flange bolt,
    pivot the caliper up, remove pads, shims, pad retainers. Check the caliper pins slide
    freely (clean and re-grease if sticky). Fit new retainers if supplied, M-77 on shims

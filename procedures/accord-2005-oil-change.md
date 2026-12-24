@@ -26,8 +26,8 @@ stranded car, as long as the parts are bought before starting.
 ## Safety
 - **Never get under the car on just a jack.** Ramps, or jack stands on solid points, on
   level ground, wheels chocked. The manual expects a lift for this job (OM p.214).
-  Where the jack stand points are: **UNVERIFIED** here; get them from Chilton's jacking
-  section (free with a library card) and add them to `specs.md`.
+  Floor jack under the front jacking bracket (front center); stands at the front support
+  points, on the sill just behind each front wheel (VERIFIED: Honda service manual, Vehicle Lifting, charm.li; `specs.md`).
 - The oil is hot after step 1. Let it cool a few minutes before pulling the drain bolt.
 
 ## Steps (OM pp.214–215 unless marked)

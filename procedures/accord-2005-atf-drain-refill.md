@@ -31,9 +31,9 @@ light-throttle shudder pattern in NHTSA complaints that fresh fluid sometimes he
 | Also | Torque wrench that reads 36 lbf·ft, drain pan (≥5 qt), long-neck funnel that fits the dipstick tube, rags, gloves, ramps or jack + **two jack stands** | — |
 
 ## Safety
-- Never under the car on a jack alone. Ramps, or stands at the factory jacking points, on
-  level ground, wheels chocked (jack points: OM p.248 picture; stand points: Chilton, not
-  pulled yet).
+- Never under the car on a jack alone. Ramps, or stands, on level ground, wheels chocked.
+  Floor jack under the front jacking bracket (front center); stands at the support points
+  on the sill just behind each front wheel (VERIFIED: Honda service manual, Vehicle Lifting, charm.li; `specs.md`).
 - Hot fluid. Warm is what you want for draining; let it sit a few minutes if it was just
   driven hard.
 - The level check needs the car **level**. Checking on ramps gives a wrong reading: drive
@@ -54,7 +54,7 @@ light-throttle shudder pattern in NHTSA complaints that fresh fluid sometimes he
    ramps with the case empty: the pump would draw air. Pull the **yellow-loop dipstick** (OM p.219; location
    OM p.210). Funnel in **3.0 US qt** through the dipstick tube, slowly (OM p.219: clean
    spills right away).
-6. Start the engine, drive off the ramps onto level ground, run it to normal temperature, shift slowly through each gear with
+6. On stands instead of ramps: lower the car first. Start the engine, drive off the ramps onto level ground, run it to normal temperature, shift slowly through each gear with
    your foot on the brake, back to P.
 7. **Check the level** (OM p.219 + Chilton): level ground, engine **off**, within **60–90 s**
    of shutting off. Wipe the dipstick, push it **all the way in** with the rubber cap
@@ -123,6 +123,4 @@ light-throttle shudder pattern in NHTSA complaints that fresh fluid sometimes he
 ## What I couldn't verify
 - DW-1 replacing Z1 and the drain washer number: Honda parts counter, free, with the VIN.
 - Exact drain plug location photo (owner: passenger side, 3/8-in drive).
-- Jack stand points: Chilton (library) → "Jacking" section; or the OM p.248 jack points are
-  the safe lift points, stands go next to them on the pinch weld (COMMUNITY, UNVERIFIED).
 - "Short distance" between rounds: the manual gives no number.

@@ -37,6 +37,7 @@ copied here.
 | Item | Value | Source | Checked |
 |---|---|---|---|
 | **Lug nut (wheel nut) torque** | 80 lbf·ft (108 N·m), crisscross pattern | VERIFIED: OM p.250 | 2026-10-21 |
+| **Floor jack and jack stand points** | Floor jack: **front jacking bracket** (front center, under the bumper) or rear jacking bracket (rear center). Jack stands: the **support points** (B front, C rear in Honda's drawing) on the sill, just behind each front wheel and just ahead of each rear wheel. Claude's reading (UNVERIFIED): these look like the notched pinch-weld jacking points in the OM p.248 picture. Lifting the front: parking brake on, block the wheels not being lifted. Drawings: `guides/images/lift-honda-*.svg` | VERIFIED: Honda service manual, Maintenance › Vehicle Lifting › Service and Repair (charm.li; `sources/charm-2005-accord-l4-vehicle-lifting-2026-12-24.md`) | 2026-12-24 |
 | Tire size (EX) | P205/60R16 91V | VERIFIED: OM p.276. Confirm against the door-jamb sticker | 2026-10-21 |
 | Tire pressure, cold (EX) | Front 32 psi (220 kPa), rear 30 psi (210 kPa) | VERIFIED: OM p.276 + Service Information Summary. Confirm against the door-jamb sticker | 2026-10-21 |
 | Tire rotation pattern | Non-directional tires: fronts go **straight back** (same side); rears **cross to the front** (left rear → right front, right rear → left front). Directional tires: front-to-back only, same side. Every 10,000 mi (4-cyl) | VERIFIED: OM p.239 (diagram) | 2026-11-06 |
