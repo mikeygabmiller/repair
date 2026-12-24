@@ -80,6 +80,9 @@ const SC={
 const PARENT={bat:"bay",pos:"bat",neg:"bat"};
 const noHint=j=>j.mod==="picky"||!!j.proj||!!j.boss;
 const enough=j=>gen(j)?provenIn(j.area,j.fault,j.log):proven(j.car,j.log);
+/* what a reading means: shown by itself until you've proven 3 cars in that area, then one tap away. Never on no-hint jobs. */
+const learning=j=>!noHint(j)&&Object.entries(S.found).reduce((n,[k,v])=>n+(k.split(":")[0]===(j.area||"start")?v:0),0)<3;
+const meanHTML=(j,w)=>!w||noHint(j)?"":learning(j)||j.open===w?`<span class="mean"><b>What it means:</b> ${esc(w)}</span>`:`<button class="link mean" data-a="mean">What does that mean?</button>`;
 const DOCK=()=>`<button class="big line" data-a="help">I'm stuck</button><button class="big ${enough(J())?"ready":""}" data-a="call">I know what's wrong</button>`;
 const clock=j=>j.mod==="rush"?`${j.min} of ${rushMax(j)+(S.up.coffee?5:0)} min`:j.min+" min";
 const gen=j=>j&&j.area&&j.area!=="start";
@@ -103,6 +106,7 @@ function gjob(){
   <div class="dock">${DOCK()}</div>
   <div class="notes"><h2>Your notes</h2><ul id="notes"></ul></div>`;gupd()}
 function gupd(){const j=J(),r=j.read;$("#clock").textContent=clock(j);const y=$("#say");y.textContent=j.line;y.classList.toggle("hintmode",!!j.isHint);
+  if(j.why&&j.why.at===j.line){y.insertAdjacentHTML("beforeend",meanHTML(j,j.why.w));if(j.why.p&&!j.walk&&learning(j))y.insertAdjacentHTML("beforeend",`<span class="mean"><b>That's proof.</b> When you can name the bad part, tap \u201cI know what's wrong\u201d.</span>`)}
   $$("[data-tool]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.tool===j.tool));
   const l=$("#lcd");if(l){l.textContent=r?r.v:"--";l.className=r&&/[A-Z]{2}/.test(r.v)?"word":"";$("#cap").textContent=r?r.c:"No reading from that"}
   const G=GUIDE[j.area],fit=G.fits&&G.fits[j.tool];$$(".pin").forEach(e=>e.classList.toggle("dim",!!fit&&!fit.includes(e.dataset.spot)));
@@ -111,14 +115,15 @@ function gupd(){const j=J(),r=j.read;$("#clock").textContent=clock(j);const y=$(
 function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything there."};
   j.min+=S.tools[FAST[j.area]]?Math.ceil((r.m||0)/2):r.m||0;j.isHint=false;j.line=r.s;j.read=r.v!==undefined?{v:String(r.v),c:r.c}:null;if(j.read)j.met=true;j.lit=r.lit||[];mark((r.v!==undefined?r.v+" ":"")+(r.bad?"UNSAFE, fined":r.k?r.k:r.n?"":"no result"));
   if(r.bad){S.cash=Math.max(0,S.cash-50);j.line+=" The shop fines you $50.";j.fined=(j.fined||0)+50;buzz([200,80,200])}
-  if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
+  const had=enough(j);if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});j.why={at:j.line,w:r.w||"",p:!had&&enough(j)};if(r.n&&r.w)(j.mean=j.mean||{})[r.n]=r.w;if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
   save();gjob();fxPlay(r.fx)}
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
+  const c=noHint(j)?null:cleared(j.area,id,j.log),note0=c&&Object.keys(j.mean||{}).find(n=>j.mean[n]===c.w);
   j.wrong.push(id);S.cash=Math.max(0,S.cash-price);j.lost=(j.lost||0)+price;j.min+=price?45:15;j.isHint=false;j.read=null;if(j.mod==="picky")return finish("lost");if(j.boss&&S.boss&&++S.boss.x>=2)return finish("lost");
-  j.line=({"hub:rotor":"New rotors go on, and it's smooth. A few weeks later the shake is back.","melt:bulb":"The new bulb works for two weeks, then quits.","ground:bulb":"The new bulb doesn't light either."}[j.fault+":"+id]||`You did it: ${name[0].toLowerCase()+name.slice(1)}. The car still has the same problem.`)+(price?` That part came out of your pocket.`:"")+" Keep looking.";
+  j.line=({"hub:rotor":"New rotors go on, and it's smooth. A few weeks later the shake is back.","melt:bulb":"The new bulb works for two weeks, then quits.","ground:bulb":"The new bulb doesn't light either."}[j.fault+":"+id]||`You did it: ${name[0].toLowerCase()+name.slice(1)}. The car still has the same problem.`)+(price?` That part came out of your pocket.`:"")+(c?` You had already checked that: \u201c${note0||name}\u201d. ${c.w}`:"")+" Keep looking.";
   j.notes.push("Didn't fix it: "+name[0].toLowerCase()+name.slice(1));save();gjob();scrollTo(0,0)}
 function job(){
   const j=J();if(!j)return home();if(j.stage==="done")return result();if(gen(j)){gjob();return scrollTo(0,0)}
@@ -147,6 +152,7 @@ function upd(){
   const say=$("#say");say.textContent=j.line;say.classList.toggle("hintmode",!!j.isHint);
   $$("[data-tool]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.tool===j.tool));
   const v=j.red&&j.black?meter(j.car,s,j.red,j.black):null;
+  if(v!==null&&j.stage==="find"&&j.red!==j.black){const hot=!cranking&&lastCrank!==null;say.insertAdjacentHTML("beforeend",meanHTML(j,explain({a:j.red,b:j.black,v:hot?lastCrank:v,mode:hot?"crank":mode()},j.car)))}
   $("#lcd").textContent=v===null?"--.--":fmt(v);
   $("#cap").textContent=cranking?"Cranking":lastCrank!==null&&v!==null?"Last crank "+fmt(lastCrank):"Volts DC";
   $("#lr").textContent="Red: "+(j.red?NAMES[j.red]:"not touching");$("#lb").textContent="Black: "+(j.black?NAMES[j.black]:"not touching");
@@ -197,9 +203,9 @@ function touch(id,btn){
 }
 /* ---------- calling it ---------- */
 function call(){
-  const j=J(),ok=enough(j),N=gen(j)?j.notes:[];app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
+  const j=J(),ok=enough(j),N=gen(j)?j.notes:[],M=j.mean||{},on=learning(j)||(j.openall&&!noHint(j));app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
   <p class="proof ${ok?"ok":""}">${ok?"You have proof. Read your notes, then pick the repair they point to.":"You don't have proof yet. You can guess, but a guess won't earn a card."}${j.mod==="picky"?" One wrong repair ends this job.":j.boss&&S.boss?S.boss.x?" You have one strike. One more and they tow it.":" A wrong repair or a guess is a strike. Two and they tow it.":" A wrong part comes out of your cash."}</p>
-  ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+  ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}${on&&M[n]?`<small>${esc(M[n])}</small>`:""}</li>`).join("")}</ul>${on||noHint(j)||!N.some(n=>M[n])?"":`<button class="link" data-a="meanall">What do these mean?</button>`}</div>`:""}
   <div class="pad">${(gen(j)?AREAS[j.area].repairs:REPAIRS).filter(r=>!j.wrong.includes(r[0])).map(r=>`<button class="opt" data-fix="${r[0]}"><span>${r[1]}</span><span>${r[2]?"$"+r[2]:"Free"}</span></button>`).join("")}</div>`;scrollTo(0,0)}
 
 function fix(id){
@@ -263,6 +269,7 @@ app.addEventListener("click",e=>{
     case"walk":if(noHint(j))return;j.walk=!j.walk;if(j.walk)j.walked=true;j.isHint=false;save();return job();
     case"mute":S.mute=!S.mute;save();b.textContent=S.mute?"Sound off":"Sound on";return;
     case"lights":j.lights=!j.lights;record();return tell(j.lights?(j.scene==="bay"?"The headlights come on.":"Headlights on. You can see them from under the hood."):"Headlights off.");
+    case"mean":step("asked what it means");if(gen(j)){j.open=j.why.w;save();return gupd()}{const hot=lastCrank!==null;j.open=explain({a:j.red,b:j.black,v:hot?lastCrank:meter(j.car,state(),j.red,j.black),mode:hot?"crank":mode()},j.car);save();return upd()}case"meanall":j.openall=true;step("asked what the notes mean");save();return call();
     case"call":return call();
     case"hint":if(noHint(j))return;{const d=$("dialog");if(d)d.close()}if(S.solved>=1)j.hints++;if(gen(j)){const h=provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log);j.isHint=true;j.line=h?h[1]:"You have enough to call it. Read back through your notes.";save();gjob();return scrollTo(0,0)}return tell(hint(),true);
     case"handback":return finish();

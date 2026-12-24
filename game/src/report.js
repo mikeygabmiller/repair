@@ -1,6 +1,6 @@
 /* ==================== play log and the report the player sends to Claude ====================
    Kept on this phone only. Nothing is sent anywhere until the player copies or shares it. */
-const VER="2026-12-24b";
+const VER="2026-12-24c";
 let lastTap=Date.now(),away=0,hidAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){away+=Date.now()-hidAt;hidAt=0}});
 const R0=()=>({jobs:[],fixes:[],stat:{},notes:[],errs:[],seq:0,sent:0,taps:{},since:dayKey()});
@@ -15,9 +15,14 @@ function bank(end){const j=S.job;if(!j||j.banked)return;const r=rep(),g=gen(j),f
   r.jobs.push({i:++r.seq,d:dayKey(),a,f,says:j.says,end:x.clean?"proven":x.how==="lost"?"lost the customer":x.ok===false?"came back":j.wrong.length?"fixed after a wrong repair":"guessed without proof",stars:x.stars||0,min:j.min,secs:j.secs||0,hints:j.hints,guide:j.guide||0,walk:!!j.walk,wrong:j.wrong.slice(),fined:j.fined||0,mod:j.mod||(j.proj?"project":j.daily?"daily":""),tr:j.tr||[]});
   r.jobs=r.jobs.slice(-40);let size=JSON.stringify(r.jobs).length;while(size>400000&&r.jobs.length>5){r.jobs.shift();size=JSON.stringify(r.jobs).length}}
 addEventListener("error",e=>{const r=rep();r.errs.push(`${dayKey()} ${String(e.message).slice(0,160)} (line ${e.lineno||"?"})`);r.errs=r.errs.slice(-10)});
-/* a tap on the photo that hits nothing, or on a greyed-out button, says the screen was unclear */
-document.addEventListener("pointerdown",e=>{const t=e.target;if(!t.closest)return;const b=t.closest("button");if(b&&b.disabled){count("greyed-out: "+b.textContent.trim().slice(0,30));return}
-  const s=t.closest("#scene");if(s&&!b){const q=s.getBoundingClientRect();step(`tapped the photo at ${Math.round(100*(e.clientX-q.left)/q.width)},${Math.round(100*(e.clientY-q.top)/q.height)} where nothing is`)}},true);
+/* a greyed-out button says why it won't work. A scroll that starts on one doesn't count: only a short tap that stays put. */
+let dn=null;document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");dn=b&&b.disabled?{b,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+document.addEventListener("pointercancel",()=>dn=null,true);
+document.addEventListener("pointerup",e=>{const p=dn;dn=null;if(!p||Date.now()-p.t>600||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12)return;const b=p.b,t=b.textContent.trim(),$$$=/\$([\d,]+)$/.exec(t);count("greyed-out: "+t.slice(0,30));
+  const s=b.dataset.buy||b.dataset.paint?$$$&&+$$$[1].replace(/,/g,"")>S.cash?`You need $${(+$$$[1].replace(/,/g,"")-S.cash).toLocaleString("en-US")} more for that.`:"":b.classList.contains("tile")?(b.querySelector("span")||{}).textContent:/^Not found yet/.test(t)?"Prove that problem on a car to earn its card.":"";if(s)toast(s)},true);
+/* a tap on bare photo: close to a dot counts as the dot, anywhere else makes the dots flash */
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("#scene");if(!s||e.target.closest("button"))return;const pins=[...s.querySelectorAll(".pin")],at=pins.map(b=>{const q=b.getBoundingClientRect();return[Math.hypot(q.left+q.width/2-e.clientX,q.top+q.height/2-e.clientY),b]}).sort((a,b)=>a[0]-b[0])[0];
+  if(at&&at[0]<62)return at[1].click();const q=s.getBoundingClientRect();step(`tapped the photo at ${Math.round(100*(e.clientX-q.left)/q.width)},${Math.round(100*(e.clientY-q.top)/q.height)} where nothing is`);s.classList.remove("show");void s.offsetWidth;s.classList.add("show")});
 const clip=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function reportText(){const r=rep(),l=level(),fresh=r.jobs.filter(j=>j.i>r.sent),list=fresh.length?fresh:r.jobs,name=(a,f)=>(areaFaults(a)[f]||{name:f}).name,o=[];
   o.push("FIND IT FIRST REPORT",`Claude: read "Reading a play report" in game/README.md, then improve the game from this.`,"",
@@ -48,7 +53,7 @@ function sentOK(){const r=rep();r.sent=r.seq;save()}
 function repCopy(){const f=$("#fb");if(f&&note(f.value,"on the report screen"))f.value="";const t=reportText();$("#reptext").textContent=t;copyText(t,k=>{const m=$("#repmsg");if(k)sentOK();if(m)m.textContent=k?"Copied. Now paste it into your repair chat with Claude.":"Your phone blocked the copy. Open \u201cSee what's in it\u201d below, then select and copy the text."})}
 function repShare(){const f=$("#fb");if(f&&note(f.value,"on the report screen"))f.value="";navigator.share({title:"Find It First report",text:reportText()}).then(sentOK,()=>{})}
 /* ---------- help: where to start, a hint, or being walked through ---------- */
-const guideHTML=a=>{const g=GUIDE[a],T=a==="start"?[["hand","Hands"],["red","Red lead"],["black","Black lead"]]:AREAS[a].tools;return`<h3>How it works</h3><p>${g.how}</p><h3>Where to start</h3><ol>${g.plan.map(p=>`<li>${p}</li>`).join("")}</ol><h3>What each tool is for</h3><dl>${T.map(t=>`<dt>${t[1]}</dt><dd>${g.tools[t[0]]}</dd>`).join("")}</dl>`};
+const guideHTML=a=>{const g=GUIDE[a],T=a==="start"?[["hand","Hands"],["red","Red lead"],["black","Black lead"]]:AREAS[a].tools;return`<h3>How to tell on a real car</h3><p>${g.signs}</p><h3>How it works</h3><p>${g.how}</p><h3>Where to start</h3><ol>${g.plan.map(p=>`<li>${p}</li>`).join("")}</ol><h3>What each tool is for</h3><dl>${T.map(t=>`<dt>${t[1]}</dt><dd>${g.tools[t[0]]}</dd>`).join("")}</dl>`};
 function guideSheet(a,first){const j=J(),live=j&&j.stage!=="done"&&(j.area||"start")===a&&$("#scene");if(live)j.guide=(j.guide||0)+1;S.seenGuide=S.seenGuide||{};S.seenGuide[a]=1;save();
   sheet(`<div class="in guide"><h2>${areaName(a)}</h2>${live&&AREAS[a]?`<p><b>This car:</b> ${AREAS[a].start}</p>`:""}${guideHTML(a)}${live&&!noHint(j)&&!j.walk?`<button class="big" data-a="walk">Walk me through this one</button>`:""}<button class="big ${live&&!noHint(j)&&!j.walk?"alt":""}" data-a="close">${live?first?"I'll try it myself":"Back to the car":"Close"}</button></div>`)}
 function helpSheet(){const j=J(),no=noHint(j);sheet(`<div class="in guide"><h2>Need a hand?</h2><button class="big" data-a="guide">Show me where to start</button><p class="small">Free. How this works, and what to check first.</p>
