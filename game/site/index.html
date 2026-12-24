@@ -272,6 +272,11 @@ dialog label{display:block;margin-top:14px}dialog .num.mo{width:200px}dialog .bi
 .sheet section:first-child{border-top:0;margin-top:0;padding-top:0}
 .enter{animation:enter .2s ease-out}@keyframes enter{from{opacity:.25}}
 
+/* ---- what a reading means ---- */
+.say .mean{display:block;margin-top:8px;font-weight:400}.say button.mean{padding:10px 0;min-height:44px;color:inherit;text-align:left}
+.notes li small{display:block;font-size:16px;opacity:.85;margin:2px 0 6px}.notes .link{min-height:44px;color:inherit}
+#scene{cursor:pointer}@media (prefers-reduced-motion:no-preference){.scene.show .pin{animation:pinshow .45s 2}}.scene.show .pin span{outline:3px solid var(--canary)}@keyframes pinshow{50%{transform:scale(1.25)}}
+
 </style>
 </head>
 <body><div class="wrap" id="app"></div>
@@ -383,7 +388,7 @@ brake:{name:"Brakes",par:14,
   rotor:{name:"Rotor out of true",fix:"rotor",says:["It shakes through the wheel when I slow down from highway speed.","The brake pedal pulses under my foot."],need:[["runout","index"]],
    tell:"Same dial gauge test. If the high spot moves along with the rotor, the rotor is the problem."},
   pads:{name:"Worn-out pads",fix:"pads",says:["It squealed for a month. Now it grinds when I stop.","There's a scraping noise every time I brake."],need:[["pads"]],
-   tell:"Measure the pad material, not the steel backing. At 0.060 inch or less, it's done. Do both front wheels together."},
+   tell:"Measure the pad material, not the steel backing. At 0.060 inch or less, it's done. Do both front wheels together. If a rotor is deeply grooved, or thinner than the minimum marked on it, replace both front rotors too."},
   pin:{name:"Seized slide pin",fix:"pin",says:["It pulls to one side when I brake, and I smell something hot.","One front wheel is covered in brake dust. The other one's clean."],need:[["heat","pins"],["pads","pins"]],
    tell:"One wheel much hotter than the other, and one pad worn far more than its partner. Then check that both slide pins move freely."}},
  repairs:[["hub","Clean the hub, keep the rotor",0],["rotor","Replace the front rotors",120],["pads","Replace the front pads",55],["pin","Free up and grease the slide pins",10],["hose","Replace the brake hose",45],["bearing","Replace the wheel bearing",220]],
@@ -402,7 +407,7 @@ brake:{name:"Brakes",par:14,
   if(t==="heat"){if(p!=="rotor")return{s:"Aim it at the rotor to compare brakes side to side."};if(!st.drove)return{s:"Everything's cold. Drive it and brake a few times first."};
    return{m:1,k:"heat",v:st.hot,c:"\u00b0F this side",s:`Right after the drive: this side ${st.hot}\u00b0F, other side ${st.cool}\u00b0F.`,n:`${st.hot}\u00b0F here, ${st.cool}\u00b0F other side`,w:st.hot-st.cool>100?"This brake runs far hotter than the other. It isn't letting go.":"Both sides run about the same temperature. Nothing is dragging."}}
   return{m:1,...({pads:{s:"There's pad material here, but your eye is a poor ruler. Measure it."},
-   rotor:{s:st.f==="pads"?"You feel deep grooves with a fingernail.":"The face feels smooth. You can't feel a few thousandths of an inch by hand."},
+   rotor:st.f==="pads"?{k:"groove",s:"You feel deep grooves with a fingernail.",n:"Rotor: deep grooves",w:"Worn-out pads scrape grooves into the rotor. The pads are the cause, so measure them. Deep grooves, or a rotor thinner than the minimum marked on it, mean new front rotors too, both sides."}:{s:"The face feels smooth. You can't feel a few thousandths of an inch by hand."},
    hub:{s:"There's some rust where the rotor sits. Nearly every hub has some, so you'd have to prove it matters."},
    pins:{k:"pins",s:st.f==="pin"?"One pin slides. The other won't budge.":"Both pins slide freely.",n:st.f==="pin"?"One slide pin is stuck":"Slide pins move freely",w:st.f==="pin"?"A stuck pin keeps the caliper from sliding, so one pad does all the work and never lets go.":"The slide pins are free, so the caliper can center itself."}}[p])}},
  hints:[["drive","Drive it first. Does it shake, scrape or pull?",["a:drive"]],
@@ -604,7 +609,7 @@ lamp:{name:"Lights",par:11,old:true,
    if(p==="body"){if(!st.on)return need;const v=f==="fuse"?"0.0":V;return{m:2,k:"body"+(+v>9?"+":"0"),v,c:"volts, plug to body",s:`${v} volts from the power pin to clean body metal.`,n:`Plug to body: ${v} V`,w:+v>9?"Power does reach the plug, so the fuse and the feed wire are good.":"No power reaches the plug. Go back toward the fuse."}}
    if(p==="fuse"){if(!st.on)return need;const b=f==="fuse";return{m:2,k:"fuse"+(b?"+":"-"),v:b?"0.0":V,c:"volts, far side of fuse",s:b?`${V} volts on one side of the fuse. 0.0 on the other.`:`${V} volts on both sides of the fuse.`,n:b?"Fuse 5: power on one side only":"Fuse 5: power on both sides",w:b?"Power went in and didn't come out. The fuse is blown.":"Power on both sides means the fuse is good."}}
    return{s:"The meter needs bare metal. Try the plug or the fuse."}}
-  if(t==="ohm"){if(p!=="bulb")return{s:st.on?"Never measure ohms on a live circuit. Use ohms on the bulb, with its plug off.":"Ohms are for a part that's unplugged. Try the bulb."};const o=f==="bulb"&&!st.swapped;return{m:2,k:"ohm"+(o?"+":"-"),v:o?"OL":"0.4",c:o?"ohms, open":"ohms",s:o?"OL. The meter sees no path through the bulb.":"0.4 ohms. There's a path through the bulb.",n:`Bulb: ${o?"open":"0.4 ohms"}`,w:o?"OL means the filament is broken.":"The bulb's filament is whole."}}
+  if(t==="ohm"){if(p!=="bulb")return{s:st.on?"Never measure ohms on a live circuit. Use ohms on the bulb, with its plug off.":"Ohms are for a part that's unplugged. Try the bulb."};if(st.swapped)return{m:2,v:"0.4",c:"ohms",s:"0.4 ohms. But you swapped them, so this is the bulb from the other side.",n:"Bulb from the other side: 0.4 ohms",w:"This bulb came from the side that worked, so it was always good. It tells you nothing about the first bulb. Go by which side is dark now."};const o=f==="bulb";return{m:2,k:"ohm"+(o?"+":"-"),v:o?"OL":"0.4",c:o?"ohms, open":"ohms",s:o?"OL. The meter sees no path through the bulb.":"0.4 ohms. There's a path through the bulb.",n:`Bulb: ${o?"open":"0.4 ohms"}`,w:o?"OL means the wire inside the bulb is broken. The bulb is dead.":"A low number means the wire inside the bulb is whole. The bulb is good, so look somewhere else."}}
   return{m:1,...({lens:{s:"The lens is a little yellow. That dims a light, but it doesn't kill it."},bulb:{s:"You hold it by the plastic base. Hard to tell by eye."},
    pins:{k:"melt"+(f==="melt"?"+":"-"),s:f==="melt"?"The plastic is brown and warped around one pin.":"The pins are shiny and the plastic is clean.",n:"Plug: "+(f==="melt"?"brown and warped":"clean"),w:f==="melt"?"A brown, warped plug has been running hot from a poor connection. It can't feed the bulb.":"The plug looked healthy."},
    body:{s:"Clean, bare body metal. A good place for the meter's black lead."},fuse:{s:"You can't always see a blown fuse. Use the meter on both sides."}}[p])}},
@@ -763,7 +768,8 @@ air:{name:"Heat and A/C",par:12,old:true,
 rear:{name:"Brake lights and signals",par:8,
  scenes:{rear:{img:"rear",tab:"Behind the car",alt:"Back of a white Accord: both tail lights and the center brake light",spots:[["left",5,42,"Left side"],["mid",50,28,"Center"],["right",92,47,"Right side"]]},
   tail:{img:"tail",tab:"Inside the trunk",alt:"Back of the left tail light seen from inside the trunk, with its wiring",spots:[["sock",12,20,"Socket"],["plug",31,17,"Plug"]]},
-  tbulb:{img:"tbulb",tab:"Bulb",alt:"A tail light bulb being pulled from its socket",spots:[["bulb",32,66,"Bulb"]]}},
+  tbulb:{img:"tbulb",tab:"Bulb",alt:"A tail light bulb being pulled from its socket",spots:[["bulb",32,66,"Bulb"]]},
+  box:{img:"filter",tab:"Fuse box",alt:"Under-hood fuse box, at the back of the engine bay",spots:[["fuse",76,30,"Fuse 13"]]}},
  tools:[["hand","Eyes"],["volt","Meter: volts"],["ohm","Meter: ohms"]],
  acts:()=>[["press","Helper presses the brake"],["signal","Left signal on"],["horn","Honk the horn"],["dash","Look above the brake pedal"]],
  start:"The trunk trim is pulled back on the left side.",
@@ -778,7 +784,7 @@ rear:{name:"Brake lights and signals",par:8,
    tell:"All three dark at once is never three bulbs. The horn shares fuse 13 with the brake lights, so if the horn works, the fuse is good. Next is the switch above the pedal. The car may also refuse to shift out of Park. Don't drive with no brake lights."},
   pad:{name:"Missing brake pedal pad",fix:"pad",says:["My brake lights stay on all night and kill the battery.","I found bits of plastic under the pedal."],need:[["press-","dash+"]],
    tell:"Brake lights that never go off: look above the pedal. A small plastic pad on the pedal pushes the switch in. When it crumbles, the switch thinks you're always braking."},
-  fuse:{name:"Blown fuse 13",fix:"fuse",says:["No brake lights, and now the horn quit too.","It failed inspection for brake lights. The horn is dead too."],need:[["press0","horn+"]],
+  fuse:{name:"Blown fuse 13",fix:"fuse",says:["No brake lights, and now the horn quit too.","It failed inspection for brake lights. The horn is dead too."],need:[["press0","horn+"],["fuse+"]],
    tell:"When two things die together, look for what they share. The horn and brake lights share fuse 13 under the hood, 20 amps. If a new one blows, there's a short to find. Don't drive with no brake lights."}},
  repairs:[["bulb","Replace the brake light bulb",5],["sock","Replace the bulb socket",15],["turn","Replace the turn signal bulb",5],["sw","Replace the brake light switch",20],["pad","Replace the pedal pad",4],["fuse","Replace fuse 13",1]],
  make:(f,r)=>({V:R(12.1,12.5,r).toFixed(1)}),
@@ -789,9 +795,10 @@ rear:{name:"Brake lights and signals",par:8,
   if(id==="horn"){const b=f==="fuse";return{m:1,k:"horn"+(b?"+":"-"),fx:b?"":"hum",s:b?"Nothing. The horn is dead too.":"Honk. The horn works.",n:`Horn: ${b?"dead":"works"}`,w:b?"The horn and the brake lights share fuse 13. Both being dead points right at it.":f==="sw"?"The horn worked, and it shares fuse 13 with the brake lights. So the fuse is good.":""}}
   const b=f==="sw"||f==="pad";return{m:3,k:"dash"+(b?"+":"-"),v:f==="sw"?"0.0":undefined,c:"volts leaving the switch",s:"You lie down with a flashlight and keep away from anything yellow, because that's airbag wiring. "+(f==="sw"?`The pedal moves away from the switch as it should. ${st.V} volts goes into the switch, and none comes out.`:f==="pad"?"There's a hole in the pedal where a small plastic pad should be. The switch's tip pokes right through it.":f==="fuse"?"The pedal and the switch look fine, but no power gets to the switch.":"The pedal pushes the switch the way it should."),n:"Pedal switch: "+(f==="sw"?"power in, none out":f==="pad"?"plastic pad is gone":f==="fuse"?"no power gets to it":"works"),w:f==="sw"?"Power went into the switch and never came out, even with the pedal down. The switch is dead.":f==="pad"?"With the pad gone, nothing pushes the switch in, so the lights stay on.":""}},
  use(st,t,p){const f=st.f;
-  if(t==="volt"){if(p!=="plug")return{s:"Measure at the plug on the back of the light."};const dead=f==="sw"||f==="fuse";return{m:2,k:"plug"+(dead?"0":"+"),v:dead?"0.0":st.V,c:"volts at the plug",s:`Your helper holds the brake. ${dead?"0.0":st.V} volts at the plug.`,n:`Plug, brake on: ${dead?"0.0":st.V} V`,w:dead?"No power gets back here. The problem is further forward.":"Power reaches the light, so the switch, fuse and wire are good."}}
+  if(t==="volt"){if(p==="fuse"){const b=f==="fuse";return{m:2,k:"fuse"+(b?"+":"-"),v:b?"0.0":st.V,c:"volts, far side of fuse",s:b?`You find number 13 with the chart in the owner's manual. ${st.V} volts on one side. 0.0 on the other.`:`You find number 13 with the chart in the owner's manual. ${st.V} volts on both sides.`,n:b?"Fuse 13: power on one side only":"Fuse 13: power on both sides",w:b?"Power went in and didn't come out. The fuse is blown.":"Power on both sides means the fuse is good. Look further along."}}
+   if(p!=="plug")return{s:"Measure at the plug on the back of the light, or at the fuse."};const dead=f==="sw"||f==="fuse";return{m:2,k:"plug"+(dead?"0":"+"),v:dead?"0.0":st.V,c:"volts at the plug",s:`Your helper holds the brake. ${dead?"0.0":st.V} volts at the plug.`,n:`Plug, brake on: ${dead?"0.0":st.V} V`,w:dead?"No power gets back here. The problem is further forward.":"Power reaches the light, so the switch, fuse and wire are good."}}
   if(t==="ohm"){if(p!=="bulb")return{s:"Ohms are for a part that's out of the car. Try the bulb."};const o=f==="bulb"||f==="turn";return{m:2,k:"ohm"+(o?"+":"-"),v:o?"OL":"0.9",c:o?"ohms, open":"ohms",s:o?`You pull the ${f==="turn"?"amber signal":"brake light"} bulb. OL. The meter sees no path through the part that should light.`:"You pull the bulb. 0.9 ohms, so there's a path through it.",n:`Bulb: ${o?"open":"0.9 ohms"}`,w:o?"OL means the wire inside the bulb is broken.":"The bulb is good."}}
-  return{m:1,...({left:{s:"No cracks. No water inside."},mid:{s:"No cracks. Have someone press the brake while you watch."},right:{s:"No cracks. No water inside."},plug:{s:"It clicks on tight."},bulb:{s:"The glass is a bit dark. That's a clue, not proof. Use the meter on ohms."},
+  return{m:1,...({left:{s:"No cracks. No water inside."},mid:{s:"No cracks. Have someone press the brake while you watch."},right:{s:"No cracks. No water inside."},plug:{s:"It clicks on tight."},fuse:{s:"You can't always see a blown fuse. Use the meter on both sides."},bulb:{s:"The glass is a bit dark. That's a clue, not proof. Use the meter on ohms."},
    sock:{k:"sock"+(f==="sock"?"+":"-"),s:f==="sock"?"You twist the bulb out. The metal contacts are covered in green crust.":"You twist the bulb out. The contacts are clean and shiny.",n:`Socket: ${f==="sock"?"green crust":"clean"}`,w:f==="sock"?"Green crust is corrosion. It keeps power from reaching the bulb.":"The socket was clean."}}[p])}},
  hints:[["press","Stand behind the car while a helper presses the brake. One dark, all dark, or stuck on?",["a:press"]],
   ["signal","The brake lights are fine. Try the left turn signal.",["a:signal"],st=>st.f==="turn"],
@@ -809,44 +816,57 @@ if(typeof module!=="undefined")module.exports={AREAS,hasKey,didKey,provenIn,next
 /* Where to start, for every area. how: how the system works. plan: the order a good tech works in. tools: what each tool answers.
    fits: which spots a tool works on (others are dimmed). lvl: 1 easy, 2 medium, 3 hard. */
 const GUIDE={
-start:{lvl:2,how:"The battery pushes power through two thick cables to the starter, and the starter spins the engine. Clicking means some power gets there, but not enough. Your job is to find where it gets lost.",
+start:{lvl:2,signs:"You turn the key and the engine doesn't spin. You hear one click, fast clicking, or nothing.",how:"The battery pushes power through two thick cables to the starter, and the starter spins the engine. Clicking means some power gets there, but not enough. Your job is to find where it gets lost.",
  plan:["Turn the headlights on, then hold Start and watch them.","If they fade, the battery or its clamps are weak. Try to turn each clamp by hand.","Measure the battery with red on the positive post and black on the negative post.","If the lights stay bright, look past the battery: the ground strap or the starter."],
  tools:{hand:"Feel if a clamp is loose.",red:"The meter's red lead. Tap metal to touch it there.",black:"The meter's black lead. The meter shows the volts between red and black.",tester:"Tells you if the battery can really crank."}},
-brake:{lvl:2,how:"When you press the pedal, two pads squeeze a spinning metal disc called the rotor. The rotor bolts to the hub, and the caliper slides on two pins so both pads squeeze evenly.",
+brake:{lvl:2,signs:"Squealing, grinding, a shake when you brake, or a pull to one side.",how:"When you press the pedal, two pads squeeze a spinning metal disc called the rotor. The rotor bolts to the hub, and the caliper slides on two pins so both pads squeeze evenly.",
  plan:["Drive it. A shake, a scrape and a pull each point to a different part.","Shaking: measure how much the rotor wobbles.","Scraping: measure the pads.","Pulling, with a hot smell: compare heat side to side, then check the slide pins."],
  tools:{hand:"Feel if the slide pins move.",dial:"Measures rotor wobble. Over 0.004 inch is too much.",pad:"Measures pad thickness. Under 0.060 inch is worn out.",heat:"Compares this brake with the other side."},fits:{dial:["rotor"],pad:["pads"],heat:["rotor"]}},
-misfire:{lvl:2,how:"Each of the four cylinders needs a spark, fuel and squeeze. If one is missing, that cylinder does no work and the engine shakes.",
+misfire:{lvl:2,signs:"The engine shakes at a stop, or stumbles when you press the gas. The check engine light may flash, and that means ease off, because it can ruin the catalytic converter. A code reader names the cylinder: P0301 is cylinder 1, P0304 is cylinder 4, and P0300 means it's random or on more than one cylinder.",how:"Each of the four cylinders needs a spark, fuel and squeeze. If one is missing, that cylinder does no work and the engine shakes.",
  plan:["Run it and see which cylinder misfires.","Swap that cylinder's coil with a neighbor's and run it again. If the misfire moves, the coil is bad.","No change? Do the same with the spark plugs.","Still no change? Listen to the injector for fuel. Compression comes last."],
  tools:{coil:"Trades two coils. Tap one cylinder, then the other.",plug:"Trades two spark plugs. Tap one cylinder, then the other.",comp:"Measures how well a cylinder squeezes. All four should be close.",listen:"A working fuel injector ticks."}},
-cool:{lvl:3,how:"Coolant carries heat from the engine to the radiator, where air cools it. The thermostat is the gate, the fan pulls air when you're slow, and the cap holds pressure so it doesn't boil.",
+cool:{lvl:3,signs:"The temperature gauge climbs past its usual spot, you smell something sweet, or you keep adding coolant.",how:"Coolant carries heat from the engine to the radiator, where air cools it. The thermostat is the gate, the fan pulls air when you're slow, and the cap holds pressure so it doesn't boil.",
  plan:["While it's cold, check the coolant level.","Drive it in traffic, then on the highway. Hot only in traffic means the fan.","Hot everywhere and full of coolant? See if heat reaches the radiator.","Losing coolant? Let it cool down, then pressure-test it to find the leak."],
  tools:{hand:"Look and feel. Only open the cap when it's cold.",heat:"Reads how hot a part is. Compare the upper hose with the radiator.",press:"Pumps up the cold system to show leaks. Never pump past the number on the cap. It goes where the cap sits.",block:"Changes color if exhaust gas gets into the coolant."},fits:{press:["cap"],block:["cap"],heat:["hose","rad"]}},
-wheel:{lvl:2,how:"The wheel bolts to a hub that spins on a bearing. Ball joints and tie rods hold it all and let it steer. Each part makes its own kind of noise, shake or looseness.",
+wheel:{lvl:2,signs:"A hum, a click, a clunk, a shake, or a car that won't go straight.",how:"The wheel bolts to a hub that spins on a bearing. Ball joints and tie rods hold it all and let it steer. Each part makes its own kind of noise, shake or looseness.",
  plan:["Check the lug nuts and the tire pressure before you drive. A loose wheel or a soft tire is dangerous.","Drive it slowly and notice what it does: pull, thump, click, hum or knock.","Thumping? Feel the tire. Clicking in turns? Drive tight circles.","On the stands, rock the wheel top and bottom, then left and right, and have a helper watch."],
  tools:{hand:"Rock it, spin it, and feel the tire.",wrench:"Checks if the lug nuts are tight. They should hold 80 lb-ft. Do the final tightening with the tire on the ground, in a crisscross.",gauge:"Reads tire pressure. The front should be 32 psi, cold."},fits:{wrench:["nuts"],gauge:["tread"]}},
-idle:{lvl:1,how:"An engine breathes in air, adds fuel and burns it. At idle it only sips air past a nearly closed plate called the throttle. On a hill it needs lots of both.",
+idle:{lvl:1,signs:"It idles too fast, stalls at stops, or feels weak on a hill.",how:"An engine breathes in air, adds fuel and burns it. At idle it only sips air past a nearly closed plate called the throttle. On a hill it needs lots of both.",
  plan:["Let it idle and read the rpm. It should be between 620 and 770.","Too high means extra air is sneaking in. Too low means it can't get enough.","Idle fine, but weak on a hill? Check the air filter first, then fuel pressure."],
  tools:{hand:"Look inside the filter box and the throttle.",smoke:"Fills the intake with smoke. It comes out wherever air leaks.",fuel:"Reads fuel pressure. 48 to 55 psi is normal."},fits:{smoke:["bore","seat","duct"],fuel:["line"]}},
-lamp:{lvl:2,how:"Power leaves the battery, goes through a fuse and a switch to the bulb, then back through a ground wire. A break anywhere in that loop means no light.",
+lamp:{lvl:2,signs:"One headlight is dark, dim or flickering.",how:"Power leaves the battery, goes through a fuse and a switch to the bulb, then back through a ground wire. A break anywhere in that loop means no light.",
  plan:["Swap the two bulbs. If the dark side moves, it's the bulb.","Look at the plug for melting.","With the high beams on, see if power reaches the plug.","No power? Check the fuse. Power, but no light? Check the ground side."],
  tools:{hand:"Look for burned or melted parts.",volt:"Shows if power gets there. The lights must be on.",ohm:"Shows if a bulb is broken inside. The bulb must be unplugged."},fits:{volt:["pins","body","fuse"],ohm:["bulb"]}},
-oil:{lvl:1,how:"Oil runs down and blows back, so the drip you see is almost never where the leak starts. The leak is at the highest wet spot.",
+oil:{lvl:1,signs:"Spots where you park, a burning smell, or oil that's low on the dipstick.",how:"Oil runs down and blows back, so the drip you see is almost never where the leak starts. The leak is at the highest wet spot.",
  plan:["Wash off all the old oil, or everything looks wet.","Add dye and drive it.","Use the UV light, and start at the top.","Work your way down. The first spot that glows is your leak."],
  tools:{hand:"Shows fresh oil on clean metal.",uv:"Makes the dye glow bright green."}},
-charge:{lvl:2,how:"The battery starts the car. Then the alternator, turned by a belt, runs everything and refills the battery. If it keeps dying, it isn't being filled, it's leaking away while parked, or it's worn out.",
+charge:{lvl:2,signs:"The battery keeps going dead, the battery light comes on, or the headlights dim.",how:"The battery starts the car. Then the alternator, turned by a belt, runs everything and refills the battery. If it keeps dying, it isn't being filled, it's leaking away while parked, or it's worn out.",
  plan:["Start the engine and measure volts at the battery. Healthy is about 13.5 to 15.","Too low? Look at the belt before you blame the alternator.","Charging fine? Shut it off and test the battery.","Battery good too? Measure what it uses while parked, then pull fuses until that drops."],
  tools:{hand:"Look at the belt and the cables.",volt:"On the battery posts, shows charge. With the engine running, shows charging.",amp:"Shows how much power leaks away while parked. Never start the car with it hooked up in line.",load:"Tells you if the battery itself is worn out."},fits:{volt:["posts"],amp:["neg"],load:["posts"]}},
-steer:{lvl:1,how:"A belt spins a pump, and the pump pushes fluid through a strong hose to help you steer. The fluid comes back through a soft feed hose. The noise tells you which part is unhappy.",
+steer:{lvl:1,signs:"A whine, groan or screech when you turn the wheel, or a wheel that got heavy.",how:"A belt spins a pump, and the pump pushes fluid through a strong hose to help you steer. The fluid comes back through a soft feed hose. The noise tells you which part is unhappy.",
  plan:["Engine off, check the fluid: low, bubbly, or full and clear.","Start it, turn the wheel and listen: a screech, a whine or a growl. Don't hold it at full lock.","Low means a leak, so look at the hoses. Bubbles mean air is getting in.","Fluid fine? Look at the belt, then listen to the pump."],
  tools:{hand:"Look for wet spots and a worn belt.",listen:"Lets you hear inside the pump.",drip:"A drop of fluid on a joint seals it for a moment. If the whine stops, that's where air gets in."},fits:{listen:["pump"],drip:["feed"]}},
-air:{lvl:2,how:"A fan pushes air through a filter, then past something cold for A/C or something hot for heat. The heat comes from the engine's coolant. The cold comes from refrigerant gas.",
+air:{lvl:2,signs:"No air, weak air, or air that's the wrong temperature.",how:"A fan pushes air through a filter, then past something cold for A/C or something hot for heat. The heat comes from the engine's coolant. The cold comes from refrigerant gas.",
  plan:["Turn the fan to high. Strong, weak or silent?","Weak but loud: check the cabin filter.","Silent: check for power at the fan's plug, then the fuse.","Strong air at the wrong temperature: no cold means refrigerant, no heat means coolant."],
  tools:{hand:"Look at the filter and the coolant.",volt:"Shows if power reaches the fan.",uv:"Makes leaking A/C dye glow."},fits:{volt:["motor","fuse"],uv:["port","line"],hand:["vent","glove","tray","motor","yellow","port","line","fuse","cap"]}},
-rear:{lvl:1,how:"The switch above the brake pedal sends power to three brake lights. They share one switch and one fuse, but each side has its own bulb and socket.",
- plan:["Have a helper press the brake while you look.","One dark: the trouble is on that side. Test the bulb, then the socket.","All dark: it's something they share. Honk the horn to test the fuse, then check the switch.","Stuck on: look above the brake pedal."],
- tools:{hand:"Look for corrosion and damage.",volt:"Shows if power reaches the light.",ohm:"Shows if a bulb is broken inside."},fits:{volt:["plug"],ohm:["bulb"]}}};
+rear:{lvl:1,signs:"A brake light that's dark or stuck on, or a blinker that clicks too fast.",how:"The switch above the brake pedal sends power to three brake lights. They share one switch and one fuse, but each side has its own bulb and socket.",
+ plan:["Have a helper press the brake while you look.","One dark: the trouble is on that side. Test the bulb, then the socket.","All dark: it's something they share. Honk the horn, because it shares their fuse. Measure fuse 13 in the fuse box, then check the switch.","Stuck on: look above the brake pedal."],
+ tools:{hand:"Look for corrosion and damage.",volt:"Shows if power reaches the light.",ohm:"Shows if a bulb is broken inside."},fits:{volt:["plug","fuse"],ohm:["bulb"]}}};
+/* only tests that really clear a part. No play by hand, a smooth spin or a ticking injector does not, so those are left out: repair -> evidence keys that say "not this one" (or a phrase in what the reading meant) */
+const CLEARS={brake:{pads:["pads~thick and even"],pin:["pins~free"],hub:["runout~runs true"]},
+misfire:{coil:["coil-"],plug:["plug-"],valve:["comp-"]},
+cool:{fan:["fan-"],stat:["rad-"],hose:["press-"],capbad:["capt-"]},
+wheel:{air:["air-"],lugs:["nuts-"]},
+idle:{leak:["smoke-"],dirt:["bore-"],filter:["filter-"],pump:["fuel-"]},
+lamp:{bulb:["ohm-","swap-"],fuse:["fuse-"]},
+oil:{cover:["cover-"],filter:["filter-"],bolt:["bolt-"],seam:["seam-"]},
+charge:{belt:["belt-"],drain:["amps-"],batt:["load-"]},
+steer:{hose:["press-"],seal:["feed-"],belt:["belt-"]},
+air:{filter:["tray-"],motor:["fan-"],fuse:["fuse-"],cool:["level-"]},
+rear:{bulb:["ohm-"],sock:["sock-"],turn:["signal-"],fuse:["fuse-","horn-"]}};
+const cleared=(area,id,log)=>{for(const c of (CLEARS[area]||{})[id]||[]){const [k,ph]=c.split("~"),r=log.find(x=>x.k===k&&x.w&&(!ph||x.w.includes(ph)));if(r)return r}return null};
 const LVL=["","Easy","Medium","Hard"];
-if(typeof module!=="undefined")module.exports={GUIDE};
+if(typeof module!=="undefined")module.exports={GUIDE,CLEARS,cleared};
 
 /* Repairs you do yourself, one decision at a time.
    for: the cards it fixes. time, tools, need: from procedures/. src: where the steps come from (shown to the player).
@@ -869,7 +889,7 @@ jump:{name:"Jump start it safely",for:["flat","alt"],time:"About 10 minutes",too
  ["Start the good car, then yours, then take the clamps off in reverse","The last one on comes off first: the ground strap. That keeps sparks away from the battery.","Take the positives off first","A loose positive clamp that touches metal is a short, because the negatives are still joined.","Get yours started, then shut it off so it's safe to take the cables off","The battery is still flat. It won't start again."],
  ["Find out why it went flat","Test the battery and the charging. Many parts stores do it free. A jump is a ride home, not a repair.","Drive it 5 minutes so the battery fills back up","Five minutes barely puts anything back.","Buy an alternator","You haven't tested anything yet. It could be the battery, a clamp or a light left on."]]},
 pads:{name:"Replace the front brake pads",for:["brake:pads","brake:pin"],time:"2 hours or so for both sides. You can't drive it until it's done",tools:"Jack, two jack stands, C-clamp, torque wrench, brake grease",src:"Chilton, front brake pads. Lug torque from the owner's manual p.250",
- own:"Brakes keep you alive. Buy Honda or a known brand, and start in the morning on a day off.",steps:[
+ own:"Brakes keep you alive. Buy Honda or a known brand, and start in the morning on a day off. If a rotor is deeply grooved, or thinner than the minimum marked on it, replace both front rotors at the same time.",steps:[
  ["Loosen the lug nuts, raise it onto jack stands, then take the wheel off","Loosen on the ground so the wheel can't spin. A jack alone can drop the car.","Raise it, then loosen the lug nuts","The wheel just spins, and yanking on a raised car can knock it off the jack.","Raise it, take the wheel off, and work with it on the jack, since it's quick","Jacks slip and leak down. Always use stands."],
  ["Unbolt the hose bracket and lower caliper bolt, then swing the caliper up","Freeing the bracket gives the hose some slack. The hose itself stays connected.","Undo the brake hose from the caliper so you can set it on the bench","Now there's air in the brakes and a much bigger job.","Let the caliper hang by its hose","That can tear the hose inside, where you can't see it."],
  ["Slide the caliper pins in and out","A stuck pin wears one pad fast. Clean and grease it now, or the new pads go the same way.","Skip the pins if the old pads look even","It takes a minute. A sticky pin ruins new pads.","Spray the pins with WD-40","It washes the grease out and dries up. Use brake grease."],
@@ -1314,6 +1334,9 @@ const SC={
 const PARENT={bat:"bay",pos:"bat",neg:"bat"};
 const noHint=j=>j.mod==="picky"||!!j.proj||!!j.boss;
 const enough=j=>gen(j)?provenIn(j.area,j.fault,j.log):proven(j.car,j.log);
+/* what a reading means: shown by itself until you've proven 3 cars in that area, then one tap away. Never on no-hint jobs. */
+const learning=j=>!noHint(j)&&Object.entries(S.found).reduce((n,[k,v])=>n+(k.split(":")[0]===(j.area||"start")?v:0),0)<3;
+const meanHTML=(j,w)=>!w||noHint(j)?"":learning(j)||j.open===w?`<span class="mean"><b>What it means:</b> ${esc(w)}</span>`:`<button class="link mean" data-a="mean">What does that mean?</button>`;
 const DOCK=()=>`<button class="big line" data-a="help">I'm stuck</button><button class="big ${enough(J())?"ready":""}" data-a="call">I know what's wrong</button>`;
 const clock=j=>j.mod==="rush"?`${j.min} of ${rushMax(j)+(S.up.coffee?5:0)} min`:j.min+" min";
 const gen=j=>j&&j.area&&j.area!=="start";
@@ -1337,6 +1360,7 @@ function gjob(){
   <div class="dock">${DOCK()}</div>
   <div class="notes"><h2>Your notes</h2><ul id="notes"></ul></div>`;gupd()}
 function gupd(){const j=J(),r=j.read;$("#clock").textContent=clock(j);const y=$("#say");y.textContent=j.line;y.classList.toggle("hintmode",!!j.isHint);
+  if(j.why&&j.why.at===j.line){y.insertAdjacentHTML("beforeend",meanHTML(j,j.why.w));if(j.why.p&&!j.walk&&learning(j))y.insertAdjacentHTML("beforeend",`<span class="mean"><b>That's proof.</b> When you can name the bad part, tap \u201cI know what's wrong\u201d.</span>`)}
   $$("[data-tool]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.tool===j.tool));
   const l=$("#lcd");if(l){l.textContent=r?r.v:"--";l.className=r&&/[A-Z]{2}/.test(r.v)?"word":"";$("#cap").textContent=r?r.c:"No reading from that"}
   const G=GUIDE[j.area],fit=G.fits&&G.fits[j.tool];$$(".pin").forEach(e=>e.classList.toggle("dim",!!fit&&!fit.includes(e.dataset.spot)));
@@ -1345,7 +1369,7 @@ function gupd(){const j=J(),r=j.read;$("#clock").textContent=clock(j);const y=$(
 function took(r){const j=J();if(!r)r={s:"That tool doesn't tell you anything there."};
   j.min+=S.tools[FAST[j.area]]?Math.ceil((r.m||0)/2):r.m||0;j.isHint=false;j.line=r.s;j.read=r.v!==undefined?{v:String(r.v),c:r.c}:null;if(j.read)j.met=true;j.lit=r.lit||[];mark((r.v!==undefined?r.v+" ":"")+(r.bad?"UNSAFE, fined":r.k?r.k:r.n?"":"no result"));
   if(r.bad){S.cash=Math.max(0,S.cash-50);j.line+=" The shop fines you $50.";j.fined=(j.fined||0)+50;buzz([200,80,200])}
-  if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
+  const had=enough(j);if(r.k&&!hasKey(j.log,r.k))j.log.push({k:r.k,w:r.w||""});j.why={at:j.line,w:r.w||"",p:!had&&enough(j)};if(r.n&&r.w)(j.mean=j.mean||{})[r.n]=r.w;if(r.n&&j.notes[j.notes.length-1]!==r.n)j.notes.push(r.n);
   if(r.glow){j.glow=j.glow||[];const s=r.k.slice(0,-1);if(!j.glow.includes(s))j.glow.push(s)}
   save();gjob();showSay();fxPlay(r.fx)}
 /* on a small phone the answer must not land above the top of the screen; keep some of the photo in view too */
@@ -1353,8 +1377,9 @@ function showSay(){const y=$("#say");if(!y)return;const t=y.getBoundingClientRec
 const did=k=>didKey(J().log,k);
 function gfix(id){const j=J(),A=AREAS[j.area],[,name,price]=A.repairs.find(x=>x[0]===id);
   if(id===A.faults[j.fault].fix){j.proof=provenIn(j.area,j.fault,j.log);startSound();buzz([60,40,60]);return finish()}
+  const c=noHint(j)?null:cleared(j.area,id,j.log),note0=c&&Object.keys(j.mean||{}).find(n=>j.mean[n]===c.w);
   j.wrong.push(id);S.cash=Math.max(0,S.cash-price);j.lost=(j.lost||0)+price;j.min+=price?45:15;j.isHint=false;j.read=null;if(j.mod==="picky")return finish("lost");if(j.boss&&S.boss&&++S.boss.x>=2)return finish("lost");
-  j.line=({"hub:rotor":"New rotors go on, and it's smooth. A few weeks later the shake is back.","melt:bulb":"The new bulb works for two weeks, then quits.","ground:bulb":"The new bulb doesn't light either."}[j.fault+":"+id]||`You did it: ${name[0].toLowerCase()+name.slice(1)}. The car still has the same problem.`)+(price?` That part came out of your pocket.`:"")+" Keep looking.";
+  j.line=({"hub:rotor":"New rotors go on, and it's smooth. A few weeks later the shake is back.","melt:bulb":"The new bulb works for two weeks, then quits.","ground:bulb":"The new bulb doesn't light either."}[j.fault+":"+id]||`You did it: ${name[0].toLowerCase()+name.slice(1)}. The car still has the same problem.`)+(price?` That part came out of your pocket.`:"")+(c?` You had already checked that: \u201c${note0||name}\u201d. ${c.w}`:"")+" Keep looking.";
   j.notes.push("Didn't fix it: "+name[0].toLowerCase()+name.slice(1));save();gjob();scrollTo(0,0)}
 function job(){
   const j=J();if(!j)return home();if(j.stage==="done")return result();if(gen(j)){gjob();return scrollTo(0,0)}
@@ -1383,6 +1408,7 @@ function upd(){
   const say=$("#say");say.textContent=j.line;say.classList.toggle("hintmode",!!j.isHint);
   $$("[data-tool]").forEach(e=>e.setAttribute("aria-pressed",e.dataset.tool===j.tool));
   const v=j.red&&j.black?meter(j.car,s,j.red,j.black):null;
+  if(v!==null&&j.stage==="find"&&j.red!==j.black){const hot=!cranking&&lastCrank!==null;say.insertAdjacentHTML("beforeend",meanHTML(j,explain({a:j.red,b:j.black,v:hot?lastCrank:v,mode:hot?"crank":mode()},j.car)))}
   $("#lcd").textContent=v===null?"--.--":fmt(v);
   $("#cap").textContent=cranking?"Cranking":lastCrank!==null&&v!==null?"Last crank "+fmt(lastCrank):"Volts DC";
   $("#lr").textContent="Red: "+(j.red?NAMES[j.red]:"not touching");$("#lb").textContent="Black: "+(j.black?NAMES[j.black]:"not touching");
@@ -1433,9 +1459,9 @@ function touch(id,btn){
 }
 /* ---------- calling it ---------- */
 function call(){
-  const j=J(),ok=enough(j),N=gen(j)?j.notes:[];app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
+  const j=J(),ok=enough(j),N=gen(j)?j.notes:[],M=j.mean||{},on=learning(j)||(j.openall&&!noHint(j));app.innerHTML=`<div class="top"><button data-a="job">Keep testing</button><b>${clock(j)}</b></div><div class="head"><h1>What are you going to fix?</h1></div>
   <p class="proof ${ok?"ok":""}">${ok?"You have proof. Read your notes, then pick the repair they point to.":"You don't have proof yet. You can guess, but a guess won't earn a card."}${j.mod==="picky"?" One wrong repair ends this job.":j.boss&&S.boss?S.boss.x?" You have one strike. One more and they tow it.":" A wrong repair or a guess is a strike. Two and they tow it.":" A wrong part comes out of your cash."}</p>
-  ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`:""}
+  ${N.length?`<div class="notes" style="margin-bottom:14px"><h2>Your notes</h2><ul>${N.map(n=>`<li>${esc(n)}${on&&M[n]?`<small>${esc(M[n])}</small>`:""}</li>`).join("")}</ul>${on||noHint(j)||!N.some(n=>M[n])?"":`<button class="link" data-a="meanall">What do these mean?</button>`}</div>`:""}
   <div class="pad">${(gen(j)?AREAS[j.area].repairs:REPAIRS).filter(r=>!j.wrong.includes(r[0])).map(r=>`<button class="opt" data-fix="${r[0]}"><span>${r[1]}</span><span>${r[2]?"$"+r[2]:"Free"}</span></button>`).join("")}</div>`;scrollTo(0,0)}
 
 function fix(id){
@@ -1499,6 +1525,7 @@ app.addEventListener("click",e=>{
     case"walk":if(noHint(j))return;j.walk=!j.walk;if(j.walk)j.walked=true;j.isHint=false;save();return job();
     case"mute":S.mute=!S.mute;save();b.textContent=S.mute?"Sound off":"Sound on";return;
     case"lights":j.lights=!j.lights;record();return tell(j.lights?(j.scene==="bay"?"The headlights come on.":"Headlights on. You can see them from under the hood."):"Headlights off.");
+    case"mean":step("asked what it means");if(gen(j)){j.open=j.why.w;save();return gupd()}{const hot=lastCrank!==null;j.open=explain({a:j.red,b:j.black,v:hot?lastCrank:meter(j.car,state(),j.red,j.black),mode:hot?"crank":mode()},j.car);save();return upd()}case"meanall":j.openall=true;step("asked what the notes mean");save();return call();
     case"call":return call();
     case"hint":if(noHint(j))return;{const d=$("dialog");if(d)d.close()}if(S.solved>=1)j.hints++;if(gen(j)){const h=provenIn(j.area,j.fault,j.log)?null:nextHint(j.area,j.st,j.log);j.isHint=true;j.line=h?h[1]:"You have enough to call it. Read back through your notes.";save();gjob();return scrollTo(0,0)}return tell(hint(),true);
     case"handback":return finish();
@@ -1511,7 +1538,7 @@ if("ontouchstart"in window)document.addEventListener("visibilitychange",()=>docu
 
 /* ==================== play log and the report the player sends to Claude ====================
    Kept on this phone only. Nothing is sent anywhere until the player copies or shares it. */
-const VER="2026-12-24b";
+const VER="2026-12-24c";
 let lastTap=Date.now(),away=0,hidAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(hidAt){away+=Date.now()-hidAt;hidAt=0}});
 const R0=()=>({jobs:[],fixes:[],stat:{},notes:[],errs:[],seq:0,sent:0,taps:{},since:dayKey()});
@@ -1526,9 +1553,14 @@ function bank(end){const j=S.job;if(!j||j.banked)return;const r=rep(),g=gen(j),f
   r.jobs.push({i:++r.seq,d:dayKey(),a,f,says:j.says,end:x.clean?"proven":x.how==="lost"?"lost the customer":x.ok===false?"came back":j.wrong.length?"fixed after a wrong repair":"guessed without proof",stars:x.stars||0,min:j.min,secs:j.secs||0,hints:j.hints,guide:j.guide||0,walk:!!j.walk,wrong:j.wrong.slice(),fined:j.fined||0,mod:j.mod||(j.proj?"project":j.daily?"daily":""),tr:j.tr||[]});
   r.jobs=r.jobs.slice(-40);let size=JSON.stringify(r.jobs).length;while(size>400000&&r.jobs.length>5){r.jobs.shift();size=JSON.stringify(r.jobs).length}}
 addEventListener("error",e=>{const r=rep();r.errs.push(`${dayKey()} ${String(e.message).slice(0,160)} (line ${e.lineno||"?"})`);r.errs=r.errs.slice(-10)});
-/* a tap on the photo that hits nothing, or on a greyed-out button, says the screen was unclear */
-document.addEventListener("pointerdown",e=>{const t=e.target;if(!t.closest)return;const b=t.closest("button");if(b&&b.disabled){count("greyed-out: "+b.textContent.trim().slice(0,30));return}
-  const s=t.closest("#scene");if(s&&!b){const q=s.getBoundingClientRect();step(`tapped the photo at ${Math.round(100*(e.clientX-q.left)/q.width)},${Math.round(100*(e.clientY-q.top)/q.height)} where nothing is`)}},true);
+/* a greyed-out button says why it won't work. A scroll that starts on one doesn't count: only a short tap that stays put. */
+let dn=null;document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");dn=b&&b.disabled?{b,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+document.addEventListener("pointercancel",()=>dn=null,true);
+document.addEventListener("pointerup",e=>{const p=dn;dn=null;if(!p||Date.now()-p.t>600||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12)return;const b=p.b,t=b.textContent.trim(),$$$=/\$([\d,]+)$/.exec(t);count("greyed-out: "+t.slice(0,30));
+  const s=b.dataset.buy||b.dataset.paint?$$$&&+$$$[1].replace(/,/g,"")>S.cash?`You need $${(+$$$[1].replace(/,/g,"")-S.cash).toLocaleString("en-US")} more for that.`:"":b.classList.contains("tile")?(b.querySelector("span")||{}).textContent:/^Not found yet/.test(t)?"Prove that problem on a car to earn its card.":"";if(s)toast(s)},true);
+/* a tap on bare photo: close to a dot counts as the dot, anywhere else makes the dots flash */
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("#scene");if(!s||e.target.closest("button"))return;const pins=[...s.querySelectorAll(".pin")],at=pins.map(b=>{const q=b.getBoundingClientRect();return[Math.hypot(q.left+q.width/2-e.clientX,q.top+q.height/2-e.clientY),b]}).sort((a,b)=>a[0]-b[0])[0];
+  if(at&&at[0]<62)return at[1].click();const q=s.getBoundingClientRect();step(`tapped the photo at ${Math.round(100*(e.clientX-q.left)/q.width)},${Math.round(100*(e.clientY-q.top)/q.height)} where nothing is`);s.classList.remove("show");void s.offsetWidth;s.classList.add("show")});
 const clip=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function reportText(){const r=rep(),l=level(),fresh=r.jobs.filter(j=>j.i>r.sent),list=fresh.length?fresh:r.jobs,name=(a,f)=>(areaFaults(a)[f]||{name:f}).name,o=[];
   o.push("FIND IT FIRST REPORT",`Claude: read "Reading a play report" in game/README.md, then improve the game from this.`,"",
@@ -1559,7 +1591,7 @@ function sentOK(){const r=rep();r.sent=r.seq;save()}
 function repCopy(){const f=$("#fb");if(f&&note(f.value,"on the report screen"))f.value="";const t=reportText();$("#reptext").textContent=t;copyText(t,k=>{const m=$("#repmsg");if(k)sentOK();if(m)m.textContent=k?"Copied. Now paste it into your repair chat with Claude.":"Your phone blocked the copy. Open \u201cSee what's in it\u201d below, then select and copy the text."})}
 function repShare(){const f=$("#fb");if(f&&note(f.value,"on the report screen"))f.value="";navigator.share({title:"Find It First report",text:reportText()}).then(sentOK,()=>{})}
 /* ---------- help: where to start, a hint, or being walked through ---------- */
-const guideHTML=a=>{const g=GUIDE[a],T=a==="start"?[["hand","Hands"],["red","Red lead"],["black","Black lead"]]:AREAS[a].tools;return`<h3>How it works</h3><p>${g.how}</p><h3>Where to start</h3><ol>${g.plan.map(p=>`<li>${p}</li>`).join("")}</ol><h3>What each tool is for</h3><dl>${T.map(t=>`<dt>${t[1]}</dt><dd>${g.tools[t[0]]}</dd>`).join("")}</dl>`};
+const guideHTML=a=>{const g=GUIDE[a],T=a==="start"?[["hand","Hands"],["red","Red lead"],["black","Black lead"]]:AREAS[a].tools;return`<h3>How to tell on a real car</h3><p>${g.signs}</p><h3>How it works</h3><p>${g.how}</p><h3>Where to start</h3><ol>${g.plan.map(p=>`<li>${p}</li>`).join("")}</ol><h3>What each tool is for</h3><dl>${T.map(t=>`<dt>${t[1]}</dt><dd>${g.tools[t[0]]}</dd>`).join("")}</dl>`};
 function guideSheet(a,first){const j=J(),live=j&&j.stage!=="done"&&(j.area||"start")===a&&$("#scene");if(live)j.guide=(j.guide||0)+1;S.seenGuide=S.seenGuide||{};S.seenGuide[a]=1;save();
   sheet(`<div class="in guide"><h2>${areaName(a)}</h2>${live&&AREAS[a]?`<p><b>This car:</b> ${AREAS[a].start}</p>`:""}${guideHTML(a)}${live&&!noHint(j)&&!j.walk?`<button class="big" data-a="walk">Walk me through this one</button>`:""}<button class="big ${live&&!noHint(j)&&!j.walk?"alt":""}" data-a="close">${live?first?"I'll try it myself":"Back to the car":"Close"}</button></div>`)}
 function helpSheet(){const j=J(),no=noHint(j);sheet(`<div class="in guide"><h2>Need a hand?</h2><button class="big" data-a="guide">Show me where to start</button><p class="small">Free. How this works, and what to check first.</p>

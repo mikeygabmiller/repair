@@ -65,6 +65,16 @@ by the owner; nothing is sent on its own. When it arrives:
    owner report and follow the repo rules before writing them into the vehicle files.
 The log lives in `S.rep` in localStorage, keeps the last 40 cars, and has no name or location.
 
+Changes made from reports:
+- **2026-12-24 (first report, 10 cars):** the owner had the proof early and didn't trust it (melted
+  plug seen on the first tap, then a fuse bought; tire measured fine, then filled). Cause: each
+  reading's meaning (`w` in `areas.js`) was only shown after the car was done. Now it shows with the
+  reading until 3 cars are proven in that area, then behind "What does that mean?". A wrong repair on a part
+  already tested good quotes that test back (`CLEARS` in `guide.js`). Brake light cars got a fuse
+  box. Guides got "How to tell on a real car" (`signs`). Reports before `2026-12-24c` counted
+  scrolling as taps on bare photo and on greyed-out buttons, so ignore those counts there.
+  P0300-P0304 in the misfire guide are UNVERIFIED for this car (general code-reader standard; check free in Chilton's code list).
+
 ## Rules
 - Photos: iFixit guides 50436, 10884, 10944, 10941, 10885, 145962, 146013, 198659, 219902, 25177,
   CC BY-NC-SA 3.0. Keep the credits on the home page and keep the game free. Markers were
