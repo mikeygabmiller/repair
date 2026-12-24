@@ -18,7 +18,7 @@ and open issue 3 (60 mph shake) are checked, and **chalk each tire's old positio
 
 ## Steps
 1. Level ground, P, parking brake, chock. Loosen all lugs 1/2 turn on the ground.
-2. Raise one side at a time at the jacking points (OM p.248 picture); **jack stands** under
+2. Raise one side at a time at the jacking points (OM p.248 picture); **jack stands** (where: `specs.md`, Floor jack and jack stand points) under
    solid points before any wheel comes off. Never under the car on the jack.
 3. Swap per the pattern. Wipe the hub faces clean (OM p.249).
 4. Lugs finger-tight crisscross, snug crisscross, lower, then **80 lbf·ft (108 N·m)

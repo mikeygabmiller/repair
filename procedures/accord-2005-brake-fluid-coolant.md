@@ -28,7 +28,7 @@ Time at a shop: ~1 h. **Undrivable only while it's there.**
 
 ### DIY two-person method (if you choose it)
 Tools: 8 mm or 10 mm wrench for the bleeders (size **not confirmed**: check before buying),
-clear hose that fits the bleeder snugly, bottle, helper, jack + **stands**, turkey baster.
+clear hose that fits the bleeder snugly, bottle, helper, jack + **stands** (points: `specs.md`), turkey baster.
 Time ~1.5 h first time (estimate). The car is undrivable until done.
 
 1. Key off. Baster out most of the old fluid from the reservoir (gray cap, OM p.210);

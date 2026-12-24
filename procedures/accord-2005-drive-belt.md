@@ -9,8 +9,8 @@ two ever disagree, this file wins.
 Interval: **inspect** every 30,000 mi or 2 yr (VERIFIED: OM pp.202–203). No replacement
 interval: replace when Honda's checks fail (VERIFIED: charm.li). Status: owner's belt is
 fraying at the P/S pulley → replace (`open-issues.md` item 13).
-Time: ~1 h, allow 2 the first time (estimate; iFixit 30 min–1 h, CarParts 80 min,
-COMMUNITY). Car is undrivable only while the belt is off, but a bad pulley found on the way
+Time: the owner's first time took about 1 h 20 min (owner's report, December 2026;
+iFixit says 30 min–1 h, CarParts 80 min, COMMUNITY). Car is undrivable only while the belt is off, but a bad pulley found on the way
 can park it: do it on a day off.
 
 ## Part
@@ -35,34 +35,42 @@ AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 
 ## Replace
 1. Park, P, brake, engine cold, key out. Do Inspect 3–4 first (they need the old belt on).
-2. Battery negative off (CarParts does this, COMMUNITY; why: the alternator's output wire
+2. Optional, to reach the bottom pulleys from below (do it here: engine tests done, engine
+   off until the end). In December 2026 the owner raised the front right corner high at the
+   pinch weld for better access; whether a stand was under it isn't recorded. Honda's floor
+   jack method instead: parking brake on, block the rear wheels; floor jack under the
+   **front jacking bracket** (front center); **jack stands** at the front **support
+   points** (sill just behind each front wheel); adjust them so the car is level; lower onto
+   the stands (VERIFIED: Honda service manual, Vehicle Lifting, charm.li; `specs.md`).
+   Never under a car on the jack alone. If the jack can't reach the center bracket, skip
+   the lift and stay on top. Wheels can stay on; if one comes off,
+   loosen lugs 1/2 turn on the ground first (OM p.248), refit at **80 lbf·ft (108 N·m)**
+   crisscross, wheel on the ground (VERIFIED: OM p.250). Lower the car before the battery
+   goes back on and the engine starts.
+3. Battery negative off (CarParts does this, COMMUNITY; why: the alternator's output wire
    is live and a wrench can short it). Radio code is on hand.
-3. **Photograph the belt path** from above and below (COMMUNITY: CarParts). No flat
+4. **Photograph the belt path** from above and below (COMMUNITY: CarParts). No flat
    routing chart exists on charm.li; the guide's pulley numbers are Claude's reading of
    Honda's location drawing: UNVERIFIED. Rule from Honda's drawings:
    grooved pulleys (P/S, alternator, crank, A/C) ride on the ribs; smooth ones (tensioner,
    water pump) on the belt's back.
-4. Wrench on the **tensioner pulley's center bolt**, push the handle **clockwise** (Honda's
+5. Wrench on the **tensioner pulley's center bolt**, push the handle **clockwise** (Honda's
    arrow, VERIFIED: charm.li drawing; CarParts agrees). Slip the belt off, let the
    tensioner back slowly. Clockwise tightens that bolt, so the push can't unscrew it.
-   Optional, to see the bottom pulleys: passenger front wheel off. Loosen lugs 1/2 turn on
-   the ground, raise at the jacking point nearest the tire (OM p.248), **jack stand** under a
-   solid point (stand points UNVERIFIED; never under a car on the jack alone, OM p.247).
-   Refit: lugs **80 lbf·ft (108 N·m)** crisscross, wheel on the ground (VERIFIED: OM p.250).
-5. While it's off (VERIFIED: charm.li unless marked): water pump pulley turns freely
+6. While it's off (VERIFIED: charm.li unless marked): water pump pulley turns freely
    counterclockwise (bleed-hole weeping is normal); tensioner swings smoothly, no noise;
    tensioner pulley spins quiet; P/S and alternator pulleys don't wobble or grind
    (UNVERIFIED: common shop check). Bad part found → stop, plan that job first.
-6. Wipe oil off pulley faces: Honda says keep P/S fluid and grease off the tensioner,
+7. Wipe oil off pulley faces: Honda says keep P/S fluid and grease off the tensioner,
    alternator, A/C, belt and pulley faces (VERIFIED: charm.li P/S pump page).
-7. New belt on in reverse order (VERIFIED: charm.li). Backyard order (UNVERIFIED:
-   Claude's advice): bottom pulleys first, an easy top pulley last while pushing the
-   tensioner.
-8. Every rib in every groove (VERIFIED: charm.li "properly positioned"). Indicator inside
+8. New belt on in reverse order (VERIFIED: charm.li). Backyard order (UNVERIFIED: Claude's
+   advice; worked for the owner in December 2026): get the bottom two (crank, A/C) lined up
+   first, work up, an easy top pulley last while pushing the tensioner.
+9. Every rib in every groove (VERIFIED: charm.li "properly positioned"). Indicator inside
    range B with the new belt.
-9. Battery on, start, watch: indicator steady, no squeal, battery light off.
-10. Resets: radio code; driver's window AUTO (VERIFIED: OM p.96, steps in `specs.md`).
-11. Log it: `log.md` + `ledger.csv` with the odometer.
+10. Battery on, start, watch: indicator steady, no squeal, battery light off.
+11. Resets: radio code; driver's window AUTO (VERIFIED: OM p.96, steps in `specs.md`).
+12. Log it: `log.md` + `ledger.csv` with the odometer.
 
 ## Related jobs (only if a check fails)
 - **Tensioner pulley:** bolt **56 N·m (41 lbf·ft)** (VERIFIED: charm.li drawing 746221782).
@@ -76,5 +84,5 @@ AST HON1419 with 14 and 19 mm 12-point heads (VERIFIED: charm.li).
 
 ## Still unverified
 - Routing as a flat chart (use your own photos); tensioner bolt size (14 vs 15 mm); third
-  auto-tensioner bolt torque; jack stand points if the wheel comes off; battery clamp nut
+  auto-tensioner bolt torque; battery clamp nut
   size; aftermarket belt fitment (confirm the cross-reference to 38920-RAA-A03 at the counter).

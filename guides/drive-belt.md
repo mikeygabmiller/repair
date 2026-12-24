@@ -2,7 +2,7 @@
 title: Change the serpentine (drive) belt
 car: 2005 Accord EX, 2.4 L 4-cylinder (K24A4), automatic
 procedure: procedures/accord-2005-drive-belt.md
-time: About 1 hour, allow 2 the first time (estimate)
+time: About 1 h 20 min (your first time, December 2026)
 level: Easy to medium
 drivable: No while the belt is off. A bad pulley found on the way can keep it parked.
 log: drive-belt
@@ -21,8 +21,12 @@ Five parts. Tap a part to jump to it. Tick each step as you go; the bar at the t
 Stuck or something looks wrong? **[If something goes wrong](#if-something-goes-wrong)**.
 Done? **[Log this job](#log-this-job)** at the bottom.
 
-Times are Claude's estimates (UNVERIFIED). iFixit says 30 min–1 h and CarParts.com says
-80 min for the whole job (COMMUNITY). Your ticks time each part; the log box shows them.
+Your first time (December 2026) took about 1 h 20 min in all. The part times above are
+still Claude's estimates (UNVERIFIED). iFixit says 30 min–1 h and CarParts.com says 80 min
+(COMMUNITY). Your ticks time each part; the log box shows them.
+
+Your notes from last time: the bottom two pulleys are the hard part (step 20), and raising
+the front gave you better access from below (Part 2, before step 7).
 
 Stop: Never run the engine with the belt off. This one belt turns the water pump, so no
 belt means no cooling (VERIFIED: Honda's water pump check starts "Remove the drive belt",
@@ -108,6 +112,8 @@ Claude's lean: Honda or Gates.
 - [ ] Wrench for the battery clamp (10 mm on most cars, UNVERIFIED: try it).
 - [ ] Headlamp, gloves, safety glasses, clean rags, your phone (charged).
 - [ ] Your radio's anti-theft code, written down. Step 30 needs it.
+- [ ] To raise the front (Part 2, optional): your floor jack, **both** Daytona jack stands,
+  and two wheel chocks for the rear wheels.
 
 ```video
 id: GrdwGjmnUyQ
@@ -138,9 +144,10 @@ Why: A cold engine can't burn you, and the car can't roll.
 Open the hood. Stand at the front passenger-side fender. Match each pulley to the numbered
 picture above.
 
-Tip (UNVERIFIED: Claude's advice): The bottom two (5 and 6) sit low. Keep the wheels on the
-ground and point your light down at a slant. Why it works: light from the side shows the
-edges you need.
+Tip (UNVERIFIED: Claude's advice): The bottom two (5 and 6) sit low. Point your light down
+at a slant. Why it works: light from the side shows the edges you need. You'll raise the
+front in Part 2 to reach them from below. For now all four wheels stay on the ground: the
+engine runs in steps 4 and 5.
 
 Why: Every later step names a pulley by its number.
 
@@ -153,9 +160,15 @@ kind: honda
 caption: A = the pointer. B = its OK zone (shaded green by Claude).
 ```
 
+```photo
+file: guides/images/drive-belt-owner-pointer.jpg
+kind: real
+caption: Your tensioner, December 2026, new belt on. The small ▽ cast into the metal (circled) is the pointer, like Honda's A. Claude matched the shape to Honda's drawing (UNVERIFIED). The OK zone's edges don't show at this angle.
+```
+
 ```photo-wanted
-slot: pointer
-what: Close-up of your tensioner pointer and its marks, old belt on. It replaces Honda's drawing here.
+slot: pointer-zone
+what: Straight-on close-up of the pointer AND the OK-zone marks under it, in daylight. Shows whether the pointer sits inside the zone.
 ```
 
 Why: You'll compare this photo with the pointer while the engine runs, and again with the
@@ -189,6 +202,52 @@ Why: Your fingers go between the belt and the pulleys next. The key in your pock
 nobody can start it.
 
 ## Part 2: Take the old belt off
+
+**First, raise the front (optional).** Last time you raised the front right corner high
+and said it gave you better access to the bottom pulleys from below. Do it now: the engine
+tests are done, and the engine doesn't run again until step 29.
+
+Honda's way (VERIFIED: Honda service manual, Maintenance › Vehicle Lifting, charm.li):
+
+- [ ] Parking brake on. Block both rear wheels.
+- [ ] Floor jack under the **front jacking bracket**: front center (A in the first drawing).
+  Center the bracket on the jack's pad.
+- [ ] Raise it just high enough to fit the stands.
+- [ ] Jack stands under the front **support points**, on the sill just behind each front
+  wheel (B in the second drawing). Adjust them so the car sits level.
+- [ ] Lower the car onto the stands.
+
+```photo
+file: guides/images/lift-honda-jack.svg
+kind: honda
+caption: First drawing. Honda: the floor jack goes under the front jacking bracket (A), front center. B is the rear one.
+```
+
+```photo
+file: guides/images/lift-honda-stands.svg
+kind: honda
+caption: Second drawing. Honda: jack stands go at the support points (B front, C rear), on the sill just behind the front wheels and ahead of the rear ones.
+```
+
+The wheels can stay on. Before any part of you goes under, push hard on the fender: the car
+must not move on the stands (UNVERIFIED: common shop practice, `mods/tools-plan.md`).
+
+Stop: Never put any part of you under the car while only a jack holds it. Honda: "Always use
+safety stands when working on or under any vehicle that is supported only by a jack."
+
+Stop: Don't repeat last time's setup (floor jack on the right-side pinch weld) unless a stand
+is under the car too. If the jack can't reach the center bracket, skip the lift: work from
+on top like step 2 and don't go under.
+
+Two Honda sources, two jacks. The service manual puts a floor jack at the center bracket and
+the stands at the support points. The owner's manual puts the small spare-tire jack at the
+notched pinch-weld point by the wheel (OM p.248), for changing a tire, and says never get
+under the car on it (OM p.247). Claude's reading (UNVERIFIED): those pinch-weld points look
+like the same spots as support points B, so with the jack there, there's no spot left for a
+stand.
+
+Not tried the center bracket yet? Check it once with the car on the ground: slide the jack
+in and see if its pad reaches the bracket.
 
 ### Step 7: Take the battery negative off
 Loosen the clamp nut on the black cable at the battery's minus post. Lift the clamp off.
@@ -350,8 +409,10 @@ Loop the new belt under the crankshaft pulley (5) and the A/C pulley (6). Ribs f
 grooves.
 
 Why: The bottom pulleys are the hardest to reach, so they go on while the belt is loosest.
-This order is Claude's backyard advice (UNVERIFIED); Honda only says "reverse order of
-removal" (charm.li).
+Honda only says "reverse order of removal" (charm.li). This order is Claude's backyard
+advice (UNVERIFIED). It worked for you in December 2026: get the bottom two lined up first,
+then work your way up.
+Your note: these two are the pain. Take your time here; the rest goes quicker.
 
 ### Step 21: Run it up the right side
 Take the belt up past the water pump (4), flat back on it. Then over the alternator (3),
@@ -403,6 +464,9 @@ Why: The pointer shows belt length. A belt that's too long or too short shows up
 
 ### Step 27: Count your tools
 Count your tools. Take every one out of the engine bay.
+
+Raised the front? Everyone and everything out from under the car. Jack it up off the stands,
+pull the stands, lower it slowly.
 
 Why: A wrench left on the engine can get thrown by the belt. One touching the alternator's
 power wire would spark once the battery is back on.
@@ -531,8 +595,9 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
 
 - Fill in [Log this job](#log-this-job) below: odometer, belt brand and number, price, and
   anything Part 3 found. Copy it into the chat. It goes in `log.md` and `ledger.csv`.
-- Take the "Picture wanted" photos (steps 3, 8 and 9) and send them to Claude. The step 3
-  and 9 photos replace Honda's drawings; the step 8 photo becomes the routing picture.
+- Take the "Picture wanted" photos (steps 3, 8 and 9) and send them to Claude. Step 3 still
+  needs a straight-on shot of the pointer and its zone; the step 9 photo replaces Honda's
+  drawing; the step 8 photo becomes the routing picture.
 
 ## What I couldn't verify
 
@@ -544,12 +609,20 @@ note: COMMUNITY. Not watched by Claude. Bolt torques come from specs.md, never t
 - Battery clamp nut size (10 mm guess): try it.
 - Loaner tool kits (stock, deposit): call the store first.
 - The pulley rock test, "a wobbly pulley frays the belt", the lighting tip, the two-wrench
-  trick, the bottom-first order and the next-day recheck: Claude's general knowledge, no
-  named source. Free check: the videos above show the same job; compare with your car.
+  trick and the next-day recheck: Claude's general knowledge, no named source. Free check:
+  the videos above show the same job; compare with your car. The bottom-first order worked
+  for you in December 2026.
+- That the owner's manual pinch-weld jacking points (OM p.248) are the same spots as Honda's
+  support points B and C: Claude's reading of the two pictures. Free check: compare OM p.248
+  with the second lift drawing, at the car.
+- Whether your floor jack reaches the front jacking bracket: not measured yet. Free check:
+  slide it in with the car on the ground.
 - Tensioner pulley part number: Honda parts catalog by VIN, free.
 - The third auto-tensioner bolt's torque: library Chilton or ALLDATA.
-- Part times and "about 1 hour": estimates, not from a manual. Your ticks record the real
-  times; the log box adds them to what you paste.
+- Part times: estimates, not from a manual. Only your total (about 1 h 20 min, December
+  2026) is real. Your ticks record each part; the log box adds them to what you paste.
+- The ▽ in your step 3 photo being the pointer: Claude matched its shape to Honda's
+  drawing. Free check: Honda's step 3 drawing next to the part, in daylight.
 - The "If something goes wrong" causes marked UNVERIFIED: Claude's general knowledge.
   Free check: the library's Chilton or ALLDATA troubleshooting pages.
 - Engine off for overheating or the battery light right after this job: Claude's advice.

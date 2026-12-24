@@ -88,8 +88,9 @@ Why: Warm oil is thin, so it flows out fast and carries the dirt with it.
 Drive the front wheels up onto ramps. Chock the back wheels.
 
 Stop: Never crawl under a car that's only on a jack. Jacks slip. Use ramps, or jack
-stands on solid points. Where the stand points are on this car is UNVERIFIED: get them
-from Chilton's jacking page (free with a library card) before using stands.
+stands. Honda's points: floor jack under the front jacking bracket (front center), stands
+at the support points on the sill just behind each front wheel (VERIFIED: Honda service
+manual, Vehicle Lifting, charm.li). Drawings: the belt guide, Part 2.
 
 Why: Ramps can't sink or tip the way a jack can, and they leave the drain bolt easy to reach.
 
@@ -281,5 +282,4 @@ light.
 
 - Filter and washer part numbers: free check by VIN at a Honda parts counter.
 - Drain bolt socket size: test-fit, then write it in `log.md`.
-- Jack stand points: Chilton's jacking section, free with a library card.
 - "About 1 hour": an estimate, not from a manual.
