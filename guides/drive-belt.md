@@ -80,9 +80,9 @@ Honda gives no mileage for a new belt. Replace it when one of Honda's two checks
 1. The belt is **cracked or damaged**.
 2. The **tensioner pointer** sits outside its OK zone (step 3 shows it).
 
-Yours fails check 1: a tan cord strand is coming off the belt's edge at the power steering
-pulley (`open-issues.md` item 13). Look at the belt every 30,000 mi or 2 years (VERIFIED:
-OM pp.202–203).
+Your old belt failed check 1: a tan cord strand came off its edge at the power steering
+pulley (replaced 2026-12-23, `log.md`). Look at the belt every 30,000 mi or 2 years
+(VERIFIED: OM pp.202–203).
 
 ## Before you start
 

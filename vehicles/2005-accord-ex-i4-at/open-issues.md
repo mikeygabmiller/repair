@@ -275,23 +275,6 @@ cable is hooked but slack, most likely the sheath end not seated in the handle h
 (UNVERIFIED). Fix steps and status: `../../mods/plan-front-speakers-2026-11.md` ("Driver door
 Kenwood + inside handle problem"). Status: not confirmed fixed.
 
-## 13. Drive belt edge fraying at the power steering pump (reported 2026-12-12, mileage not recorded)
-- **Owner photo, 2026-12-12:** a tan cord strand hangs off the belt's inner edge where it
-  wraps the power steering pump pulley (Claude's read of the photo: pump identified by the
-  outlet line on top, inlet hose with clamp below, PS reservoir beside it). The inner edge
-  looks chewed. Pump body is grimy/oily around the outlet fitting and below: old seep or
-  road grime, not yet known.
-- **Meaning:** a belt shedding cord is worn out: replace on condition
-  (`../../procedures/accord-2005-drive-belt.md`). Edge fraying often means a pulley out of
-  line or the belt riding one rib off (COMMUNITY), so the new belt would fray too unless
-  that's found.
-- **Next:** (1) engine off: is the strand attached to the belt (not twine caught in it)?
-  Check every rib seated on every pulley, tensioner indicator, wobble in the PS pulley and
-  idler/tensioner pulleys. (2) Wipe the pump clean, check PS fluid level, look again in a
-  week. (3) Replace the belt: Honda 38920-RAA-A03 (confirm by VIN, `parts.md`). Step-by-step
-  phone guide with Honda's own checks for steps (1) and the pulleys:
-  `../../guides/drive-belt.html` (2026-12-16).
-
 ## 14. Alternator whine in both front speakers since the KISLOC2 install (reported 2026-12-18, mileage not recorded)
 - **Owner, 2026-12-18:** since the Kicker KISLOC2 went in, both front speakers make a noise that
   gets louder as the engine revs. It is there whenever the front RCA is plugged into the Hertz
@@ -338,6 +321,10 @@ Kenwood + inside handle problem"). Status: not confirmed fixed.
   wiring (spliced where?); whether everything in the plan's test list works.
 
 ## Closed recently (details in `issues-history.md`)
+- **2026-12-23: drive belt fraying at the P/S pulley (was item 13).** New belt from
+  O'Reilly, owner (`log.md`). Watch the new belt's edge at the P/S pulley for ~2 weeks:
+  fraying again would point at a pulley out of line. The P/S pump grime/seep seen
+  2026-12-12 was never checked: wipe it and look again.
 - **2026-10-28: front axle nut torque. Closed by the owner; don't raise it again** unless
   the owner asks or a new symptom points at it (clunk, wheel play, noise from the right
   front).
